@@ -1,0 +1,39 @@
+{
+  "name": "done-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DONE WEB — Your Vision. Our Digital Expertise.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "assets": "node scripts/build-assets.mjs",
+    "admin:reset-password": "node scripts/reset-admin-password.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "lucide-react": "^1.91.0",
+    "next": "^16.5.1",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "opentype.js": "^2.0.2",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9"
+  }
+}

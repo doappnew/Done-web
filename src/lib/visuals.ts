@@ -1,0 +1,22 @@
+// Illustrations de marque disponibles (utilisées quand aucune image n'a été téléversée).
+export const SERVICE_ILLUSTRATIONS = ["web", "app", "ai", "web3", "design", "maintenance"] as const;
+export const PROJECT_ILLUSTRATIONS = ["learning-local", "bati-market", "donestudio"] as const;
+
+export function serviceImage(s: { illustration: string; image_file_id: string | null }): string {
+  if (s.image_file_id) return `/media/${s.image_file_id}`;
+  const k = (SERVICE_ILLUSTRATIONS as readonly string[]).includes(s.illustration) ? s.illustration : "web";
+  return `/images/services/${k}.svg`;
+}
+
+export function projectImage(p: { illustration: string; image_file_id: string | null }): { src: string; isReal: boolean } {
+  if (p.image_file_id) return { src: `/media/${p.image_file_id}`, isReal: true };
+  const k = (PROJECT_ILLUSTRATIONS as readonly string[]).includes(p.illustration) ? p.illustration : "learning-local";
+  return { src: `/images/projects/${k}.svg`, isReal: false };
+}
+
+/** Icône de carte de service (clé interne) : retombe sur « web » si la clé est inconnue. */
+export function serviceIconKey(slug: string, illustration: string): string {
+  if ((SERVICE_ILLUSTRATIONS as readonly string[]).includes(slug)) return slug;
+  if ((SERVICE_ILLUSTRATIONS as readonly string[]).includes(illustration)) return illustration;
+  return "web";
+}
