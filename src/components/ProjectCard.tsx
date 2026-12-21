@@ -4,29 +4,36 @@ import { StatusBadge } from "./ui";
 import { pagePath, type Lang } from "@/lib/routes";
 import type { Dict } from "@/lib/dictionaries/fr";
 import type { ProjectRow } from "@/lib/data";
-import { projectImage } from "@/lib/visuals";
+import { projectGallery, projectImage } from "@/lib/visuals";
+import { ProjectSlides } from "./ProjectSlides";
 
 /** Carte de projet compacte (accueil). */
 export function ProjectCard({ project, lang, dict }: { project: ProjectRow; lang: Lang; dict: Dict }) {
   const t = project[lang];
   const img = projectImage(project);
+  const gallery = projectGallery(project);
+  const alt = `${project.name} — ${t.summary}`;
   return (
     <Link
       href={pagePath(lang, "portfolio", project.slug)}
       className="card-light group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(8,123,255,0.45)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-night">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={img.src}
-          alt={`${project.name} — ${t.summary}`}
-          width={800}
-          height={600}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-        />
-        <div className="absolute left-3 top-3">
+        {gallery.length > 0 ? (
+          <ProjectSlides images={gallery} alt={alt} />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={img.src}
+            alt={alt}
+            width={800}
+            height={600}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        )}
+        <div className="absolute left-3 top-3 z-10">
           <StatusBadge status={project.status} label={dict.portfolioPage.statuses[project.status]} />
         </div>
       </div>
