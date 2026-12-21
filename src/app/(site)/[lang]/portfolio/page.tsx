@@ -7,7 +7,7 @@ import { getProjects } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { langOnly, pageContext } from "@/lib/page-context";
 import { pagePath } from "@/lib/routes";
-import { projectGallery, projectImage } from "@/lib/visuals";
+import { projectImage, projectSlideSet } from "@/lib/visuals";
 import { ProjectSlides } from "@/components/ProjectSlides";
 import { safeUrl } from "@/lib/site";
 
@@ -30,21 +30,24 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
           {projects.map((p) => {
             const t = p[lang];
             const img = projectImage(p);
-            const gallery = projectGallery(p);
+            const slideSet = projectSlideSet(p, lang);
             const url = safeUrl(p.url);
             return (
               <Reveal key={p.id}>
-                <article id={p.slug} className="card-light scroll-mt-28 overflow-hidden lg:grid lg:grid-cols-[1.05fr_1fr]">
+                <article id={p.slug} className="card-light scroll-mt-28 overflow-hidden lg:grid lg:grid-cols-[1.5fr_1fr]">
                   <div className="relative bg-night">
-                    {gallery.length > 0 ? (
-                      <ProjectSlides images={gallery} alt={`${p.name} — ${t.summary}`} />
+                    {slideSet ? (
+                      <ProjectSlides set={slideSet} alt={`${p.name} — ${t.summary}`} className="h-full !aspect-auto min-h-[300px] lg:min-h-[540px]" />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={img.src} alt={`${p.name} — ${t.summary}`} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                     )}
-                    <div className="absolute left-4 top-4 z-10"><StatusBadge status={p.status} label={pp.statuses[p.status]} /></div>
+                    {!slideSet && <div className="absolute left-4 top-4 z-10"><StatusBadge status={p.status} label={pp.statuses[p.status]} /></div>}
                   </div>
                   <div className="p-7 sm:p-10">
+                    {slideSet && (
+                      <div className="mb-3 w-fit rounded-full bg-night"><StatusBadge status={p.status} label={pp.statuses[p.status]} /></div>
+                    )}
                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-electric">{t.domain}</p>
                     <h2 className="mt-2 text-3xl font-extrabold">{p.name}</h2>
                     <p className="mt-4 text-[1.02rem] leading-relaxed text-slate-soft">{t.description}</p>
