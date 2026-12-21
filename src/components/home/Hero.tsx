@@ -14,13 +14,22 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
           <div className="pointer-events-none relative order-2 -mx-5 mt-4 sm:-mx-8 lg:absolute lg:-right-20 lg:top-0 lg:mx-0 lg:mt-0 lg:w-[62%] xl:-right-28 xl:w-[60%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-developer.svg"
+              src="/images/hero-developer.webp"
               alt={h.imageAlt}
-              width={1100}
-              height={800}
+              width={1200}
+              height={900}
               fetchPriority="high"
               decoding="async"
-              className="animate-float h-auto w-full"
+              className="h-auto w-full"
+              style={{
+                // Fond fondu dans le bleu marine du site : les bords de l'image s'effacent progressivement.
+                WebkitMaskImage:
+                  "linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent)",
+                maskImage:
+                  "linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent)",
+                WebkitMaskComposite: "source-in",
+                maskComposite: "intersect",
+              }}
             />
           </div>
 
