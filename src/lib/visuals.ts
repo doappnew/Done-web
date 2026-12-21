@@ -5,6 +5,8 @@ export const PROJECT_ILLUSTRATIONS = ["learning-local", "bati-market", "donestud
 export function serviceImage(s: { illustration: string; image_file_id: string | null }): string {
   if (s.image_file_id) return `/media/${s.image_file_id}`;
   const k = (SERVICE_ILLUSTRATIONS as readonly string[]).includes(s.illustration) ? s.illustration : "web";
+  // Visuels photographiques disponibles (sinon l'illustration vectorielle de marque).
+  if (k === "web") return "/images/services/web-photo.webp";
   return `/images/services/${k}.svg`;
 }
 
