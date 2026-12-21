@@ -24,9 +24,9 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
               style={{
                 // Fond fondu dans le bleu marine du site : les bords de l'image s'effacent progressivement.
                 WebkitMaskImage:
-                  "linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent)",
+                  "linear-gradient(to right, transparent, #000 12%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent)",
                 maskImage:
-                  "linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent)",
+                  "linear-gradient(to right, transparent, #000 12%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent)",
                 WebkitMaskComposite: "source-in",
                 maskComposite: "intersect",
               }}
