@@ -12,9 +12,13 @@ export function serviceImage(s: { illustration: string; image_file_id: string | 
   return `/images/services/${k}.svg`;
 }
 
+// Projets dont une vraie couverture (captures d'écran) est fournie dans /public/images/projects.
+const PROJECT_COVERS = new Set(["learning-local"]);
+
 export function projectImage(p: { illustration: string; image_file_id: string | null }): { src: string; isReal: boolean } {
   if (p.image_file_id) return { src: `/media/${p.image_file_id}`, isReal: true };
   const k = (PROJECT_ILLUSTRATIONS as readonly string[]).includes(p.illustration) ? p.illustration : "learning-local";
+  if (PROJECT_COVERS.has(k)) return { src: `/images/projects/${k}-cover.webp`, isReal: true };
   return { src: `/images/projects/${k}.svg`, isReal: false };
 }
 
