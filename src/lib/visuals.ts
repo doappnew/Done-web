@@ -13,7 +13,7 @@ export function serviceImage(s: { illustration: string; image_file_id: string | 
 }
 
 // Projets dont une vraie couverture (captures d'écran) est fournie dans /public/images/projects.
-const PROJECT_COVERS = new Set(["learning-local"]);
+const PROJECT_COVERS = new Set(["learning-local", "bati-market"]);
 
 export function projectImage(p: { illustration: string; image_file_id: string | null }): { src: string; isReal: boolean } {
   if (p.image_file_id) return { src: `/media/${p.image_file_id}`, isReal: true };
