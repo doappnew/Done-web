@@ -14,7 +14,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
           <div className="pointer-events-none relative order-2 -mx-5 mt-4 sm:-mx-8 lg:absolute lg:-right-20 lg:top-0 lg:mx-0 lg:mt-0 lg:w-[62%] xl:-right-28 xl:w-[60%]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-developer.webp"
+              src="/images/hero-accueil-v3.webp"
               alt={h.imageAlt}
               width={1200}
               height={900}
