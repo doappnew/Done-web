@@ -57,13 +57,13 @@ export const PROJECT_SLIDES: Record<string, SlideSet> = {
     slides: [
       {
         src: p("donestudio", 1),
-        fr: { tag: "Studio", title: "Mettez vos produits en valeur", points: ["Vos photos et vidéos", "Scénario et narration par l'IA", "Textes animés"] },
-        en: { tag: "Studio", title: "Showcase your products", points: ["Your photos and videos", "AI script and narration", "Animated text"] },
+        fr: { tag: "Accueil", title: "Une vidéo pro à partir d'un téléphone", points: ["Démo d'application", "Voix off et sous-titres", "Animations préparées"] },
+        en: { tag: "Home", title: "A pro video from just a phone", points: ["App demo video", "Voice-over and subtitles", "Prepared animations"] },
       },
       {
         src: p("donestudio", 2),
-        fr: { tag: "Studio", title: "Changez le décor, gardez votre voix", points: ["Vidéo créateur", "Arrière-plan au choix", "Votre voix d'origine"] },
-        en: { tag: "Studio", title: "Change the scene, keep your voice", points: ["Creator video", "Background of your choice", "Your original voice"] },
+        fr: { tag: "Studios", title: "Choisissez le type de vidéo", points: ["Démo d'application", "Vidéo créateur", "Publicité produit"] },
+        en: { tag: "Studios", title: "Pick the type of video", points: ["App demo", "Creator video", "Product ad"] },
       },
       {
         src: p("donestudio", 3),
