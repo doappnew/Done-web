@@ -25,7 +25,7 @@ export function WhyChoose({ lang, dict }: { lang: Lang; dict: Dict }) {
                 return (
                   <li key={item.title}>
                     <Reveal delay={(i % 3) * 70} className="flex gap-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-sky text-white shadow-[0_8px_18px_-6px_rgba(8,123,255,0.7)]">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-sky text-white shadow-[0_10px_26px_-6px_rgba(8,123,255,0.85),0_0_0_1px_rgba(255,255,255,0.35)_inset]">
                         <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
                       </span>
                       <div>

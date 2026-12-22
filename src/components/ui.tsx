@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProjectStatus } from "@/lib/data";
+import { Aurora } from "./Aurora";
 
 export function SectionTitle({
   title,
@@ -22,14 +23,14 @@ export function SectionTitle({
   return (
     <div className={center ? "text-center" : "text-left"}>
       <div className={`flex items-center gap-4 ${center ? "justify-center" : ""}`}>
-        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-electric sm:block" aria-hidden="true" />}
+        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-electric shadow-[0_0_12px_rgba(0,191,255,0.9)] sm:block" aria-hidden="true" />}
         <h2
           id={id}
-          className={`text-[1.9rem] font-extrabold leading-tight tracking-tight sm:text-4xl ${dark ? "text-white" : "text-night"}`}
+          className={`text-[1.9rem] font-extrabold leading-tight tracking-tight sm:text-4xl ${dark ? "text-white [text-shadow:0_0_42px_rgba(0,191,255,0.45)]" : "text-night"}`}
         >
           {title}
         </h2>
-        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-l from-transparent to-electric sm:block" aria-hidden="true" />}
+        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-l from-transparent to-electric shadow-[0_0_12px_rgba(0,191,255,0.9)] sm:block" aria-hidden="true" />}
       </div>
       {subtitle && (
         <p className={`mt-3 text-base sm:text-lg ${center ? "mx-auto max-w-2xl" : "max-w-2xl"} ${dark ? "text-white/80" : "text-slate-soft"}`}>
@@ -105,8 +106,8 @@ export function CtaBand({
     <section className="bg-night py-16 sm:py-20">
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[2rem] border border-sky/30 bg-gradient-to-br from-[#0B3A8F] via-[#0A2A6A] to-[#06152F] px-6 py-12 text-center shadow-[0_30px_80px_-30px_rgba(8,123,255,0.6)] sm:px-12 sm:py-16">
+          <Aurora />
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-sky/25 blur-3xl" aria-hidden="true" />
           <h2 className="relative mx-auto max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h2>
           {text && <p className="relative mx-auto mt-4 max-w-2xl text-lg text-white/80">{text}</p>}
           <Link href={href} className="btn btn-primary relative mt-8 !min-h-14 !px-8 text-base">

@@ -2,16 +2,19 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Rocket } from "lucide-react";
 import { pagePath, type Lang } from "@/lib/routes";
 import type { Dict } from "@/lib/dictionaries/fr";
+import { Aurora } from "../Aurora";
 
 export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
   const h = dict.hero;
   return (
     <section className="bg-hero relative overflow-hidden pt-[76px] lg:pt-[88px]" aria-labelledby="hero-title">
+      <Aurora />
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="container-x relative">
         <div className="relative flex flex-col lg:block lg:min-h-[500px] xl:min-h-[540px]">
           {/* Illustration (à droite sur grand écran, sous le texte sur mobile) */}
           <div className="pointer-events-none relative order-2 -mx-5 mt-4 sm:-mx-8 lg:absolute lg:-right-20 lg:top-0 lg:mx-0 lg:mt-0 lg:w-[62%] xl:-right-28 xl:w-[60%]">
+            <div className="absolute inset-[10%] rounded-full bg-electric/35 blur-[90px]" aria-hidden="true" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-accueil-v3.webp"
@@ -20,7 +23,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
               height={900}
               fetchPriority="high"
               decoding="async"
-              className="h-auto w-full"
+              className="relative h-auto w-full"
               style={{
                 // Fond fondu dans le bleu marine du site : les bords de l'image s'effacent progressivement.
                 WebkitMaskImage:
@@ -34,7 +37,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
           </div>
 
           <div className="relative z-10 order-1 flex flex-col pb-10 pt-10 sm:pt-14 lg:max-w-[62%] lg:pb-20 lg:pt-14">
-            <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-sky/35 bg-[#0a2a63]/70 px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_24px_-6px_rgba(0,191,255,0.5)] backdrop-blur sm:text-sm">
+            <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-sky/35 bg-[#0a2a63]/70 px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_30px_-4px_rgba(0,191,255,0.65)] backdrop-blur sm:text-sm">
               <Rocket className="h-4 w-4 text-sky" aria-hidden="true" />
               {h.badge}
             </span>
