@@ -51,6 +51,27 @@ export const PROJECT_SLIDES: Record<string, SlideSet> = {
       },
     ],
   },
+  donestudio: {
+    accent: "#FFB02E",
+    accentRgb: "255,176,46",
+    slides: [
+      {
+        src: p("donestudio", 1),
+        fr: { tag: "Studio", title: "Mettez vos produits en valeur", points: ["Vos photos et vidéos", "Scénario et narration par l'IA", "Textes animés"] },
+        en: { tag: "Studio", title: "Showcase your products", points: ["Your photos and videos", "AI script and narration", "Animated text"] },
+      },
+      {
+        src: p("donestudio", 2),
+        fr: { tag: "Studio", title: "Changez le décor, gardez votre voix", points: ["Vidéo créateur", "Arrière-plan au choix", "Votre voix d'origine"] },
+        en: { tag: "Studio", title: "Change the scene, keep your voice", points: ["Creator video", "Background of your choice", "Your original voice"] },
+      },
+      {
+        src: p("donestudio", 3),
+        fr: { tag: "Mes vidéos", title: "Votre vidéo, prête à télécharger", points: ["Lecture dans l'application", "Téléchargement en MP4", "Paysage ou portrait"] },
+        en: { tag: "My videos", title: "Your video, ready to download", points: ["Play it in the app", "MP4 download", "Landscape or portrait"] },
+      },
+    ],
+  },
 };
 
 export type LocalizedSlideSet = { accent: string; accentRgb: string; slides: (SlideText & { src: string })[] };
