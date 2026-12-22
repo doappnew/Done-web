@@ -60,7 +60,7 @@ export const en: Dict = {
     about: "About",
     reviews: "Reviews",
     contact: "Contact",
-    quote: "Request a quote",
+    quote: "Start a project",
     menu: "Menu",
     closeMenu: "Close menu",
     language: "Language",
@@ -69,6 +69,7 @@ export const en: Dict = {
   },
   common: {
     learnMore: "Learn more",
+    discoverService: "Discover the service",
     requestQuote: "Request a quote",
     startProject: "Start a project",
     discoverServices: "Discover our services",
@@ -84,10 +85,10 @@ export const en: Dict = {
   },
   hero: {
     badge: "International digital development agency",
-    title1: "Let's turn your ideas",
-    title2: "into digital solutions.",
+    title1: "We turn your ideas",
+    title2: "into exceptional digital solutions.",
     description:
-      "DONE WEB supports entrepreneurs, companies and organisations in designing and building modern digital solutions. From website creation to intelligent applications powered by AI, we bring your projects to life.",
+      "DONE WEB supports entrepreneurs and businesses in creating websites, intelligent applications and tailor-made digital platforms.",
     imageAlt:
       "Illustration of a developer working on a laptop in front of a digital globe and web interfaces",
     panel: ["Web development", "AI solutions", "Web3 & Pi Network", "Digital design"],
@@ -133,13 +134,13 @@ export const en: Dict = {
       { title: "Proposal and quote", text: "You receive a clear proposal and a tailored quote." },
       { title: "Design and development", text: "Design, development and regular checkpoints with you." },
       { title: "Testing and validation", text: "Thorough checks and your approval before launch." },
-      { title: "Delivery and support", text: "Launch, documentation and follow-up after delivery." },
+      { title: "Delivery and assistance", text: "Launch, documentation and follow-up after delivery." },
     ],
   },
   finalCta: {
     title: "Your next digital project starts here.",
-    text: "Describe your idea: DONE WEB studies your project and proposes a solution that fits.",
-    button: "Let's talk about your project",
+    text: "Let's talk about your idea and build together a solution that fits your ambitions.",
+    button: "Discuss my project",
   },
   servicesPage: {
     eyebrow: "Our services",
@@ -236,6 +237,19 @@ export const en: Dict = {
       "The project starts once you agree.",
     ],
     form: {
+      steps: {
+        label: "Request progress",
+        stepOf: "Step {n} of {total}",
+        titles: ["Your details", "Your project", "Confirmation"],
+        next: "Continue",
+        back: "Back",
+        recapTitle: "Summary of your request",
+        recapHelp: "Check the details before sending. This request is not an order.",
+        edit: "Edit",
+        none: "Not provided",
+        files: "Attachments",
+        saved: "Your answers are kept on this device while you fill in the form.",
+      },
       name: "Full name",
       email: "E-mail address",
       country: "Country",

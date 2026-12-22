@@ -93,7 +93,7 @@ export function Header({ lang, nav }: Props) {
                 key={id}
                 href={pagePath(lang, id)}
                 aria-current={active ? "page" : undefined}
-                className={`relative px-4 py-2 text-[0.95rem] font-semibold transition-colors ${
+                className={`relative whitespace-nowrap px-3 py-2 text-[0.95rem] xl:px-4 font-semibold transition-colors ${
                   active ? "text-sky" : "text-white/90 hover:text-white"
                 }`}
               >
@@ -146,7 +146,7 @@ export function Header({ lang, nav }: Props) {
             )}
           </div>
 
-          <Link href={pagePath(lang, "quote")} className="btn btn-primary hidden !min-h-11 !px-5 text-sm lg:inline-flex">
+          <Link href={pagePath(lang, "quote")} className="btn btn-primary hidden !min-h-11 whitespace-nowrap !px-5 text-sm lg:inline-flex">
             {nav.quote}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
