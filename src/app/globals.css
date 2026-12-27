@@ -93,8 +93,9 @@
 
   /* Cartes */
   .card-dark {
-    background: linear-gradient(160deg, rgba(14, 43, 92, 0.72), rgba(8, 28, 64, 0.72));
-    border: 1px solid rgba(80, 150, 255, 0.28);
+    position: relative;
+    background: linear-gradient(160deg, rgba(16, 52, 112, 0.78), rgba(8, 28, 64, 0.78));
+    border: 1px solid rgba(80, 150, 255, 0.3);
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09) inset, 0 10px 30px -14px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(6px);
   }
@@ -111,6 +112,20 @@
   }
   .shine-hover:hover::after { transform: translateX(380%) skewX(-20deg); }
   .icon-glow { box-shadow: 0 0 30px -6px rgba(0, 191, 255, 0.55), 0 0 0 1px rgba(0, 191, 255, 0.28) inset; }
+  .card-light-art {
+    @apply relative overflow-hidden rounded-2xl bg-white;
+    border: 1px solid #dbe7fb;
+    box-shadow: 0 1px 0 #fff inset, 0 14px 34px -20px rgba(6, 21, 47, 0.35);
+    transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, border-color .35s;
+  }
+  .card-light-art::before {
+    content: "";
+    position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #087bff, #00bfff, transparent);
+    opacity: .0; transition: opacity .35s;
+  }
+  .card-light-art:hover { transform: translateY(-5px); border-color: #9cc8ff; box-shadow: 0 26px 50px -22px rgba(8,123,255,.5); }
+  .card-light-art:hover::before { opacity: 1; }
   .card-light {
     @apply rounded-2xl border border-[#dbe5f6] bg-white;
     box-shadow: 0 10px 30px -18px rgba(6, 21, 47, 0.25);
@@ -238,3 +253,25 @@
   .gradient-text, .btn-primary::after, .aurora-blob, .sparkles::before, .sparkles::after { animation: none !important; }
   .shine-hover::after { transition: none; }
 }
+
+
+/* ---------- Art : motifs et mouvements ---------- */
+.pattern-dots {
+  background-image: radial-gradient(rgba(8, 123, 255, 0.16) 1.2px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
+}
+.orbit-spin-slow { animation: spin 60s linear infinite; }
+.orbit-spin-rev { animation: spin 90s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit-spin-slow, .orbit-spin-rev { animation: none !important; } }
+/* Halo de bordure lumineux au survol des cartes sombres */
+.card-dark::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(140deg, rgba(0,191,255,.65), transparent 40%, rgba(8,123,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: .55; transition: opacity .35s;
+}
+.card-dark:hover::before { opacity: 1; }

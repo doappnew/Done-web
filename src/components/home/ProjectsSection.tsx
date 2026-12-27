@@ -10,8 +10,11 @@ import type { ProjectRow } from "@/lib/data";
 export function ProjectsSection({ lang, dict, projects }: { lang: Lang; dict: Dict; projects: ProjectRow[] }) {
   if (projects.length === 0) return null;
   return (
-    <section className="bg-mist py-16 text-night sm:py-20" aria-labelledby="projects-title">
-      <div className="container-x">
+    <section className="relative overflow-hidden bg-gradient-to-b from-mist to-[#e6eefb] py-16 text-night sm:py-24" aria-labelledby="projects-title">
+      <div className="pattern-dots pointer-events-none absolute inset-0" aria-hidden="true" />
+      <span className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-sky/20 blur-3xl" aria-hidden="true" />
+      <span className="pointer-events-none absolute -left-24 bottom-0 h-80 w-80 rounded-full bg-electric/15 blur-3xl" aria-hidden="true" />
+      <div className="container-x relative">
         <Reveal>
           <SectionTitle id="projects-title" dark={false} title={dict.portfolioSection.title} subtitle={dict.portfolioSection.subtitle} />
         </Reveal>

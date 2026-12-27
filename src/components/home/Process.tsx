@@ -2,6 +2,7 @@ import { Reveal } from "../Reveal";
 import { SectionTitle } from "../ui";
 import type { Dict } from "@/lib/dictionaries/fr";
 import { Aurora } from "../Aurora";
+import { CircuitArt } from "../Art";
 
 /** Méthode de travail : chronologie verticale (mobile) / alternée (grand écran). */
 export function Process({ dict }: { dict: Dict }) {
@@ -9,6 +10,8 @@ export function Process({ dict }: { dict: Dict }) {
     <section className="relative overflow-hidden bg-night py-16 sm:py-24" aria-labelledby="process-title">
       <Aurora />
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
+      <CircuitArt className="absolute -left-24 top-1/3 hidden w-[520px] opacity-30 lg:block" />
+      <CircuitArt className="absolute -right-24 bottom-10 hidden w-[520px] -scale-x-100 opacity-30 lg:block" />
       <div className="container-x relative">
         <Reveal>
           <SectionTitle id="process-title" title={dict.process.title} subtitle={dict.process.subtitle} />

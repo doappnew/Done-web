@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import type { ProjectStatus } from "@/lib/data";
 import { Aurora } from "./Aurora";
+import { CircuitArt, Gem } from "./Art";
 
 export function SectionTitle({
   title,
@@ -26,12 +27,19 @@ export function SectionTitle({
         {center && lines && <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-electric shadow-[0_0_12px_rgba(0,191,255,0.9)] sm:block" aria-hidden="true" />}
         <h2
           id={id}
-          className={`text-[1.9rem] font-extrabold leading-tight tracking-tight sm:text-4xl ${dark ? "text-white [text-shadow:0_0_42px_rgba(0,191,255,0.45)]" : "text-night"}`}
+          className={`text-[2rem] font-extrabold leading-tight tracking-tight sm:text-[2.6rem] ${dark ? "text-white [text-shadow:0_0_42px_rgba(0,191,255,0.45)]" : "text-night"}`}
         >
           {title}
         </h2>
         {center && lines && <span className="hidden h-px w-24 bg-gradient-to-l from-transparent to-electric shadow-[0_0_12px_rgba(0,191,255,0.9)] sm:block" aria-hidden="true" />}
       </div>
+      {center && lines && (
+        <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
+          <span className="h-px w-10 bg-gradient-to-r from-transparent to-sky/70" />
+          <Gem />
+          <span className="h-px w-10 bg-gradient-to-l from-transparent to-sky/70" />
+        </div>
+      )}
       {subtitle && (
         <p className={`mt-3 text-base sm:text-lg ${center ? "mx-auto max-w-2xl" : "max-w-2xl"} ${dark ? "text-white/80" : "text-slate-soft"}`}>
           {subtitle}
@@ -81,6 +89,8 @@ export function PageHero({
   return (
     <section className="bg-hero relative overflow-hidden pt-[76px] lg:pt-[88px]">
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <Aurora />
+      <CircuitArt className="absolute -right-10 top-10 hidden w-[560px] opacity-60 md:block" />
       <div className="container-x relative py-16 sm:py-20 lg:py-24">
         <span className="eyebrow">{eyebrow}</span>
         <h1 className="mt-5 max-w-4xl text-[2.1rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">{title}</h1>
@@ -108,6 +118,8 @@ export function CtaBand({
         <div className="relative overflow-hidden rounded-[2rem] border border-sky/30 bg-gradient-to-br from-[#0B3A8F] via-[#0A2A6A] to-[#06152F] px-6 py-12 text-center shadow-[0_30px_80px_-30px_rgba(8,123,255,0.6)] sm:px-12 sm:py-16">
           <Aurora />
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+          <CircuitArt className="absolute -left-16 bottom-0 w-[420px] opacity-40" />
+          <CircuitArt className="absolute -right-16 top-0 w-[420px] -scale-x-100 opacity-40" />
           <h2 className="relative mx-auto max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{title}</h2>
           {text && <p className="relative mx-auto mt-4 max-w-2xl text-lg text-white/80">{text}</p>}
           <Link href={href} className="btn btn-primary relative mt-8 !min-h-14 !px-8 text-base">

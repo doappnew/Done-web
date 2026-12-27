@@ -24,12 +24,12 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro}>
         <p className="max-w-3xl text-lg leading-relaxed text-white/80">{a.intro2}</p>
       </PageHero>
-      <div className="bg-mist text-night">
+      <div className="relative bg-mist text-night [background-image:radial-gradient(rgba(8,123,255,0.12)_1.2px,transparent_1.4px)] [background-size:26px_26px]">
         <div className="container-x space-y-20 py-16 sm:py-24">
           <div className="grid gap-6 md:grid-cols-2">
             {[{ t: a.visionTitle, p: a.vision }, { t: a.missionTitle, p: a.mission }].map((b) => (
               <Reveal key={b.t}>
-                <div className="card-light h-full p-8">
+                <div className="card-light-art h-full p-8">
                   <h2 className="text-2xl font-extrabold"><span className="gradient-text">{b.t}</span></h2>
                   <p className="mt-3 text-lg leading-relaxed text-slate-soft">{b.p}</p>
                 </div>
@@ -43,7 +43,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               {a.values.map((v, i) => (
                 <li key={v.title}>
                   <Reveal delay={(i % 4) * 60} className="h-full">
-                    <div className="card-light h-full p-6">
+                    <div className="card-light-art h-full p-6">
                       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-electric to-sky text-sm font-extrabold text-white">{i + 1}</span>
                       <h3 className="mt-4 text-lg font-bold">{v.title}</h3>
                       <p className="mt-1.5 text-[0.93rem] leading-relaxed text-slate-soft">{v.text}</p>
@@ -71,7 +71,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             </div>
           </div>
 
-          <section aria-labelledby="founder" className="card-light grid items-center gap-8 p-8 md:grid-cols-[220px_1fr]">
+          <section aria-labelledby="founder" className="card-light-art grid items-center gap-8 p-8 md:grid-cols-[220px_1fr]">
             <div className="mx-auto aspect-square w-48 overflow-hidden rounded-3xl bg-gradient-to-br from-night-3 to-night md:w-full">
               {founderPhoto ? (
                 // eslint-disable-next-line @next/next/no-img-element
