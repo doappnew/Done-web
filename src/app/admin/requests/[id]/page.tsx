@@ -4,6 +4,7 @@ import { Paperclip } from "lucide-react";
 import { requireAdminPage } from "@/lib/auth";
 import { q, q1 } from "@/lib/db";
 import { countryOptions } from "@/lib/i18n";
+import { QuotePanel } from "@/components/admin/QuotePanel";
 import { RequestActions } from "@/components/admin/RequestActions";
 
 export default async function RequestDetail({ params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +17,8 @@ export default async function RequestDetail({ params }: { params: Promise<{ id: 
     q<{ id: string; original_name: string; size: number }>("SELECT id, original_name, size FROM files WHERE request_id=$1 AND kind='attachment'", [id]),
     q<{ id: number; body: string; created_at: Date }>("SELECT id, body, created_at FROM request_notes WHERE request_id=$1 ORDER BY id DESC", [id]),
   ]);
+  const proof = await q1<{ id: string }>("SELECT id FROM files WHERE request_id=$1 AND kind='payment_proof' ORDER BY created_at DESC LIMIT 1", [id]).catch(() => null);
+  const iso = (v: unknown) => (v ? new Date(v as Date).toISOString() : null);
   const country = countryOptions("fr").find((c) => c.code === r.country)?.name ?? String(r.country);
   const rows: [string, string][] = [["Nom", String(r.name)], ["E-mail", String(r.email)], ["Pays", country], ["Entreprise", String(r.company) || "—"], ["Service", String(r.service)], ["Budget", [r.budget, r.currency].filter(Boolean).join(" ") || "—"], ["Délai souhaité", String(r.deadline) || "—"], ["Langue", String(r.lang)], ["Reçue le", new Date(r.created_at as Date).toLocaleString("fr-FR")]];
   return (
@@ -29,6 +32,7 @@ export default async function RequestDetail({ params }: { params: Promise<{ id: 
         {files.length > 0 && <><h2 className="mt-6 text-xs font-bold uppercase tracking-wider text-slate-soft">Pièces jointes</h2>
           <ul className="mt-2 space-y-1.5">{files.map((f) => <li key={f.id}><a href={`/api/admin/files/${f.id}`} className="inline-flex items-center gap-2 font-semibold text-electric underline"><Paperclip className="h-4 w-4" aria-hidden="true" />{f.original_name} <span className="font-normal text-slate-soft">({Math.round(f.size / 1024)} Ko)</span></a></li>)}</ul></>}
       </div>
+      <QuotePanel csrf={session.csrf} id={id} amount={r.quote_amount == null ? null : String(r.quote_amount)} currency={String(r.quote_currency)} message={String(r.quote_message)} sentAt={iso(r.quote_sent_at)} decision={String(r.quote_decision)} paymentStatus={String(r.payment_status)} payer={String(r.payer_name)} txid={String(r.payer_txid)} method={String(r.payment_method)} declaredAt={iso(r.payment_declared_at)} confirmedAt={iso(r.payment_confirmed_at)} proofId={proof?.id ?? null} />
       <RequestActions csrf={session.csrf} id={id} status={String(r.status)} notes={notes.map((n) => ({ id: n.id, body: n.body, at: new Date(n.created_at).toLocaleString("fr-FR") }))} />
     </div>
   );

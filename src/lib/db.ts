@@ -172,6 +172,18 @@ CREATE TABLE IF NOT EXISTS customer_sessions (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS customer_id integer REFERENCES customers(id) ON DELETE SET NULL;
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS quote_amount numeric(14,2);
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS quote_currency text NOT NULL DEFAULT 'XOF';
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS quote_message text NOT NULL DEFAULT '';
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS quote_sent_at timestamptz;
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS quote_decision text NOT NULL DEFAULT '';   -- '' | accepted | declined
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS decided_at timestamptz;
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_status text NOT NULL DEFAULT '';   -- '' | declared | rejected | confirmed
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payer_name text NOT NULL DEFAULT '';
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payer_txid text NOT NULL DEFAULT '';
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_method text NOT NULL DEFAULT '';
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_declared_at timestamptz;
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_confirmed_at timestamptz;
 CREATE INDEX IF NOT EXISTS quote_requests_customer_idx ON quote_requests(customer_id);
 CREATE TABLE IF NOT EXISTS activity (
   id bigserial PRIMARY KEY,

@@ -36,6 +36,12 @@ export async function createToken(customerId: number, kind: "access" | "login"):
   return token;
 }
 
+export async function spaceLink(customerId: number, lang: string): Promise<string> {
+  const { siteUrl } = await import("./site");
+  const token = await createToken(customerId, "access");
+  return `${siteUrl()}/api/client/access?t=${encodeURIComponent(token)}&lang=${lang}`;
+}
+
 /** Vérifie un jeton de lien ; le jeton « login » ne sert qu'une fois. */
 export async function consumeToken(token: string): Promise<Customer | null> {
   if (!token || token.length < 20 || token.length > 200) return null;

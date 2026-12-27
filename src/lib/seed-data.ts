@@ -358,4 +358,8 @@ export const SETTINGS_DEFAULTS: Record<string, string> = {
   founder_name: "",
   founder_title_fr: "",
   founder_title_en: "",
+  pay_mtn: "+229 623 532 24",
+  pay_moov: "+229 656 953 25",
+  pay_holder: "",
+  pay_note: "",
 };

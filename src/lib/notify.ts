@@ -48,3 +48,80 @@ export async function notifyContact(m: { name: string; email: string; message: s
   const d = (m.lang === "fr" ? fr : en).emails;
   await sendMail({ to: m.email, subject: d.contactAckSubject, html: emailLayout(d.contactAckSubject, `<p>${escapeHtml(d.contactAckBody)}</p><p>${escapeHtml(d.ackSign)}</p>`), text: d.contactAckBody, replyTo: owner || undefined });
 }
+
+// ───────── Espace client : devis, décision, paiement ─────────
+const SP = {
+  fr: {
+    quoteSubject: "DONE WEB — Votre devis est disponible ({ref})",
+    quoteBody: "Bonjour {name}, votre devis pour la demande {ref} est disponible. Montant proposé : {amount}. Ouvrez votre espace pour le consulter, puis l'accepter ou le refuser.",
+    quoteBtn: "Consulter mon devis",
+    paidSubject: "DONE WEB — Paiement reçu en vérification ({ref})",
+    paidBody: "Bonjour {name}, nous avons bien reçu votre déclaration de paiement et votre capture d'écran pour la demande {ref}. Le paiement doit être vérifié : vous serez prévenu dès sa confirmation. Un reçu « paiement déclaré » est déjà disponible dans votre espace.",
+    paidBtn: "Ouvrir mon espace",
+    okSubject: "DONE WEB — Paiement confirmé, votre reçu est prêt ({ref})",
+    okBody: "Bonjour {name}, votre paiement pour la demande {ref} est confirmé. Votre reçu de paiement confirmé est disponible en téléchargement dans votre espace.",
+    okBtn: "Télécharger mon reçu",
+    koSubject: "DONE WEB — Paiement non retrouvé ({ref})",
+    koBody: "Bonjour {name}, nous n'avons pas pu retrouver votre paiement pour la demande {ref}. Vous pouvez renvoyer une capture d'écran depuis votre espace, ou nous contacter.",
+    koBtn: "Ouvrir mon espace",
+  },
+  en: {
+    quoteSubject: "DONE WEB — Your quote is available ({ref})",
+    quoteBody: "Hello {name}, your quote for request {ref} is available. Proposed amount: {amount}. Open your area to review it, then accept or decline it.",
+    quoteBtn: "View my quote",
+    paidSubject: "DONE WEB — Payment received, pending verification ({ref})",
+    paidBody: "Hello {name}, we received your payment declaration and screenshot for request {ref}. The payment must be verified: you will be notified once it is confirmed. A \"declared payment\" receipt is already available in your area.",
+    paidBtn: "Open my area",
+    okSubject: "DONE WEB — Payment confirmed, your receipt is ready ({ref})",
+    okBody: "Hello {name}, your payment for request {ref} is confirmed. Your confirmed payment receipt is available to download in your area.",
+    okBtn: "Download my receipt",
+    koSubject: "DONE WEB — Payment not found ({ref})",
+    koBody: "Hello {name}, we could not find your payment for request {ref}. You can send a new screenshot from your area, or contact us.",
+    koBtn: "Open my area",
+  },
+};
+
+type SpaceMail = { customerId: number; email: string; name: string; reference: string; lang: Lang; amount?: string };
+
+async function clientMail(kind: "quote" | "paid" | "ok" | "ko", m: SpaceMail) {
+  const { spaceLink } = await import("./customer");
+  const d = SP[m.lang];
+  const fill = (s: string) => s.replace("{name}", m.name).replaceAll("{ref}", m.reference).replace("{amount}", m.amount ?? "");
+  const subject = fill(d[`${kind === "quote" ? "quote" : kind === "paid" ? "paid" : kind}Subject` as keyof typeof d]);
+  const body = fill(d[`${kind}Body` as keyof typeof d]);
+  const btn = d[`${kind}Btn` as keyof typeof d];
+  const link = await spaceLink(m.customerId, m.lang);
+  const owner = await ownerEmail();
+  await sendMail({
+    to: m.email, subject, replyTo: owner || undefined,
+    html: emailLayout(subject, `<p>${escapeHtml(body)}</p><p style="margin:22px 0"><a href="${link}" style="background:#087BFF;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(btn)}</a></p><p>DONE WEB</p>`),
+    text: `${body}\n\n${link}`,
+  });
+}
+
+export const notifyQuoteSent = (m: SpaceMail) => clientMail("quote", m).catch((e) => console.error("[done-web] mail", e));
+export const notifyPaymentConfirmed = (m: SpaceMail) => clientMail("ok", m).catch((e) => console.error("[done-web] mail", e));
+export const notifyPaymentRejected = (m: SpaceMail) => clientMail("ko", m).catch((e) => console.error("[done-web] mail", e));
+
+export async function notifyPaymentDeclared(m: SpaceMail & { payer: string; txid: string }) {
+  await clientMail("paid", m).catch((e) => console.error("[done-web] mail", e));
+  const owner = await ownerEmail();
+  if (owner) {
+    await sendMail({
+      to: owner, subject: `[DONE WEB] Paiement déclaré ${m.reference} — ${m.name}`, replyTo: m.email,
+      html: emailLayout(`Paiement déclaré ${m.reference}`, `<table style="font-size:14px">${row("Client", `${m.name} <${m.email}>`)}${row("Montant", m.amount ?? "")}${row("Payeur", m.payer || "—")}${row("Transaction", m.txid || "—")}</table><p>Vérifiez la réception sur votre compte MoMo/Moov, puis cliquez sur « Paiement confirmé » dans l'administration.</p><p><a href="${absoluteUrl("/admin/requests")}" style="background:#087BFF;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Ouvrir l'administration</a></p>`),
+      text: `Paiement déclaré ${m.reference}\n${m.name} <${m.email}>\nMontant: ${m.amount}\nVérifiez puis confirmez dans l'administration.`,
+    }).catch(() => {});
+  }
+}
+
+export async function notifyDecision(m: { reference: string; name: string; email: string; decision: "accepted" | "declined" }) {
+  const owner = await ownerEmail();
+  if (!owner) return;
+  const label = m.decision === "accepted" ? "ACCEPTÉ" : "REFUSÉ";
+  await sendMail({
+    to: owner, subject: `[DONE WEB] Devis ${label} — ${m.reference} (${m.name})`, replyTo: m.email,
+    html: emailLayout(`Devis ${label.toLowerCase()} ${m.reference}`, `<p>${escapeHtml(m.name)} (${escapeHtml(m.email)}) a <strong>${m.decision === "accepted" ? "accepté" : "refusé"}</strong> votre devis.</p>`),
+    text: `${m.name} <${m.email}> a ${m.decision === "accepted" ? "accepté" : "refusé"} le devis ${m.reference}.`,
+  }).catch(() => {});
+}

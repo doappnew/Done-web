@@ -3,6 +3,9 @@ import Link from "next/link";
 import { PageHero } from "@/components/ui";
 import { AccountLogin } from "@/components/AccountLogin";
 import { AccountLogout } from "@/components/AccountLogout";
+import { QuoteResponse } from "@/components/QuoteResponse";
+import { PaymentProof } from "@/components/PaymentProof";
+import { formatAmount } from "@/lib/receipt-format";
 import { buildMetadata } from "@/lib/metadata";
 import { getDict } from "@/lib/i18n";
 import { langOnly, pageContext } from "@/lib/page-context";
@@ -19,7 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return { ...meta, robots: { index: false, follow: false } };
 }
 
-type Row = { reference: string; service: string; description: string; status: string; created_at: string };
+type Row = {
+  reference: string; service: string; description: string; status: string; created_at: string;
+  quote_amount: string | null; quote_currency: string; quote_message: string; quote_sent_at: string | null;
+  quote_decision: string; payment_status: string;
+};
 
 export default async function AccountPage({
   params,
@@ -28,7 +35,7 @@ export default async function AccountPage({
   params: Promise<{ lang: string }>;
   searchParams: Promise<{ e?: string }>;
 }) {
-  const { lang, dict, contact } = await pageContext(params);
+  const { lang, dict, contact, settings } = await pageContext(params);
   const sp = await searchParams;
   const d = dict.accountPage;
   const cats = dict.quotePage.categories as Record<string, string>;
@@ -37,10 +44,16 @@ export default async function AccountPage({
   let rows: Row[] = [];
   if (customer) {
     rows = await q<Row>(
-      "SELECT reference, service, description, status, created_at FROM quote_requests WHERE customer_id = $1 ORDER BY created_at DESC",
+      "SELECT reference, service, description, status, created_at, quote_amount, quote_currency, quote_message, quote_sent_at, quote_decision, payment_status FROM quote_requests WHERE customer_id = $1 ORDER BY created_at DESC",
       [customer.id]
     );
   }
+  const methods = [
+    { id: "mtn", label: "MTN MoMo", number: (settings.pay_mtn ?? "").trim() },
+    { id: "moov", label: "Moov Money", number: (settings.pay_moov ?? "").trim() },
+  ].filter((m) => m.number);
+  const holder = (settings.pay_holder ?? "").trim();
+  const payNote = (settings.pay_note ?? "").trim();
   const statusLabel = (s: string) => (d.statuses as Record<string, string>)[s] ?? REQUEST_STATUSES.find((x) => x.value === s)?.label ?? s;
   const fmt = new Intl.DateTimeFormat(lang === "fr" ? "fr-FR" : "en-GB", { dateStyle: "long", timeZone: "Africa/Porto-Novo" });
 
@@ -79,6 +92,53 @@ export default async function AccountPage({
                         <p className="font-semibold text-slate-soft">{d.project}</p>
                         <p className="mt-1 whitespace-pre-line leading-relaxed">{r.description}</p>
                       </div>
+                      {r.quote_sent_at && r.quote_amount && (
+                        <div className="mt-5 rounded-2xl border border-electric/30 bg-white p-5">
+                          <h3 className="text-lg font-extrabold">{d.quoteTitle}</h3>
+                          <p className="mt-2 text-sm font-semibold text-slate-soft">{d.quoteAmount}</p>
+                          <p className="text-3xl font-extrabold text-electric">{formatAmount(r.quote_amount)} {r.quote_currency}</p>
+                          {r.quote_message && (<><p className="mt-4 text-sm font-semibold text-slate-soft">{d.quoteMessage}</p><p className="mt-1 whitespace-pre-line text-sm leading-relaxed">{r.quote_message}</p></>)}
+                          {r.quote_decision === "" && <QuoteResponse reference={r.reference} t={d} />}
+                          {r.quote_decision === "declined" && <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-slate-soft">{d.declinedMsg}</p>}
+                          {r.quote_decision === "accepted" && (
+                            <div className="mt-5 border-t border-[#dbe5f6] pt-5">
+                              {r.payment_status === "confirmed" ? (
+                                <div className="rounded-xl bg-emerald-50 p-4">
+                                  <p className="font-extrabold text-emerald-800">{d.confirmedTitle}</p>
+                                  <p className="mt-1 text-sm text-emerald-900">{d.confirmedHelp}</p>
+                                  <a href={`/api/client/requests/${r.reference}/receipt`} className="btn btn-primary mt-4">{d.receiptConfirmed}</a>
+                                </div>
+                              ) : r.payment_status === "declared" ? (
+                                <div className="rounded-xl bg-amber-50 p-4">
+                                  <p className="font-extrabold text-amber-800">{d.declaredTitle}</p>
+                                  <p className="mt-1 text-sm text-amber-900">{d.declaredHelp}</p>
+                                  <a href={`/api/client/requests/${r.reference}/receipt`} className="btn border border-[#c9d6ee] bg-white text-night mt-4">{d.receiptDeclared}</a>
+                                </div>
+                              ) : (
+                                <>
+                                  <p className="text-sm text-slate-soft">{d.acceptedMsg}</p>
+                                  <h3 className="mt-4 text-lg font-extrabold">{d.payTitle}</h3>
+                                  {r.payment_status === "rejected" && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">{d.rejectedMsg}</p>}
+                                  <p className="mt-2 text-sm text-slate-soft">{d.payIntro}</p>
+                                  <p className="mt-3 text-sm"><span className="font-semibold text-slate-soft">{d.payAmount} : </span><strong>{formatAmount(r.quote_amount)} {r.quote_currency}</strong></p>
+                                  {methods.length > 0 ? (
+                                    <ul className="mt-3 space-y-2">
+                                      {methods.map((m) => (
+                                        <li key={m.id} className="rounded-xl bg-mist px-4 py-3 text-sm"><span className="font-semibold">{m.label}</span> — {d.payTo} <strong className="select-all">{m.number}</strong></li>
+                                      ))}
+                                    </ul>
+                                  ) : null}
+                                  {holder && <p className="mt-2 text-sm"><span className="font-semibold text-slate-soft">{d.payHolder} : </span>{holder}</p>}
+                                  {payNote && <p className="mt-2 text-sm text-slate-soft">{payNote}</p>}
+                                  <p className="mt-2 text-sm text-slate-soft">{d.payMotif.replace("{ref}", r.reference)}</p>
+                                  <p className="mt-5 text-sm font-semibold">{d.payAfter}</p>
+                                  <PaymentProof reference={r.reference} methods={methods} t={d} />
+                                </>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      )}
                       {r.status === "new" || r.status === "to_review" ? (
                         <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-slate-soft">{d.next}</p>
                       ) : null}

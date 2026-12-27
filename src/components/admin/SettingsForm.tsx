@@ -6,6 +6,7 @@ const FIELDS: [string, string, string][] = [
   ["contact_email", "E-mail professionnel public", "contact@votredomaine.com"], ["whatsapp", "Numéro WhatsApp (format international)", "22901234567"],
   ["social_linkedin", "LinkedIn (URL)", "https://linkedin.com/…"], ["social_github", "GitHub (URL)", ""], ["social_x", "X (URL)", ""], ["social_facebook", "Facebook (URL)", ""], ["social_instagram", "Instagram (URL)", ""], ["social_youtube", "YouTube (URL)", ""],
   ["timezone_label", "Fuseau horaire affiché", "WAT (UTC+1)"], ["hours_fr", "Horaires de disponibilité (FR)", "Lun–Ven, 9 h–18 h"], ["hours_en", "Availability hours (EN)", "Mon–Fri, 9 am–6 pm"],
+  ["pay_mtn", "Paiement : numéro MTN MoMo", "+229 …"], ["pay_moov", "Paiement : numéro Moov Money", "+229 …"], ["pay_holder", "Paiement : nom du titulaire (affiché au client)", ""], ["pay_note", "Paiement : consigne supplémentaire (optionnel)", "Ex. : transfert depuis un autre pays, nous contacter"],
   ["founder_name", "Nom du fondateur (affiché sur À propos)", ""], ["founder_title_fr", "Fonction (FR)", ""], ["founder_title_en", "Title (EN)", ""],
 ];
 
