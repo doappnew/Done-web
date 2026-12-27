@@ -10,13 +10,13 @@ import { serviceIconKey } from "@/lib/visuals";
 
 export function ServicesGrid({ lang, dict, services }: { lang: Lang; dict: Dict; services: ServiceRow[] }) {
   return (
-    <section className="relative overflow-hidden bg-mist py-16 sm:py-24" aria-labelledby="services-title">
-      <div className="pattern-dots pointer-events-none absolute inset-0" aria-hidden="true" />
-      <span className="pointer-events-none absolute -left-28 top-24 h-96 w-96 rounded-full bg-violet/10 blur-3xl" aria-hidden="true" />
-      <span className="pointer-events-none absolute -right-28 bottom-10 h-96 w-96 rounded-full bg-sky/15 blur-3xl" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-blue-a py-16 sm:py-24" aria-labelledby="services-title">
+      <div className="pattern-white pointer-events-none absolute inset-0" aria-hidden="true" />
+      <span className="pointer-events-none absolute -left-28 top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
+      <span className="pointer-events-none absolute -right-28 bottom-10 h-96 w-96 rounded-full bg-white/10 blur-3xl" aria-hidden="true" />
       <div className="container-x relative">
         <Reveal>
-          <SectionTitle id="services-title" dark={false} title={dict.servicesSection.title} subtitle={dict.servicesSection.subtitle} />
+          <SectionTitle id="services-title" title={dict.servicesSection.title} subtitle={dict.servicesSection.subtitle} />
         </Reveal>
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
           {services.map((s, i) => {

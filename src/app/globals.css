@@ -302,3 +302,39 @@
 .card-tint-a { background-image: radial-gradient(420px 220px at 100% 0%, rgba(0,184,217,.28), transparent 70%), linear-gradient(160deg, rgba(16,52,112,.82), rgba(8,28,64,.82)); }
 .card-tint-b { background-image: radial-gradient(420px 220px at 0% 0%, rgba(37,99,235,.4), transparent 70%), linear-gradient(160deg, rgba(14,43,92,.82), rgba(7,24,56,.82)); }
 @media (prefers-reduced-motion: reduce) { .marquee-track, .beam { animation: none !important; } }
+
+/* Sections à fond bleu électrique : points blancs; cartes bleues à fine bordure blanche */
+.pattern-white {
+  background-image: radial-gradient(rgba(255,255,255,0.28) 1.2px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 78%);
+}
+.card-blue {
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #2563eb 0%, #1d4ed8 60%, #173b70 100%);
+  border: 1.5px solid rgba(255,255,255,0.9);
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px -18px rgba(23,59,112,0.75);
+  color: #fff;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s;
+}
+.card-blue:hover { transform: translateY(-5px); box-shadow: 0 26px 50px -18px rgba(23,59,112,0.9); }
+
+/* Fonds bleus mêlant bleu nuit et bleu électrique */
+.bg-blue-a {
+  background:
+    radial-gradient(60% 50% at 100% 100%, rgba(7,23,46,.95) 0%, transparent 70%),
+    radial-gradient(45% 40% at 0% 0%, rgba(0,184,217,.35) 0%, transparent 70%),
+    linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #173b70 100%);
+}
+.bg-blue-b {
+  background:
+    radial-gradient(55% 55% at 85% 10%, rgba(37,99,235,.85) 0%, transparent 70%),
+    radial-gradient(45% 45% at 5% 95%, rgba(139,92,246,.30) 0%, transparent 70%),
+    linear-gradient(160deg, #07172e 0%, #10233f 45%, #173b70 100%);
+}
+.card-blue.card-night {
+  background: linear-gradient(145deg, #173b70 0%, #10233f 60%, #07172e 100%);
+  box-shadow: 0 18px 40px -18px rgba(7,23,46,0.9);
+}

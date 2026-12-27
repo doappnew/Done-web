@@ -51,15 +51,15 @@ export function TestimonialCards({ testimonials, lang, dark = true, clamp = fals
 export function TestimonialsStrip({ lang, title, testimonials, buttonLabel }: { lang: Lang; title: string; testimonials: TestimonialRow[]; buttonLabel: string }) {
   if (testimonials.length === 0) return null;
   return (
-    <section className="relative overflow-hidden bg-white py-16 sm:py-24" aria-labelledby="reviews-title">
-      <div className="pattern-dots pointer-events-none absolute inset-0" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-blue-a py-16 sm:py-24" aria-labelledby="reviews-title">
+      <div className="pattern-white pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="container-x relative">
-        <SectionTitle id="reviews-title" dark={false} title={title} />
+        <SectionTitle id="reviews-title" title={title} />
         <div className="mt-10">
           <TestimonialCards testimonials={testimonials.slice(0, 3)} lang={lang} dark={false} clamp />
         </div>
         <div className="mt-10 text-center">
-          <Link href={pagePath(lang, "reviews")} className="btn btn-primary !min-h-[3.5rem] !px-8">
+          <Link href={pagePath(lang, "reviews")} className="btn btn-dark !min-h-[3.5rem] !bg-white !px-8 !text-night hover:!bg-mist">
             {buttonLabel} ({testimonials.length})
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>

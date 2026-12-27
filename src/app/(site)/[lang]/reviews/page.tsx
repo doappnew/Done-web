@@ -22,7 +22,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ lang: 
   return (
     <>
       <PageHero eyebrow={r.eyebrow} title={r.title} intro={r.intro} />
-      <div className="bg-mist py-16 sm:py-24">
+      <div className="bg-blue-b py-16 sm:py-24">
         <div className="container-x">
           {list.length > 0 ? (
             <TestimonialCards testimonials={list} lang={lang} dark={false} />
