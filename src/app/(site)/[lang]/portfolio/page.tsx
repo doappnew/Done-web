@@ -35,10 +35,10 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
             const url = safeUrl(p.url);
             return (
               <Reveal key={p.id}>
-                <article id={p.slug} className="card-light scroll-mt-28 overflow-hidden lg:grid lg:grid-cols-[1.5fr_1fr]">
+                <article id={p.slug} className="card-light scroll-mt-28 overflow-hidden lg:grid lg:grid-cols-[minmax(0,26rem)_1fr]">
                   <div className="relative bg-night">
                     {slideSet ? (
-                      <ProjectVideo video={slideSet} alt={`${p.name} — ${t.summary}`} className="h-full !aspect-auto min-h-[300px] lg:min-h-[540px]" />
+                      <ProjectVideo video={slideSet} alt={`${p.name} — ${t.summary}`} className="aspect-[3/4] sm:aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[560px]" />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={img.src} alt={`${p.name} — ${t.summary}`} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover" />
