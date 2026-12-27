@@ -14,6 +14,7 @@ const PAGES: { id: PageId; priority: number; changeFrequency: "weekly" | "monthl
   { id: "reviews", priority: 0.4, changeFrequency: "monthly" },
   { id: "privacy", priority: 0.2, changeFrequency: "yearly" },
   { id: "terms", priority: 0.2, changeFrequency: "yearly" },
+  { id: "legal", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

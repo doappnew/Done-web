@@ -48,6 +48,10 @@ export const en: Dict = {
       title: "Privacy policy | DONE WEB",
       description: "How DONE WEB collects, uses and protects your personal data.",
     },
+    legal: {
+      title: "Legal notice | DONE WEB",
+      description: "Publisher, hosting and intellectual property of the DONE WEB website.",
+    },
     terms: {
       title: "Terms of service | DONE WEB",
       description: "General terms applicable to the services offered by DONE WEB.",
@@ -340,6 +344,7 @@ export const en: Dict = {
     legalTitle: "Legal",
     privacy: "Privacy policy",
     terms: "Terms of service",
+    legal: "Legal notice",
     rights: "All rights reserved.",
     contactSoon: "Contact details coming soon",
     admin: "Admin area",
@@ -347,6 +352,35 @@ export const en: Dict = {
   notFound: {
     title: "Page not found",
     text: "The page you are looking for does not exist or has been moved.",
+  },
+  legalPage: {
+    eyebrow: "Legal information",
+    title: "Legal notice",
+    sections: [
+      {
+        h: "Site publisher",
+        p: [
+          "The DONE WEB website is published by {name}, a Beninese web entrepreneur who operates independently under the DONE WEB brand. {name} is also the publication director.",
+          "Contact: {email}",
+        ],
+      },
+      {
+        h: "Hosting",
+        p: [
+          "The site is hosted by Render (Render Services, Inc.). The site's data is stored with Supabase, in the Europe region (Frankfurt).",
+        ],
+      },
+      {
+        h: "Intellectual property",
+        p: [
+          "The texts, visuals, logos and graphics of this site are the property of DONE WEB unless stated otherwise. The names and visuals of the applications shown in the portfolio belong to their respective authors. Any reproduction without written permission is prohibited.",
+        ],
+      },
+      {
+        h: "Personal data",
+        p: ["The processing of personal data is described in the privacy policy."],
+      },
+    ],
   },
   privacyPage: {
     eyebrow: "Legal",

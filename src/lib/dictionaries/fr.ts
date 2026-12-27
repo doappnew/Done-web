@@ -50,6 +50,10 @@ export const fr = {
       title: "Conditions générales de service | DONE WEB",
       description: "Conditions générales applicables aux services proposés par DONE WEB.",
     },
+    legal: {
+      title: "Mentions légales | DONE WEB",
+      description: "Éditeur, hébergement et propriété intellectuelle du site DONE WEB.",
+    },
   },
   nav: {
     home: "Accueil",
@@ -338,6 +342,7 @@ export const fr = {
     legalTitle: "Informations légales",
     privacy: "Politique de confidentialité",
     terms: "Conditions générales",
+    legal: "Mentions légales",
     rights: "Tous droits réservés.",
     contactSoon: "Coordonnées bientôt disponibles",
     admin: "Espace administrateur",
@@ -345,6 +350,35 @@ export const fr = {
   notFound: {
     title: "Page introuvable",
     text: "La page que vous cherchez n'existe pas ou a été déplacée.",
+  },
+  legalPage: {
+    eyebrow: "Informations légales",
+    title: "Mentions légales",
+    sections: [
+      {
+        h: "Éditeur du site",
+        p: [
+          "Le site DONE WEB est édité par {name}, web-entrepreneur de nationalité béninoise, qui exerce de façon indépendante sous la marque DONE WEB. {name} est également le directeur de la publication.",
+          "Contact : {email}",
+        ],
+      },
+      {
+        h: "Hébergement",
+        p: [
+          "Le site est hébergé par Render (Render Services, Inc.). Les données du site sont stockées chez Supabase, dans la région Europe (Francfort).",
+        ],
+      },
+      {
+        h: "Propriété intellectuelle",
+        p: [
+          "Les textes, visuels, logos et éléments graphiques du site sont la propriété de DONE WEB, sauf mention contraire. Les noms et visuels des applications présentées dans les réalisations appartiennent à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite.",
+        ],
+      },
+      {
+        h: "Données personnelles",
+        p: ["Le traitement des données personnelles est décrit dans la politique de confidentialité."],
+      },
+    ],
   },
   privacyPage: {
     eyebrow: "Informations légales",
