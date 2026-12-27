@@ -57,6 +57,10 @@ export function servicePath(lang: Lang, slug: string): string {
   return `/${lang}/${SLUGS.services[lang]}/${slug}`;
 }
 
+export function projectPath(lang: Lang, slug: string): string {
+  return `/${lang}/${SLUGS.portfolio[lang]}/${slug}`;
+}
+
 export function pagePath(lang: Lang, page: PageId, hash?: string): string {
   const slug = SLUGS[page][lang];
   const base = slug ? `/${lang}/${slug}` : `/${lang}`;

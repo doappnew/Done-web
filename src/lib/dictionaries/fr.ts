@@ -77,6 +77,10 @@ export const fr = {
   common: {
     learnMore: "En savoir plus",
     discoverService: "Découvrir le service",
+    projectDetails: "Voir le détail du projet",
+    backToPortfolio: "Toutes les réalisations",
+    similarProject: "Un projet comme celui-ci ?",
+    otherProjects: "Autres réalisations",
     readMore: "Lire plus",
     readLess: "Lire moins",
     requestQuote: "Demander un devis",

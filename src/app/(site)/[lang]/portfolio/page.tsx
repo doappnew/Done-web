@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExternalLink, Info } from "lucide-react";
 import { PageHero, CtaBand, StatusBadge } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
@@ -6,7 +7,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { getProjects } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { langOnly, pageContext } from "@/lib/page-context";
-import { pagePath } from "@/lib/routes";
+import { pagePath, projectPath } from "@/lib/routes";
 import { projectImage, projectVideo } from "@/lib/visuals";
 import { ProjectVideo } from "@/components/ProjectVideo";
 import { ReadMore } from "@/components/ReadMore";
@@ -64,11 +65,14 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                         <p className="mt-2 text-slate-soft">{p.tech.join(" · ")}</p>
                       </>
                     )}
-                    {url && (
-                      <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8">
-                        {dict.common.visitProject}<ExternalLink className="h-4 w-4" aria-hidden="true" />
-                      </a>
-                    )}
+                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      {url && (
+                        <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                          {dict.common.visitProject}<ExternalLink className="h-4 w-4" aria-hidden="true" />
+                        </a>
+                      )}
+                      <Link href={projectPath(lang, p.slug)} className="font-semibold text-electric underline-offset-4 hover:underline">{dict.common.projectDetails}</Link>
+                    </div>
                   </div>
                 </article>
               </Reveal>

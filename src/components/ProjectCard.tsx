@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { StatusBadge } from "./ui";
-import { pagePath, type Lang } from "@/lib/routes";
+import { projectPath, type Lang } from "@/lib/routes";
 import type { Dict } from "@/lib/dictionaries/fr";
 import type { ProjectRow } from "@/lib/data";
 import { projectImage, projectVideo } from "@/lib/visuals";
@@ -15,7 +15,7 @@ export function ProjectCard({ project, lang, dict }: { project: ProjectRow; lang
   const alt = `${project.name} — ${t.summary}`;
   return (
     <Link
-      href={pagePath(lang, "portfolio", project.slug)}
+      href={projectPath(lang, project.slug)}
       className="card-light group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(8,123,255,0.45)]"
     >
       <div className={`relative overflow-hidden bg-night ${slideSet ? "" : "aspect-[4/3]"}`}>

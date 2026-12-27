@@ -79,6 +79,10 @@ export const en: Dict = {
   common: {
     learnMore: "Learn more",
     discoverService: "Discover the service",
+    projectDetails: "View project details",
+    backToPortfolio: "All projects",
+    similarProject: "A project like this one?",
+    otherProjects: "Other projects",
     readMore: "Read more",
     readLess: "Read less",
     requestQuote: "Request a quote",
