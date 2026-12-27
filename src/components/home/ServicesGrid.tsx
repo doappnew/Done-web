@@ -4,7 +4,7 @@ import { Reveal } from "../Reveal";
 import { ServiceIcon } from "../ServiceIcon";
 import { SectionTitle } from "../ui";
 import { Aurora } from "../Aurora";
-import { pagePath, type Lang } from "@/lib/routes";
+import { servicePath, type Lang } from "@/lib/routes";
 import type { Dict } from "@/lib/dictionaries/fr";
 import type { ServiceRow } from "@/lib/data";
 import { serviceIconKey } from "@/lib/visuals";
@@ -43,7 +43,7 @@ export function ServicesGrid({ lang, dict, services }: { lang: Lang; dict: Dict;
                       ))}
                     </ul>
                     <Link
-                      href={pagePath(lang, "services", s.slug)}
+                      href={servicePath(lang, s.slug)}
                       className="mt-6 inline-flex items-center gap-2 pt-1 text-sm font-bold text-sky after:absolute after:inset-0 after:content-[''] hover:text-white"
                     >
                       {dict.common.discoverService}

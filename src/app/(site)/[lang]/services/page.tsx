@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/metadata";
 import { getServices } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { langOnly, pageContext } from "@/lib/page-context";
-import { pagePath } from "@/lib/routes";
+import { pagePath, servicePath } from "@/lib/routes";
 import { serviceImage } from "@/lib/visuals";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -53,9 +53,12 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
                         <li key={f} className="flex gap-2.5 text-[0.95rem]"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky" aria-hidden="true" />{f}</li>
                       ))}
                     </ul>
-                    <Link href={`${pagePath(lang, "quote")}?service=${cat}`} className="btn btn-primary mt-8">
-                      {sp.quoteFor}<ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                      <Link href={`${pagePath(lang, "quote")}?service=${cat}`} className="btn btn-primary">
+                        {sp.quoteFor}<ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                      <Link href={servicePath(lang, s.slug)} className="font-semibold text-electric underline-offset-4 hover:underline">{dict.common.discoverService}</Link>
+                    </div>
                   </div>
                 </Reveal>
               </section>

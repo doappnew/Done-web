@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { LANGS, pagePath, type PageId } from "@/lib/routes";
 import { absoluteUrl } from "@/lib/site";
+import { servicePath } from "@/lib/routes";
+import { SERVICES_SEED } from "@/lib/seed-data";
 
 export const dynamic = "force-static";
 
@@ -19,7 +21,16 @@ const PAGES: { id: PageId; priority: number; changeFrequency: "weekly" | "monthl
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  return PAGES.flatMap((p) =>
+  const services = SERVICES_SEED.flatMap((s) =>
+    LANGS.map((lang) => ({
+      url: absoluteUrl(servicePath(lang, s.slug)),
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages: Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(servicePath(l, s.slug))])) },
+    }))
+  );
+  return [...services, ...PAGES.flatMap((p) =>
     LANGS.map((lang) => ({
       url: absoluteUrl(pagePath(lang, p.id)),
       lastModified,
@@ -29,5 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(pagePath(l, p.id))])),
       },
     }))
-  );
+  )];
 }

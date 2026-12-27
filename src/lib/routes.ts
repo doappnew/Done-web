@@ -53,6 +53,10 @@ export function isLang(value: string | undefined | null): value is Lang {
   return !!value && (LANGS as readonly string[]).includes(value);
 }
 
+export function servicePath(lang: Lang, slug: string): string {
+  return `/${lang}/${SLUGS.services[lang]}/${slug}`;
+}
+
 export function pagePath(lang: Lang, page: PageId, hash?: string): string {
   const slug = SLUGS[page][lang];
   const base = slug ? `/${lang}/${slug}` : `/${lang}`;
