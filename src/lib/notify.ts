@@ -64,6 +64,9 @@ const SP = {
     koSubject: "DONE WEB — Paiement non retrouvé ({ref})",
     koBody: "Bonjour {name}, nous n'avons pas pu retrouver votre paiement pour la demande {ref}. Vous pouvez renvoyer une capture d'écran depuis votre espace, ou nous contacter.",
     koBtn: "Ouvrir mon espace",
+    balSubject: "DONE WEB — Votre projet est livré : solde à régler ({ref})",
+    balBody: "Bonjour {name}, votre projet {ref} est livré. Il reste à régler le solde, soit {amount} (2e tranche). Ouvrez votre espace pour voir les moyens de paiement et envoyer votre preuve.",
+    balBtn: "Régler le solde",
   },
   en: {
     quoteSubject: "DONE WEB — Your quote is available ({ref})",
@@ -78,16 +81,19 @@ const SP = {
     koSubject: "DONE WEB — Payment not found ({ref})",
     koBody: "Hello {name}, we could not find your payment for request {ref}. You can send a new screenshot from your area, or contact us.",
     koBtn: "Open my area",
+    balSubject: "DONE WEB — Your project is delivered: balance due ({ref})",
+    balBody: "Hello {name}, your project {ref} is delivered. The balance remains to be paid: {amount} (2nd instalment). Open your area to see the payment methods and send your proof.",
+    balBtn: "Pay the balance",
   },
 };
 
-type SpaceMail = { customerId: number; email: string; name: string; reference: string; lang: Lang; amount?: string };
+type SpaceMail = { customerId: number; email: string; name: string; reference: string; lang: Lang; amount?: string; tranche?: string };
 
-async function clientMail(kind: "quote" | "paid" | "ok" | "ko", m: SpaceMail) {
+async function clientMail(kind: "quote" | "paid" | "ok" | "ko" | "bal", m: SpaceMail) {
   const { spaceLink } = await import("./customer");
   const d = SP[m.lang];
-  const fill = (s: string) => s.replace("{name}", m.name).replaceAll("{ref}", m.reference).replace("{amount}", m.amount ?? "");
-  const subject = fill(d[`${kind === "quote" ? "quote" : kind === "paid" ? "paid" : kind}Subject` as keyof typeof d]);
+  const fill = (s: string) => s.replace("{name}", m.name).replaceAll("{ref}", m.tranche ? `${m.reference} · ${m.tranche}` : m.reference).replace("{amount}", m.amount ?? "");
+  const subject = fill(d[`${kind}Subject` as keyof typeof d]);
   const body = fill(d[`${kind}Body` as keyof typeof d]);
   const btn = d[`${kind}Btn` as keyof typeof d];
   const link = await spaceLink(m.customerId, m.lang);
@@ -99,6 +105,7 @@ async function clientMail(kind: "quote" | "paid" | "ok" | "ko", m: SpaceMail) {
   });
 }
 
+export const notifyBalanceDue = (m: SpaceMail) => clientMail("bal", m).catch((e) => console.error("[done-web] mail", e));
 export const notifyQuoteSent = (m: SpaceMail) => clientMail("quote", m).catch((e) => console.error("[done-web] mail", e));
 export const notifyPaymentConfirmed = (m: SpaceMail) => clientMail("ok", m).catch((e) => console.error("[done-web] mail", e));
 export const notifyPaymentRejected = (m: SpaceMail) => clientMail("ko", m).catch((e) => console.error("[done-web] mail", e));

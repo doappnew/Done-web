@@ -184,6 +184,35 @@ ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payer_txid text NOT NULL DEF
 ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_method text NOT NULL DEFAULT '';
 ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_declared_at timestamptz;
 ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS payment_confirmed_at timestamptz;
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS quote_deposit_percent integer NOT NULL DEFAULT 50;
+CREATE TABLE IF NOT EXISTS request_payments (
+  id serial PRIMARY KEY,
+  request_id integer NOT NULL REFERENCES quote_requests(id) ON DELETE CASCADE,
+  tranche text NOT NULL,                       -- deposit | balance
+  amount numeric(14,2) NOT NULL,
+  currency text NOT NULL,
+  status text NOT NULL DEFAULT 'due',          -- due | declared | rejected | confirmed
+  payer_name text NOT NULL DEFAULT '',
+  payer_txid text NOT NULL DEFAULT '',
+  method text NOT NULL DEFAULT '',
+  declared_at timestamptz,
+  confirmed_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (request_id, tranche)
+);
+ALTER TABLE files ADD COLUMN IF NOT EXISTS payment_id integer;
+UPDATE quote_requests SET quote_deposit_percent = 100
+  WHERE payment_status <> '' AND NOT EXISTS (SELECT 1 FROM request_payments p WHERE p.request_id = quote_requests.id);
+INSERT INTO request_payments(request_id, tranche, amount, currency, status, payer_name, payer_txid, method, declared_at, confirmed_at)
+  SELECT id, 'deposit', ROUND(quote_amount * quote_deposit_percent / 100.0, CASE WHEN quote_currency IN ('XOF','XAF') THEN 0 ELSE 2 END),
+         quote_currency, CASE payment_status WHEN 'confirmed' THEN 'confirmed' WHEN 'declared' THEN 'declared' WHEN 'rejected' THEN 'rejected' ELSE 'due' END,
+         payer_name, payer_txid, payment_method, payment_declared_at, payment_confirmed_at
+    FROM quote_requests q
+   WHERE quote_amount IS NOT NULL AND quote_decision = 'accepted'
+     AND NOT EXISTS (SELECT 1 FROM request_payments p WHERE p.request_id = q.id)
+  ON CONFLICT DO NOTHING;
+UPDATE files f SET payment_id = p.id FROM request_payments p
+  WHERE f.kind = 'payment_proof' AND f.payment_id IS NULL AND f.request_id = p.request_id AND p.tranche = 'deposit';
 CREATE INDEX IF NOT EXISTS quote_requests_customer_idx ON quote_requests(customer_id);
 CREATE TABLE IF NOT EXISTS activity (
   id bigserial PRIMARY KEY,

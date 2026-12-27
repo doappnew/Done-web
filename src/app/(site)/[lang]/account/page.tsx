@@ -25,8 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 type Row = {
   reference: string; service: string; description: string; status: string; created_at: string;
   quote_amount: string | null; quote_currency: string; quote_message: string; quote_sent_at: string | null;
-  quote_decision: string; payment_status: string;
+  quote_decision: string; id: number; quote_deposit_percent: number;
+  pays: Pay[];
 };
+type Pay = { tranche: "deposit" | "balance"; amount: string; currency: string; status: string };
 
 export default async function AccountPage({
   params,
@@ -44,9 +46,10 @@ export default async function AccountPage({
   let rows: Row[] = [];
   if (customer) {
     rows = await q<Row>(
-      "SELECT reference, service, description, status, created_at, quote_amount, quote_currency, quote_message, quote_sent_at, quote_decision, payment_status FROM quote_requests WHERE customer_id = $1 ORDER BY created_at DESC",
+      "SELECT id, reference, service, description, status, created_at, quote_amount, quote_currency, quote_message, quote_sent_at, quote_decision, quote_deposit_percent FROM quote_requests WHERE customer_id = $1 ORDER BY created_at DESC",
       [customer.id]
     );
+    for (const r of rows) r.pays = await q<Pay>("SELECT tranche, amount, currency, status FROM request_payments WHERE request_id = $1 ORDER BY id", [r.id]);
   }
   const methods = [
     { id: "mtn", label: "MTN MoMo", number: (settings.pay_mtn ?? "").trim() },
@@ -105,39 +108,60 @@ export default async function AccountPage({
                           {r.quote_decision === "declined" && <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-slate-soft">{d.declinedMsg}</p>}
                           {r.quote_decision === "accepted" && (
                             <div className="mt-5 border-t border-[#dbe5f6] pt-5">
-                              {r.payment_status === "confirmed" ? (
-                                <div className="rounded-xl bg-emerald-50 p-4">
-                                  <p className="font-extrabold text-emerald-800">{d.confirmedTitle}</p>
-                                  <p className="mt-1 text-sm text-emerald-900">{d.confirmedHelp}</p>
-                                  <a href={`/api/client/requests/${r.reference}/receipt`} className="btn btn-primary mt-4">{d.receiptConfirmed}</a>
-                                </div>
-                              ) : r.payment_status === "declared" ? (
-                                <div className="rounded-xl bg-amber-50 p-4">
-                                  <p className="font-extrabold text-amber-800">{d.declaredTitle}</p>
-                                  <p className="mt-1 text-sm text-amber-900">{d.declaredHelp}</p>
-                                  <a href={`/api/client/requests/${r.reference}/receipt`} className="btn border border-[#c9d6ee] bg-white text-night mt-4">{d.receiptDeclared}</a>
-                                </div>
-                              ) : (
-                                <>
-                                  <p className="text-sm text-slate-soft">{d.acceptedMsg}</p>
-                                  <h3 className="mt-4 text-lg font-extrabold">{d.payTitle}</h3>
-                                  {r.payment_status === "rejected" && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">{d.rejectedMsg}</p>}
-                                  <p className="mt-2 text-sm text-slate-soft">{d.payIntro}</p>
-                                  <p className="mt-3 text-sm"><span className="font-semibold text-slate-soft">{d.payAmount} : </span><strong>{formatAmount(r.quote_amount)} {r.quote_currency}</strong></p>
-                                  {methods.length > 0 ? (
-                                    <ul className="mt-3 space-y-2">
-                                      {methods.map((m) => (
-                                        <li key={m.id} className="rounded-xl bg-mist px-4 py-3 text-sm"><span className="font-semibold">{m.label}</span> — {d.payTo} <strong className="select-all">{m.number}</strong></li>
-                                      ))}
-                                    </ul>
-                                  ) : null}
-                                  {holder && <p className="mt-2 text-sm"><span className="font-semibold text-slate-soft">{d.payHolder} : </span>{holder}</p>}
-                                  {payNote && <p className="mt-2 text-sm text-slate-soft">{payNote}</p>}
-                                  <p className="mt-2 text-sm text-slate-soft">{d.payMotif.replace("{ref}", r.reference)}</p>
-                                  <p className="mt-5 text-sm font-semibold">{d.payAfter}</p>
-                                  <PaymentProof reference={r.reference} methods={methods} t={d} />
-                                </>
-                              )}
+                              <p className="text-sm text-slate-soft">{d.acceptedMsg}</p>
+                              {(() => {
+                                const dep = r.pays.find((x) => x.tranche === "deposit");
+                                const bal = r.pays.find((x) => x.tranche === "balance");
+                                const done = dep?.status === "confirmed" && (bal ? bal.status === "confirmed" : r.quote_deposit_percent >= 100);
+                                return (
+                                  <>
+                                    {[dep, bal].filter(Boolean).map((x) => {
+                                      const p = x as Pay;
+                                      const name = p.tranche === "deposit" ? d.trancheDeposit : d.trancheBalance;
+                                      return (
+                                        <div key={p.tranche} className="mt-4 rounded-xl border border-[#dbe5f6] p-4">
+                                          <h3 className="text-lg font-extrabold">{name} : {formatAmount(p.amount)} {p.currency}</h3>
+                                          {p.status === "confirmed" ? (
+                                            <div className="mt-3 rounded-xl bg-emerald-50 p-4">
+                                              <p className="font-extrabold text-emerald-800">{d.confirmedTitle}</p>
+                                              <a href={`/api/client/requests/${r.reference}/receipt?t=${p.tranche}`} className="btn btn-primary mt-3">{d.receiptConfirmed}</a>
+                                            </div>
+                                          ) : p.status === "declared" ? (
+                                            <div className="mt-3 rounded-xl bg-amber-50 p-4">
+                                              <p className="font-extrabold text-amber-800">{d.declaredTitle}</p>
+                                              <p className="mt-1 text-sm text-amber-900">{d.declaredHelp}</p>
+                                              <a href={`/api/client/requests/${r.reference}/receipt?t=${p.tranche}`} className="btn mt-3 border border-[#c9d6ee] bg-white text-night">{d.receiptDeclared}</a>
+                                            </div>
+                                          ) : (
+                                            <>
+                                              {p.status === "rejected" && <p role="alert" className="mt-2 rounded-xl bg-red-50 p-3 text-sm text-red-700">{d.rejectedMsg}</p>}
+                                              <p className="mt-2 text-sm text-slate-soft">{d.payIntro}</p>
+                                              {methods.length > 0 ? (
+                                                <ul className="mt-3 space-y-2">
+                                                  {methods.map((m) => (
+                                                    <li key={m.id} className="rounded-xl bg-mist px-4 py-3 text-sm"><span className="font-semibold">{m.label}</span> — {d.payTo} <strong className="select-all">{m.number}</strong></li>
+                                                  ))}
+                                                </ul>
+                                              ) : null}
+                                              {holder && <p className="mt-2 text-sm"><span className="font-semibold text-slate-soft">{d.payHolder} : </span>{holder}</p>}
+                                              {payNote && <p className="mt-2 text-sm text-slate-soft">{payNote}</p>}
+                                              <p className="mt-2 text-sm text-slate-soft">{d.payMotif.replace("{ref}", r.reference)}</p>
+                                              <p className="mt-4 text-sm font-semibold">{d.payAfter}</p>
+                                              <PaymentProof reference={r.reference} tranche={p.tranche} methods={methods} t={d} />
+                                            </>
+                                          )}
+                                        </div>
+                                      );
+                                    })}
+                                    {dep?.status === "confirmed" && !bal && r.quote_deposit_percent < 100 && (
+                                      <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-slate-soft">{d.balanceLater}</p>
+                                    )}
+                                    {done && (
+                                      <a href={`/api/client/requests/${r.reference}/receipt?t=final`} className="btn btn-primary mt-4">{d.receiptFinal}</a>
+                                    )}
+                                  </>
+                                );
+                              })()}
                             </div>
                           )}
                         </div>
