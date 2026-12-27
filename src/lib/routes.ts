@@ -16,7 +16,8 @@ export type PageId =
   | "contact"
   | "privacy"
   | "terms"
-  | "legal";
+  | "legal"
+  | "account";
 
 // identifiant interne -> segment d'URL par langue ("" = accueil)
 export const SLUGS: Record<PageId, Record<Lang, string>> = {
@@ -30,6 +31,7 @@ export const SLUGS: Record<PageId, Record<Lang, string>> = {
   privacy: { fr: "confidentialite", en: "privacy" },
   terms: { fr: "conditions", en: "terms" },
   legal: { fr: "mentions-legales", en: "legal-notice" },
+  account: { fr: "mon-espace", en: "my-account" },
 };
 
 // dossier interne (src/app/[lang]/<dir>) pour chaque PageId
@@ -44,6 +46,7 @@ export const INTERNAL_DIR: Record<PageId, string> = {
   privacy: "privacy",
   terms: "terms",
   legal: "legal",
+  account: "account",
 };
 
 export function isLang(value: string | undefined | null): value is Lang {

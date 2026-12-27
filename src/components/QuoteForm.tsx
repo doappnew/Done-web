@@ -28,6 +28,7 @@ export function QuoteForm({ lang, dict, countries, currencies, initialService }:
   const [files, setFiles] = useState<File[]>([]);
   const [busy, setBusy] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
+  const [accessUrl, setAccessUrl] = useState("");
   const [step, setStep] = useState(0);
   const [recap, setRecap] = useState<Record<string, string>>({});
   const startedAt = useRef(Date.now());
@@ -133,6 +134,7 @@ export function QuoteForm({ lang, dict, countries, currencies, initialService }:
       const json = await res.json().catch(() => null);
       if (res.ok && json?.ok) {
         setReference(json.reference);
+        setAccessUrl(typeof json.accessUrl === "string" ? json.accessUrl : "");
         try { sessionStorage.removeItem(STORE); } catch {}
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
@@ -157,6 +159,12 @@ export function QuoteForm({ lang, dict, countries, currencies, initialService }:
           <p className="mt-1 select-all text-3xl font-extrabold tracking-wider text-electric" data-testid="reference">{reference}</p>
         </div>
         <p className="mx-auto mt-4 max-w-md text-sm text-slate-soft">{s.referenceHelp} {s.emailNote}</p>
+        {accessUrl && (
+          <div className="mx-auto mt-6 max-w-md rounded-2xl border border-electric/30 bg-white p-5">
+            <a href={accessUrl} className="btn btn-primary w-full">{s.space}</a>
+            <p className="mt-3 text-sm text-slate-soft">{s.spaceHelp}</p>
+          </div>
+        )}
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href={pagePath(lang, "home")} className="btn btn-dark">{dict.common.backHome}</Link>
           <button type="button" className="btn border border-[#c9d6ee] text-night" onClick={() => { setReference(null); setFiles([]); setStep(0); startedAt.current = Date.now(); }}>{s.newRequest}</button>

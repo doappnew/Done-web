@@ -152,6 +152,27 @@ CREATE TABLE IF NOT EXISTS outbox (
   created_at timestamptz NOT NULL DEFAULT now(),
   sent_at timestamptz
 );
+CREATE TABLE IF NOT EXISTS customers (
+  id serial PRIMARY KEY,
+  email text UNIQUE NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS customer_tokens (
+  token_hash text PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  kind text NOT NULL,                       -- access (réutilisable) | login (usage unique)
+  expires_at timestamptz NOT NULL,
+  used_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS customer_sessions (
+  token_hash text PRIMARY KEY,
+  customer_id integer NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE quote_requests ADD COLUMN IF NOT EXISTS customer_id integer REFERENCES customers(id) ON DELETE SET NULL;
+CREATE INDEX IF NOT EXISTS quote_requests_customer_idx ON quote_requests(customer_id);
 CREATE TABLE IF NOT EXISTS activity (
   id bigserial PRIMARY KEY,
   kind text NOT NULL,

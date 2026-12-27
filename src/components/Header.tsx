@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Globe, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe, Menu, User, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { pagePath, resolveSlug, type Lang, type PageId } from "@/lib/routes";
 
@@ -17,6 +17,7 @@ type Props = {
     reviews: string;
     contact: string;
     quote: string;
+    account: string;
     menu: string;
     closeMenu: string;
     language: string;
@@ -146,6 +147,16 @@ export function Header({ lang, nav }: Props) {
             )}
           </div>
 
+          <Link
+            href={pagePath(lang, "account")}
+            aria-label={nav.account}
+            title={nav.account}
+            className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3.5 text-sm font-semibold text-white transition hover:bg-white/10 lg:inline-flex"
+          >
+            <User className="h-4 w-4 text-sky" aria-hidden="true" />
+            <span className="hidden 2xl:inline">{nav.account}</span>
+          </Link>
+
           <Link href={pagePath(lang, "quote")} className="btn btn-primary hidden !min-h-11 whitespace-nowrap !px-5 text-sm lg:inline-flex">
             {nav.quote}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -183,6 +194,13 @@ export function Header({ lang, nav }: Props) {
               {labels[id]}
             </Link>
           ))}
+          <Link
+            href={pagePath(lang, "account")}
+            className="mt-1 flex items-center gap-2 rounded-xl px-4 py-3.5 text-lg font-semibold text-white hover:bg-white/5"
+          >
+            <User className="h-5 w-5 text-sky" aria-hidden="true" />
+            {nav.account}
+          </Link>
           <Link href={pagePath(lang, "quote")} className="btn btn-primary mt-3 w-full">
             {nav.quote}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

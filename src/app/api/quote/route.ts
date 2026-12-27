@@ -7,6 +7,8 @@ import { MAX_ATTACHMENTS, validateUpload } from "@/lib/files";
 import { CURRENCIES, SERVICE_CATEGORIES, countryOptions, isCountryCode } from "@/lib/i18n";
 import { notifyQuote } from "@/lib/notify";
 import { isLang } from "@/lib/routes";
+import { createToken, findOrCreateCustomer, startSession } from "@/lib/customer";
+import { siteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -111,13 +113,25 @@ export async function POST(req: Request) {
       client.release();
     }
 
+    // Espace client créé automatiquement (sans mot de passe) : lien privé + appareil reconnu
+    let accessUrl = "";
+    try {
+      const customer = await findOrCreateCustomer(data.email);
+      await q("UPDATE quote_requests SET customer_id = $1 WHERE reference = $2", [customer.id, reference]);
+      const token = await createToken(customer.id, "access");
+      accessUrl = `${siteUrl()}/api/client/access?t=${encodeURIComponent(token)}&lang=${lang}`;
+      await startSession(customer.id);
+    } catch (e) {
+      console.error("[done-web] customer space failed", e);
+    }
+
     await logActivity("quote", `Nouvelle demande ${reference} — ${data.name}`);
     const countryName = countryOptions("fr").find((c) => c.code === data.country)?.name ?? data.country;
     const budget = [data.budget, data.currency].filter(Boolean).join(" ");
     // e-mails : n'échouent jamais bruyamment
-    await notifyQuote({ reference, name: data.name, email: data.email, country: countryName, company: data.company, service: data.service, description: data.description, budget, deadline: data.deadline, lang, files: files.length }).catch((e) => console.error("[done-web] notify failed", e));
+    await notifyQuote({ reference, name: data.name, email: data.email, country: countryName, company: data.company, service: data.service, description: data.description, budget, deadline: data.deadline, lang, files: files.length, accessUrl }).catch((e) => console.error("[done-web] notify failed", e));
 
-    return NextResponse.json({ ok: true, reference });
+    return NextResponse.json({ ok: true, reference, accessUrl });
   } catch (e) {
     console.error("[done-web] quote error", e);
     return fail({ _form: "generic" }, 500);

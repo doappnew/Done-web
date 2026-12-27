@@ -17,7 +17,7 @@ const row = (k: string, v: string) =>
 
 export async function notifyQuote(q: {
   reference: string; name: string; email: string; country: string; company: string; service: string;
-  description: string; budget: string; deadline: string; lang: Lang; files: number;
+  description: string; budget: string; deadline: string; lang: Lang; files: number; accessUrl?: string;
 }) {
   const owner = await ownerEmail();
   if (owner) {
@@ -31,8 +31,9 @@ export async function notifyQuote(q: {
   const d = (q.lang === "fr" ? fr : en).emails;
   const body = `<p>${escapeHtml(d.ackGreeting.replace("{name}", q.name))}</p><p>${escapeHtml(d.ackBody)}</p>
 <p style="background:#F3F6FC;border-radius:10px;padding:14px 18px">${escapeHtml(d.ackRef)} : <strong style="font-size:18px;color:#087BFF">${escapeHtml(q.reference)}</strong></p>
+${q.accessUrl ? `<p style="margin:20px 0"><a href="${q.accessUrl}" style="background:#087BFF;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(d.ackSpace)}</a></p><p style="color:#5b6b88;font-size:13px">${escapeHtml(d.ackSpaceNote)}</p>` : ""}
 <p style="color:#5b6b88;font-size:13px">${escapeHtml(d.ackNote)}</p><p>${escapeHtml(d.ackSign)}</p>`;
-  await sendMail({ to: q.email, subject: d.ackSubject.replace("{ref}", q.reference), html: emailLayout(d.ackSubject.replace("{ref}", q.reference), body), text: `${d.ackGreeting.replace("{name}", q.name)}\n\n${d.ackBody}\n${d.ackRef}: ${q.reference}\n\n${d.ackNote}` , replyTo: owner || undefined });
+  await sendMail({ to: q.email, subject: d.ackSubject.replace("{ref}", q.reference), html: emailLayout(d.ackSubject.replace("{ref}", q.reference), body), text: `${d.ackGreeting.replace("{name}", q.name)}\n\n${d.ackBody}\n${d.ackRef}: ${q.reference}\n\n${q.accessUrl ? `${d.ackSpace}: ${q.accessUrl}\n\n` : ""}${d.ackNote}` , replyTo: owner || undefined });
 }
 
 export async function notifyContact(m: { name: string; email: string; message: string; lang: Lang }) {
