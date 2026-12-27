@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       canonical: absoluteUrl(path),
       languages: { ...Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(projectPath(l, slug))])), "x-default": absoluteUrl(projectPath("en", slug)) },
     },
-    openGraph: { title: `${p.name} | DONE WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONE WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-image-v2.png" : "/og-image-en-v2.png")] },
+    openGraph: { title: `${p.name} | DONE WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONE WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v3.jpg" : "/og-en-v3.jpg")] },
     robots: { index: true, follow: true },
   };
 }

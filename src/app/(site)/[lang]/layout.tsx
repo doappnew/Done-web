@@ -53,7 +53,7 @@ export default async function SiteLayout({
     name: "DONE WEB",
     url: absoluteUrl(pagePath(lang, "home")),
     logo: absoluteUrl("/icon-512.png"),
-    image: absoluteUrl("/og-image-v2.png"),
+    image: absoluteUrl("/og-fr-v3.jpg"),
     description: dict.meta.home.description,
     slogan: dict.brand.signature,
     areaServed: "Worldwide",
