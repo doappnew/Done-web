@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/sora";
 
 @theme {
+  --font-display: "Sora Variable", "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --color-night: #06152f;
@@ -46,6 +48,7 @@
     background: rgba(0, 191, 255, 0.35);
   }
   img, svg { max-width: 100%; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 
 @layer components {
@@ -275,3 +278,25 @@
   opacity: .55; transition: opacity .35s;
 }
 .card-dark:hover::before { opacity: 1; }
+
+/* ---------- Refonte : verre, faisceaux, défilement ---------- */
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px -14px rgba(0,20,60,0.7), 0 1px 0 rgba(255,255,255,0.35) inset;
+}
+.beam { position: absolute; pointer-events: none; width: 2px; height: 70%; top: -10%; background: linear-gradient(180deg, transparent, rgba(0,191,255,.7), transparent); filter: blur(1px); opacity: .55; transform: rotate(18deg); animation: beam 9s ease-in-out infinite; }
+.beam-a { left: 46%; }
+.beam-b { left: 58%; animation-delay: 3.5s; height: 55%; opacity: .35; }
+@keyframes beam { 0%,100% { transform: translateY(-6%) rotate(18deg); opacity: .15; } 50% { transform: translateY(8%) rotate(18deg); opacity: .65; } }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-33.3333%); } }
+.slant-bottom { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 56px), 0 100%); padding-bottom: 7rem !important; }
+.slant-top-neg { margin-top: -56px; }
+.outline-text { -webkit-text-stroke: 1.5px rgba(0,191,255,.45); color: transparent; }
+.card-tint-a { background-image: radial-gradient(420px 220px at 100% 0%, rgba(0,191,255,.28), transparent 70%), linear-gradient(160deg, rgba(16,52,112,.82), rgba(8,28,64,.82)); }
+.card-tint-b { background-image: radial-gradient(420px 220px at 0% 0%, rgba(8,123,255,.4), transparent 70%), linear-gradient(160deg, rgba(14,43,92,.82), rgba(7,24,56,.82)); }
+@media (prefers-reduced-motion: reduce) { .marquee-track, .beam { animation: none !important; } }

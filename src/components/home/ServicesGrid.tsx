@@ -18,21 +18,21 @@ export function ServicesGrid({ lang, dict, services }: { lang: Lang; dict: Dict;
         <Reveal>
           <SectionTitle id="services-title" title={dict.servicesSection.title} subtitle={dict.servicesSection.subtitle} />
         </Reveal>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
           {services.map((s, i) => {
             const t = s[lang];
             return (
-              <li key={s.id}>
+              <li key={s.id} className={i < 2 ? "lg:col-span-3" : i === 5 ? "lg:col-span-6" : "lg:col-span-2"}>
                 <Reveal delay={(i % 3) * 80} className="h-full">
-                  <article className="card-dark shine-hover group relative flex h-full flex-col rounded-2xl p-6 transition duration-300 hover:-translate-y-1 hover:border-sky/70 hover:shadow-[0_18px_44px_-16px_rgba(0,140,255,0.55)]">
-                    <span className="absolute right-5 top-4 text-5xl font-extrabold leading-none text-white/[0.07]" aria-hidden="true">
+                  <article className={`card-dark ${i % 2 ? "card-tint-b" : "card-tint-a"} shine-hover group relative flex h-full flex-col rounded-[1.75rem] p-7 transition duration-300 hover:-translate-y-1 hover:border-sky/70 hover:shadow-[0_26px_60px_-18px_rgba(0,140,255,0.7)]`}>
+                    <span className="absolute right-6 top-3 font-display text-7xl font-extrabold leading-none outline-text opacity-70" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-electric/30 to-sky/10 ring-1 ring-sky/35 icon-glow transition duration-300 group-hover:scale-105">
+                    <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-electric/30 to-sky/10 ring-1 ring-sky/35 icon-glow transition duration-300 group-hover:scale-105">
                       <ServiceIcon name={serviceIconKey(s.slug, s.illustration)} className="h-10 w-10" />
                     </span>
                     <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-sky">{String(i + 1).padStart(2, "0")}</p>
-                    <h3 className="mt-1 text-xl font-bold leading-snug text-white">{t.title}</h3>
+                    <h3 className="mt-1 text-[1.35rem] font-bold leading-snug text-white">{t.title}</h3>
                     <p className="mt-2 text-[0.95rem] leading-snug text-white/75">{t.summary}</p>
                     <ul className="mt-4 space-y-2">
                       {t.benefits.slice(0, 3).map((b) => (

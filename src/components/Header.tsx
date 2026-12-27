@@ -77,13 +77,17 @@ export function Header({ lang, nav }: Props) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? "border-b border-white/10 bg-night/85 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl" : "bg-transparent"
-      }`}
+      className="fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-4 sm:pt-3"
     >
-      <div className="container-x flex h-[76px] items-center justify-between gap-4 lg:h-[88px]">
+      <div
+        className={`mx-auto flex h-[64px] max-w-[1360px] items-center justify-between gap-4 rounded-full border px-4 transition-all duration-300 sm:px-6 lg:h-[76px] ${
+          scrolled || open
+            ? "border-sky/30 bg-night/80 shadow-[0_18px_50px_-18px_rgba(0,140,255,0.55)] backdrop-blur-2xl"
+            : "border-white/10 bg-white/[0.04] backdrop-blur-md"
+        }`}
+      >
         <Link href={pagePath(lang, "home")} aria-label="DONE WEB" className="shrink-0">
-          <Logo className="h-11 w-auto sm:h-12 lg:h-[3.9rem]" priority />
+          <Logo className="h-9 w-auto sm:h-10 lg:h-[3.2rem]" priority />
         </Link>
 
         <nav aria-label={nav.mainNavigation} className="hidden items-center gap-1 xl:flex">
@@ -179,7 +183,7 @@ export function Header({ lang, nav }: Props) {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="max-h-[calc(100dvh-76px)] overflow-y-auto border-t border-white/10 bg-night/95 xl:hidden"
+        className="mx-auto mt-2 max-h-[calc(100dvh-90px)] max-w-[1360px] overflow-y-auto rounded-3xl border border-sky/25 bg-night/95 backdrop-blur-2xl xl:hidden"
       >
         <nav aria-label={nav.mainNavigation} className="container-x flex flex-col gap-1 py-5">
           {ITEMS.map((id) => (

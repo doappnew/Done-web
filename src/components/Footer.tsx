@@ -33,8 +33,11 @@ export function Footer({
   const hasContact = contact.email || contact.whatsappUrl || contact.socials.length > 0;
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#041029] text-white/80">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.1fr]">
+    <footer className="relative overflow-hidden border-t border-sky/30 bg-[#041029] text-white/80">
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky to-transparent" aria-hidden="true" />
+      <span className="pointer-events-none absolute left-1/2 top-0 h-56 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric/25 blur-[90px]" aria-hidden="true" />
+      <p className="font-display outline-text pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-extrabold leading-none opacity-40 lg:text-[15rem]" aria-hidden="true">DONE WEB</p>
+      <div className="container-x relative grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.1fr]">
         <div>
           <Link href={pagePath(lang, "home")} aria-label="DONE WEB">
             <Logo className="h-12 w-auto" />

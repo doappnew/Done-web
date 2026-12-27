@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
+import { Marquee } from "@/components/Marquee";
 import { TrustBar } from "@/components/home/TrustBar";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { WhyChoose } from "@/components/home/WhyChoose";
@@ -29,6 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   return (
     <>
       <Hero lang={lang} dict={dict} />
+      <Marquee items={services.map((s) => s[lang].title)} />
       <TrustBar dict={dict} />
       <ServicesGrid lang={lang} dict={dict} services={services} />
       <WhyChoose lang={lang} dict={dict} />

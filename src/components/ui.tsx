@@ -87,7 +87,7 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="bg-hero relative overflow-hidden pt-[76px] lg:pt-[88px]">
+    <section className="bg-hero relative overflow-hidden pt-[92px] lg:pt-[108px]">
       <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <Aurora />
       <CircuitArt className="absolute -right-10 top-10 hidden w-[560px] opacity-60 md:block" />
