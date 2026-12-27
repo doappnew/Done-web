@@ -1,9 +1,9 @@
 import type { Lang } from "./routes";
-import { PROJECT_SLIDES, localizedSlides } from "./project-slides";
+import { PROJECT_VIDEOS, localizedVideo } from "./project-videos";
 
 // Illustrations de marque disponibles (utilisées quand aucune image n'a été téléversée).
 export const SERVICE_ILLUSTRATIONS = ["web", "app", "ai", "web3", "design", "maintenance"] as const;
-export const PROJECT_ILLUSTRATIONS = ["learning-local", "bati-market", "donestudio"] as const;
+export const PROJECT_ILLUSTRATIONS = ["learning-local", "bati-market", "donestudio", "orqivana", "enfants-benis", "servicesplus", "reveilleur"] as const;
 
 const SERVICE_PHOTOS = new Set(["web", "app", "ai", "web3", "design", "maintenance"]);
 
@@ -15,16 +15,16 @@ export function serviceImage(s: { illustration: string; image_file_id: string | 
   return `/images/services/${k}.svg`;
 }
 
-// Projets dont les vraies captures d'écran sont disponibles (diaporama, voir project-slides.ts).
-export function projectSlideSet(p: { illustration: string; image_file_id: string | null }, lang: Lang) {
+// Projets dont la vidéo d'application est disponible (voir project-videos.ts).
+export function projectVideo(p: { illustration: string; image_file_id: string | null }, lang: Lang) {
   if (p.image_file_id) return null;
-  return localizedSlides(p.illustration, lang);
+  return localizedVideo(p.illustration, lang);
 }
 
 export function projectImage(p: { illustration: string; image_file_id: string | null }): { src: string; isReal: boolean } {
   if (p.image_file_id) return { src: `/media/${p.image_file_id}`, isReal: true };
-  const set = PROJECT_SLIDES[p.illustration];
-  if (set) return { src: set.slides[0].src, isReal: true };
+  const v = PROJECT_VIDEOS[p.illustration];
+  if (v) return { src: v.poster, isReal: true };
   const k = (PROJECT_ILLUSTRATIONS as readonly string[]).includes(p.illustration) ? p.illustration : "learning-local";
   return { src: `/images/projects/${k}.svg`, isReal: false };
 }

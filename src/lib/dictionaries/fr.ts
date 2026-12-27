@@ -68,6 +68,8 @@ export const fr = {
   common: {
     learnMore: "En savoir plus",
     discoverService: "Découvrir le service",
+    readMore: "Lire plus",
+    readLess: "Lire moins",
     requestQuote: "Demander un devis",
     startProject: "Démarrer un projet",
     discoverServices: "Découvrir nos services",

@@ -4,14 +4,14 @@ import { StatusBadge } from "./ui";
 import { pagePath, type Lang } from "@/lib/routes";
 import type { Dict } from "@/lib/dictionaries/fr";
 import type { ProjectRow } from "@/lib/data";
-import { projectImage, projectSlideSet } from "@/lib/visuals";
-import { ProjectSlides } from "./ProjectSlides";
+import { projectImage, projectVideo } from "@/lib/visuals";
+import { ProjectVideo } from "./ProjectVideo";
 
 /** Carte de projet compacte (accueil). */
 export function ProjectCard({ project, lang, dict }: { project: ProjectRow; lang: Lang; dict: Dict }) {
   const t = project[lang];
   const img = projectImage(project);
-  const slideSet = projectSlideSet(project, lang);
+  const slideSet = projectVideo(project, lang);
   const alt = `${project.name} — ${t.summary}`;
   return (
     <Link
@@ -20,7 +20,7 @@ export function ProjectCard({ project, lang, dict }: { project: ProjectRow; lang
     >
       <div className={`relative overflow-hidden bg-night ${slideSet ? "aspect-[4/3] sm:aspect-[3/2]" : "aspect-[4/3]"}`}>
         {slideSet ? (
-          <ProjectSlides set={slideSet} alt={alt} />
+          <ProjectVideo video={slideSet} alt={alt} />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img

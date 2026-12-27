@@ -7,8 +7,9 @@ import { getProjects } from "@/lib/data";
 import { getDict } from "@/lib/i18n";
 import { langOnly, pageContext } from "@/lib/page-context";
 import { pagePath } from "@/lib/routes";
-import { projectImage, projectSlideSet } from "@/lib/visuals";
-import { ProjectSlides } from "@/components/ProjectSlides";
+import { projectImage, projectVideo } from "@/lib/visuals";
+import { ProjectVideo } from "@/components/ProjectVideo";
+import { ReadMore } from "@/components/ReadMore";
 import { safeUrl } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -30,14 +31,14 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
           {projects.map((p) => {
             const t = p[lang];
             const img = projectImage(p);
-            const slideSet = projectSlideSet(p, lang);
+            const slideSet = projectVideo(p, lang);
             const url = safeUrl(p.url);
             return (
               <Reveal key={p.id}>
                 <article id={p.slug} className="card-light scroll-mt-28 overflow-hidden lg:grid lg:grid-cols-[1.5fr_1fr]">
                   <div className="relative bg-night">
                     {slideSet ? (
-                      <ProjectSlides set={slideSet} alt={`${p.name} — ${t.summary}`} className="h-full !aspect-auto min-h-[300px] lg:min-h-[540px]" />
+                      <ProjectVideo video={slideSet} alt={`${p.name} — ${t.summary}`} className="h-full !aspect-auto min-h-[300px] lg:min-h-[540px]" />
                     ) : (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={img.src} alt={`${p.name} — ${t.summary}`} width={800} height={600} loading="lazy" decoding="async" className="h-full w-full object-cover" />
@@ -50,7 +51,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                     )}
                     <p className="text-xs font-bold uppercase tracking-[0.12em] text-electric">{t.domain}</p>
                     <h2 className="mt-2 text-3xl font-extrabold">{p.name}</h2>
-                    <p className="mt-4 text-[1.02rem] leading-relaxed text-slate-soft">{t.description}</p>
+                    <ReadMore text={t.description} more={dict.common.readMore} less={dict.common.readLess} className="mt-4 text-[1.02rem] leading-relaxed text-slate-soft" />
                     <h3 className="mt-6 text-sm font-bold uppercase tracking-[0.12em]">{pp.problem}</h3>
                     <p className="mt-2 text-slate-soft">{t.problem}</p>
                     <h3 className="mt-6 text-sm font-bold uppercase tracking-[0.12em]">{pp.features}</h3>

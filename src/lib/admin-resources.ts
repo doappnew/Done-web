@@ -11,7 +11,7 @@ export type Field = {
 };
 
 const SERVICE_ILL = ["web", "app", "ai", "web3", "design", "maintenance"].map((v) => ({ value: v, label: v }));
-const PROJECT_ILL = ["learning-local", "bati-market", "donestudio"].map((v) => ({ value: v, label: v }));
+const PROJECT_ILL = ["learning-local", "bati-market", "donestudio", "orqivana", "enfants-benis", "servicesplus", "reveilleur"].map((v) => ({ value: v, label: v }));
 
 const langFields = (lang: "fr" | "en", defs: [string, string, FieldType][]): Field[] =>
   defs.map(([k, label, type]) => ({ key: `${lang}_${k}`, label: `${label} (${lang.toUpperCase()})`, type, group: lang === "fr" ? "Français" : "English" }));

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="SERVICESPLUS ELECTRIC">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06152F"/><stop offset="1" stop-color="#0a2a63"/></linearGradient>
+<radialGradient id="r" cx="50%" cy="46%" r="40%"><stop offset="0" stop-color="#FFD43B" stop-opacity=".35"/><stop offset="1" stop-color="#FFD43B" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/><rect width="800" height="600" fill="url(#r)"/>
+<path d="M440 150 L330 330 H400 L370 450 L490 260 H415 Z" fill="#FFD43B"/>
+<text x="400" y="520" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="800" fill="#fff" letter-spacing="2">SERVICESPLUS ELECTRIC</text></svg>
