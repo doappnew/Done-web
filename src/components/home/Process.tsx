@@ -20,7 +20,7 @@ export function Process({ dict }: { dict: Dict }) {
           {dict.process.steps.map((step, i) => (
             <li key={step.title}>
               <Reveal delay={(i % 3) * 80} className="h-full">
-                <div className={`card-blue ${i % 2 ? "" : "card-night"} shine-hover group h-full !rounded-[1.75rem] p-7`}>
+                <div className={`card-blue card-night shine-hover group h-full !rounded-[1.75rem] p-7`}>
                   <span className="font-display outline-text [-webkit-text-stroke-color:rgba(255,255,255,0.6)] block text-[5rem] font-extrabold leading-none" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
