@@ -338,3 +338,12 @@
   background: linear-gradient(145deg, #173b70 0%, #10233f 60%, #07172e 100%);
   box-shadow: 0 18px 40px -18px rgba(7,23,46,0.9);
 }
+
+/* Décor de fêtes : pétales et guirlande */
+.festive-petal { position: absolute; top: -40px; display: block; animation: petal-fall linear infinite; will-change: transform; }
+.festive-sway { display: block; animation: petal-sway ease-in-out infinite alternate; }
+@keyframes petal-fall { from { transform: translateY(-40px) rotate(0deg); } to { transform: translateY(115vh) rotate(420deg); } }
+@keyframes petal-sway { from { transform: translateX(-18px) rotateY(0deg); } to { transform: translateX(18px) rotateY(70deg); } }
+.festive-bulb { animation: bulb 2.4s ease-in-out infinite; filter: drop-shadow(0 0 6px currentColor); }
+@keyframes bulb { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .festive-petal, .festive-sway, .festive-bulb { animation: none !important; } }
