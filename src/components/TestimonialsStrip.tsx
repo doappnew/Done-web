@@ -11,13 +11,15 @@ export function pickQuote(t: TestimonialRow, lang: Lang): string {
   return primary.trim() || (lang === "fr" ? t.quote_en : t.quote_fr).trim();
 }
 
-export function TestimonialCards({ testimonials, lang, dark = true, clamp = false }: { testimonials: TestimonialRow[]; lang: Lang; dark?: boolean; clamp?: boolean }) {
+export function TestimonialCards({ testimonials, lang, dark: darkProp = true, clamp = false, alternate = false }: { testimonials: TestimonialRow[]; lang: Lang; dark?: boolean; clamp?: boolean; alternate?: boolean }) {
   return (
     <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {testimonials.map((t, i) => (
+      {testimonials.map((t, i) => {
+        const dark = alternate ? i % 2 === 1 : darkProp;
+        return (
         <li key={t.id}>
           <Reveal delay={(i % 3) * 80} className="h-full">
-            <figure className={`${dark ? "card-dark" : "card-light-art"} flex h-full flex-col rounded-2xl p-7`}>
+            <figure className={`${alternate ? (dark ? "card-blue" : "card-light-art") : dark ? "card-dark" : "card-light-art"} flex h-full flex-col !rounded-2xl p-7`}>
               <div className="flex items-center justify-between">
                 <Quote className={`h-8 w-8 ${dark ? "text-sky" : "text-electric"}`} aria-hidden="true" />
                 {t.rating ? (
@@ -42,7 +44,8 @@ export function TestimonialCards({ testimonials, lang, dark = true, clamp = fals
             </figure>
           </Reveal>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }
@@ -56,7 +59,7 @@ export function TestimonialsStrip({ lang, title, testimonials, buttonLabel }: { 
       <div className="container-x relative">
         <SectionTitle id="reviews-title" title={title} />
         <div className="mt-10">
-          <TestimonialCards testimonials={testimonials.slice(0, 3)} lang={lang} dark={false} clamp />
+          <TestimonialCards testimonials={testimonials.slice(0, 3)} lang={lang} dark={false} clamp alternate />
         </div>
         <div className="mt-10 text-center">
           <Link href={pagePath(lang, "reviews")} className="btn btn-dark !min-h-[3.5rem] !bg-white !px-8 !text-night hover:!bg-mist">

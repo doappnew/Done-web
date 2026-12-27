@@ -25,7 +25,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ lang: 
       <div className="bg-blue-b py-16 sm:py-24">
         <div className="container-x">
           {list.length > 0 ? (
-            <TestimonialCards testimonials={list} lang={lang} dark={false} />
+            <TestimonialCards testimonials={list} lang={lang} dark={false} alternate />
           ) : (
             <div className="card-light-art mx-auto max-w-2xl !rounded-3xl p-10 text-center text-night">
               <MessageSquareQuote className="mx-auto h-12 w-12 text-electric" strokeWidth={1.4} aria-hidden="true" />
