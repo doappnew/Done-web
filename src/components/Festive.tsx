@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Sparkles } from "lucide-react";
 
 /** Période festive : du 15 décembre au 10 janvier (ou `?fete=1` pour prévisualiser). */
 function useFestive(): { on: boolean; year: number } {
@@ -61,17 +60,13 @@ export function FestiveGreeting({ lang }: { lang: "fr" | "en" }) {
   const { on, year } = useFestive();
   if (!on) return null;
   const fr = lang === "fr";
+  const alt = fr
+    ? `DONE WEB vous souhaite une bonne année ${year} : santé, succès et prospérité. Nos réalisations : DoneStudio, Bati Market, ORQIVANA et Learning Local.`
+    : `DONE WEB wishes you a happy ${year}: health, success and prosperity. Our work: DoneStudio, Bati Market, ORQIVANA and Learning Local.`;
   return (
-    <div className="relative z-10 mb-6 w-fit max-w-full rounded-2xl border border-amber-300/60 bg-gradient-to-r from-amber-300/20 via-white/10 to-sky/15 px-5 py-4 shadow-[0_0_44px_-8px_rgba(251,191,36,0.55)] backdrop-blur">
-      <p className="flex items-center gap-2 text-lg font-extrabold leading-tight text-amber-200 sm:text-xl">
-        <Sparkles className="h-5 w-5 shrink-0 text-amber-300" aria-hidden="true" />
-        {fr ? `Joyeux Noël et bonne année ${year} !` : `Merry Christmas and a happy ${year}!`}
-      </p>
-      <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-white/90 sm:text-[0.95rem]">
-        {fr
-          ? "DONE WEB souhaite à tous ses clients et partenaires une année de réussite, de santé et de beaux projets."
-          : "DONE WEB wishes all its clients and partners a year of success, good health and great projects."}
-      </p>
+    <div className="relative z-10 mx-auto mb-6 mt-6 w-full max-w-[860px] overflow-hidden rounded-3xl border-2 border-amber-300/70 shadow-[0_0_56px_-8px_rgba(251,191,36,0.55)]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/voeux-fetes.webp" width={1536} height={1024} alt={alt} className="block h-auto w-full" />
     </div>
   );
 }

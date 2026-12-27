@@ -24,9 +24,9 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
       <div className="beam beam-b" aria-hidden="true" />
       <FestiveLayer />
       <div className="container-x relative">
+        <FestiveGreeting lang={lang} />
         <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4 lg:min-h-[680px]">
           <div className="relative z-10 order-1 pb-6 pt-8 sm:pt-12 lg:pb-16">
-            <FestiveGreeting lang={lang} />
             <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-sky/40 bg-[#173b70]/70 px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_34px_-4px_rgba(0,184,217,0.7)] backdrop-blur sm:text-sm">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky opacity-75" />
