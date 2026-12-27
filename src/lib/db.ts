@@ -83,6 +83,21 @@ CREATE TABLE IF NOT EXISTS testimonials (
   position integer NOT NULL DEFAULT 0,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS review_invites (
+  id serial PRIMARY KEY,
+  token text UNIQUE NOT NULL,
+  name text NOT NULL,
+  phone text NOT NULL DEFAULT '',
+  company text NOT NULL DEFAULT '',
+  lang text NOT NULL DEFAULT 'fr',
+  status text NOT NULL DEFAULT 'created',
+  sent_at timestamptz,
+  submitted_at timestamptz,
+  testimonial_id integer,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS rating integer;
+ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS invite_id integer;
 CREATE TABLE IF NOT EXISTS quote_requests (
   id serial PRIMARY KEY,
   reference text UNIQUE NOT NULL,

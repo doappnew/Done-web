@@ -5,7 +5,7 @@ import { adminFetch } from "./client";
 
 const LINKS = [
   ["/admin", "Tableau de bord"], ["/admin/requests", "Demandes de devis"], ["/admin/messages", "Messages"],
-  ["/admin/portfolio", "Réalisations"], ["/admin/services", "Prestations"], ["/admin/testimonials", "Avis"],
+  ["/admin/portfolio", "Réalisations"], ["/admin/services", "Prestations"], ["/admin/review-invites", "Demander un avis"], ["/admin/testimonials", "Avis"],
   ["/admin/content", "Textes du site"], ["/admin/settings", "Coordonnées & réglages"],
 ];
 

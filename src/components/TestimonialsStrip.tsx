@@ -1,4 +1,4 @@
-import { Quote } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { Reveal } from "./Reveal";
 import { SectionTitle } from "./ui";
 import type { TestimonialRow } from "@/lib/data";
@@ -16,7 +16,16 @@ export function TestimonialCards({ testimonials, lang, dark = true }: { testimon
         <li key={t.id}>
           <Reveal delay={(i % 3) * 80} className="h-full">
             <figure className={`${dark ? "card-dark" : "card-light"} flex h-full flex-col rounded-2xl p-7`}>
-              <Quote className="h-8 w-8 text-sky" aria-hidden="true" />
+              <div className="flex items-center justify-between">
+                <Quote className="h-8 w-8 text-sky" aria-hidden="true" />
+                {t.rating ? (
+                  <span className="flex gap-0.5" role="img" aria-label={`${t.rating}/5`}>
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <Star key={n} className={`h-5 w-5 ${n <= (t.rating ?? 0) ? "fill-amber-400 text-amber-400" : "text-white/25"}`} aria-hidden="true" />
+                    ))}
+                  </span>
+                ) : null}
+              </div>
               <blockquote className={`mt-4 flex-1 text-[1.02rem] leading-relaxed ${dark ? "text-white/90" : "text-night"}`}>
                 {pickQuote(t, lang)}
               </blockquote>

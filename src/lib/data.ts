@@ -41,6 +41,7 @@ export type TestimonialRow = {
   verified: boolean;
   published: boolean;
   position: number;
+  rating?: number | null;
 };
 
 export async function getServices(opts: { activeOnly?: boolean } = {}): Promise<ServiceRow[]> {
