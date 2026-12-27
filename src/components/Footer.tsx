@@ -124,6 +124,11 @@ export function Footer({
               </Link>
             </li>
             <li>
+              <Link href={pagePath(lang, "guarantees")} className="transition hover:text-sky">
+                {dict.footer.guarantees}
+              </Link>
+            </li>
+            <li>
               <Link href={pagePath(lang, "legal")} className="transition hover:text-sky">
                 {dict.footer.legal}
               </Link>

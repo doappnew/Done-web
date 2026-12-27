@@ -50,6 +50,10 @@ export const fr = {
       title: "Conditions générales de service | DONE WEB",
       description: "Conditions générales applicables aux services proposés par DONE WEB.",
     },
+    guarantees: {
+      title: "Garanties | DONE WEB",
+      description: "Correction gratuite 30 jours, maintenance incluse 3 mois, révisions de design : les garanties DONE WEB.",
+    },
     account: {
       title: "Mon espace client | DONE WEB",
       description: "Suivez vos demandes de devis auprès de DONE WEB.",
@@ -177,10 +181,12 @@ export const fr = {
     ],
     faqTitle: "Questions fréquentes",
     faqCommon: [
+      { q: "Comment se fait le paiement ?", a: "En deux tranches : la première (acompte) avant le démarrage du projet, la seconde (solde) à la livraison. Les montants sont précisés dans votre devis." },
+      { q: "Quelles garanties offrez-vous ?", a: "Correction gratuite des anomalies pendant 30 jours, maintenance de base incluse pendant 3 mois après la livraison, et 3 révisions pour le design. Le détail et les exclusions sont sur la page Garanties." },
       { q: "Comment demander un devis ?", a: "Remplissez le formulaire de devis en trois étapes. Seuls votre nom, votre e-mail et la description de votre projet sont indispensables. Aucune inscription n'est exigée." },
       { q: "Mon devis m'engage-t-il à commander ?", a: "Non. Une demande de devis ne constitue pas une commande. Le projet démarre uniquement après votre accord sur la proposition et la confirmation de votre paiement." },
       { q: "Comment suivre ma demande ?", a: "Un lien privé est affiché après votre demande. Vous pouvez aussi ouvrir « Mon espace » avec votre adresse e-mail, sans mot de passe." },
-      { q: "Comment se passe le paiement ?", a: "Vous payez avec vos propres moyens (Mobile Money), puis vous envoyez une capture d'écran depuis votre espace. Le paiement est vérifié avant la confirmation et l'envoi du reçu." },
+      { q: "Comment payer concrètement ?", a: "Vous payez avec vos propres moyens (Mobile Money), puis vous envoyez une capture d'écran depuis votre espace. Le paiement est vérifié avant la confirmation et l'envoi du reçu." },
       { q: "Intervenez-vous hors du Bénin ?", a: "Oui, DONE WEB travaille avec une clientèle internationale, en français et en anglais, à distance." },
     ],
     faqBySlug: {
@@ -191,6 +197,10 @@ export const fr = {
       design: [{ q: "Puis-je ne commander que la conception, sans le développement ?", a: "Oui. Précisez-le dans votre demande : la conception peut faire l'objet d'une prestation à part." }],
       maintenance: [{ q: "Pouvez-vous reprendre un site ou une application que je n'ai pas fait réaliser chez vous ?", a: "Oui, selon la technologie utilisée. Indiquez l'adresse du site et vos besoins dans la demande." }],
     },
+    guaranteeTitle: "Nos garanties",
+    guaranteeDev: "Correction gratuite des anomalies pendant 30 jours et maintenance de base incluse pendant 3 mois après la livraison.",
+    guaranteeDesign: "3 révisions de design incluses avant la validation finale.",
+    guaranteeLink: "Voir toutes les garanties",
     relatedTitle: "Découvrir aussi",
     discover: "Découvrir",
   },
@@ -267,6 +277,10 @@ export const fr = {
     ctaText: "Vous avez un projet ? Soyez parmi les premiers à travailler avec DONE WEB.",
   },
   quotePage: {
+    payTitle: "Paiement en 2 tranches",
+    payText: "1re tranche (acompte) avant le démarrage du projet. 2e tranche (solde) à la livraison. Les montants exacts figurent dans votre devis.",
+    payNote: "L'acompte est non remboursable une fois le travail commencé.",
+    payMore: "Voir les garanties",
     eyebrow: "Demander un devis",
     title: "Parlons de votre projet",
     intro:
@@ -383,6 +397,7 @@ export const fr = {
     privacy: "Politique de confidentialité",
     terms: "Conditions générales",
     legal: "Mentions légales",
+    guarantees: "Garanties",
     rights: "Tous droits réservés.",
     contactSoon: "Coordonnées bientôt disponibles",
     admin: "Espace administrateur",
@@ -416,6 +431,8 @@ export const fr = {
     project: "Votre projet",
     next: "Prochaine étape : DONE WEB étudie votre projet et vous répond par e-mail avec une proposition. Rien n'est commandé tant que vous n'avez pas donné votre accord.",
     contactUs: "Une question ? Écrivez-nous sur WhatsApp",
+    twoInstalments: "Paiement en 2 tranches : l'acompte avant le démarrage, le solde à la livraison. L'acompte est non remboursable une fois le travail commencé.",
+    seeGuarantees: "Voir les garanties",
     quoteTitle: "Votre devis",
     quoteAmount: "Montant proposé",
     quoteMessage: "Message de DONE WEB",
@@ -490,128 +507,119 @@ export const fr = {
   privacyPage: {
     eyebrow: "Informations légales",
     title: "Politique de confidentialité",
-    updated: "Dernière mise à jour : 15 décembre 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
-      {
-        h: "1. Qui sommes-nous ?",
-        p: [
-          "DONE WEB est une entreprise indépendante de services numériques (création de sites web, applications, intelligence artificielle, Web3 et design). Elle est responsable du traitement des données collectées sur ce site.",
-          "Pour toute question relative à vos données, vous pouvez nous écrire via la page Contact.",
-        ],
-      },
-      {
-        h: "2. Données collectées",
-        p: [
-          "Formulaire de devis : nom, adresse e-mail, pays, entreprise (facultatif), type de prestation, description du projet, budget et délai (facultatifs) et pièces jointes (facultatives).",
-          "Formulaire de contact : nom, adresse e-mail et message.",
-          "Données techniques : pour lutter contre le spam, nous conservons une empreinte irréversible (hachée) de votre adresse IP ; l'adresse IP elle-même n'est pas enregistrée en clair.",
-        ],
-      },
-      {
-        h: "3. Finalités et bases légales",
-        p: [
-          "Vos données servent à répondre à vos demandes, étudier votre projet, établir un devis et assurer le suivi de la relation commerciale. Elles reposent sur votre consentement (case à cocher) et sur la mise en œuvre de mesures précontractuelles à votre demande.",
-          "L'empreinte d'adresse IP sert uniquement à protéger les formulaires contre les abus (intérêt légitime de sécurité).",
-        ],
-      },
-      {
-        h: "4. Destinataires",
-        p: [
-          "Vos données sont consultées uniquement par le propriétaire de DONE WEB. Les prestataires techniques nécessaires au fonctionnement du site (hébergement, base de données, envoi d'e-mails) peuvent les traiter pour notre compte. Nous ne vendons jamais vos données.",
-        ],
-      },
-      {
-        h: "5. Transferts internationaux",
-        p: [
-          "DONE WEB s'adresse à une clientèle internationale. Vos données peuvent donc être hébergées ou traitées dans un pays différent du vôtre, par des prestataires techniques sélectionnés.",
-        ],
-      },
-      {
-        h: "6. Durée de conservation",
-        p: [
-          "Les demandes sont conservées le temps nécessaire au traitement de votre projet et de la relation commerciale. Vous pouvez demander leur suppression à tout moment.",
-        ],
-      },
-      {
-        h: "7. Vos droits",
-        p: [
-          "Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité de vos données, ainsi que du droit de retirer votre consentement. Pour les exercer, contactez-nous via la page Contact en indiquant votre numéro de référence si vous en avez un.",
-          "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'autorité de protection des données de votre pays.",
-        ],
-      },
-      {
-        h: "8. Cookies",
-        p: [
-          "Ce site n'utilise aucun cookie publicitaire, de mesure d'audience ou de suivi. Aucun cookie n'est déposé sur le navigateur des visiteurs. Un cookie technique de session est utilisé uniquement dans l'espace d'administration réservé au propriétaire. Aucun bandeau de consentement n'est donc nécessaire.",
-        ],
-      },
-      {
-        h: "9. Sécurité",
-        p: [
-          "Les échanges sont chiffrés (HTTPS). Les données sont stockées dans une base protégée, l'accès à l'administration est authentifié et les pièces jointes ne sont jamais accessibles publiquement.",
-        ],
-      },
-      {
-        h: "10. Modifications",
-        p: ["Cette politique peut évoluer. La date de dernière mise à jour figure en haut de cette page."],
-      },
+      { h: "1. Qui sommes-nous ?", p: [
+        "DONE WEB est une entreprise indépendante de services numériques (création de sites web, applications, intelligence artificielle, Web3 et design). Elle est responsable du traitement des données collectées sur ce site.",
+        "Pour toute question relative à vos données, vous pouvez nous écrire via la page Contact.",
+      ] },
+      { h: "2. Données collectées", p: [
+        "Formulaire de devis : nom, adresse e-mail, pays, entreprise (facultatif), type de prestation, description du projet, budget et délai (facultatifs) et pièces jointes (facultatives).",
+        "Formulaire de contact : nom, adresse e-mail et message.",
+        "Espace client : votre adresse e-mail, l'historique de vos demandes, des devis reçus et de vos réponses. Aucun mot de passe n'est demandé : l'accès se fait par un lien privé.",
+        "Paiement : le paiement est effectué hors de ce site, avec vos propres moyens. Si vous déclarez un paiement, nous conservons la capture d'écran que vous choisissez d'envoyer, le nom du payeur et la référence de transaction que vous indiquez. Aucune donnée bancaire ni code secret n'est collecté.",
+        "Données techniques : pour lutter contre le spam, nous conservons une empreinte irréversible (hachée) de votre adresse IP ; l'adresse IP elle-même n'est pas enregistrée en clair.",
+      ] },
+      { h: "3. Finalités et bases légales", p: [
+        "Vos données servent à répondre à vos demandes, étudier votre projet, établir un devis, gérer votre espace client, vérifier les paiements déclarés, émettre les reçus et assurer le suivi de la relation commerciale. Elles reposent sur votre consentement (case à cocher) et sur la mise en œuvre de mesures précontractuelles ou contractuelles à votre demande.",
+        "L'empreinte d'adresse IP sert uniquement à protéger les formulaires contre les abus (intérêt légitime de sécurité).",
+      ] },
+      { h: "4. Destinataires", p: [
+        "Vos données sont consultées uniquement par le propriétaire de DONE WEB. Les prestataires techniques nécessaires au fonctionnement du site (hébergement, base de données, envoi d'e-mails) peuvent les traiter pour notre compte. Nous ne vendons jamais vos données.",
+      ] },
+      { h: "5. Transferts internationaux", p: [
+        "DONE WEB s'adresse à une clientèle internationale. Vos données peuvent donc être hébergées ou traitées dans un pays différent du vôtre, par des prestataires techniques sélectionnés.",
+      ] },
+      { h: "6. Durée de conservation", p: [
+        "Les demandes, devis, preuves de paiement et reçus sont conservés le temps nécessaire au traitement de votre projet, à la relation commerciale et à nos obligations légales. Vous pouvez demander la suppression de vos données à tout moment, dans la limite de ces obligations.",
+      ] },
+      { h: "7. Vos droits", p: [
+        "Vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité de vos données, ainsi que du droit de retirer votre consentement. Pour les exercer, contactez-nous via la page Contact en indiquant votre numéro de référence si vous en avez un.",
+        "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'autorité de protection des données de votre pays.",
+      ] },
+      { h: "8. Cookies", p: [
+        "Ce site n'utilise aucun cookie publicitaire, de mesure d'audience ou de suivi.",
+        "Un cookie technique strictement nécessaire est déposé lorsque vous envoyez une demande de devis ou ouvrez votre espace client : il permet de vous reconnaître sur cet appareil pendant 30 jours, pour que vous retrouviez vos demandes sans mot de passe. Vous pouvez le supprimer à tout moment avec « Quitter mon espace » ou depuis votre navigateur. Un cookie technique de session est aussi utilisé dans l'espace d'administration réservé au propriétaire.",
+        "Ces cookies étant indispensables au service demandé, aucun bandeau de consentement n'est nécessaire.",
+      ] },
+      { h: "9. Sécurité", p: [
+        "Les échanges sont chiffrés (HTTPS). Les données sont stockées dans une base protégée. Les liens privés et codes de connexion sont aléatoires, limités dans le temps et conservés uniquement sous forme chiffrée irréversible. Chaque client n'accède qu'à ses propres demandes, l'accès à l'administration est authentifié et les pièces jointes et preuves de paiement ne sont jamais accessibles publiquement.",
+      ] },
+      { h: "10. Modifications", p: ["Cette politique peut évoluer. La date de dernière mise à jour figure en haut de cette page."] },
     ],
   },
   termsPage: {
     eyebrow: "Informations légales",
     title: "Conditions générales de service",
-    updated: "Dernière mise à jour : 15 décembre 2026",
+    updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
-      {
-        h: "1. Objet",
-        p: [
-          "Les présentes conditions encadrent l'utilisation du site DONE WEB et la présentation des services de développement numérique proposés par DONE WEB : sites web, applications, intelligence artificielle, Web3 et Pi Network, design, maintenance.",
-        ],
-      },
-      {
-        h: "2. Demande de devis",
-        p: [
-          "Le formulaire de devis permet de décrire votre projet. L'envoi d'une demande ne constitue ni une commande ni un engagement de l'une ou l'autre des parties. Le projet démarre uniquement après étude de votre demande, envoi d'un devis et accord exprès de votre part.",
-        ],
-      },
-      {
-        h: "3. Devis, prix et délais",
-        p: [
-          "Les prestations, prix, délais, modalités de paiement et conditions de modification sont précisés dans chaque devis. Aucun prix n'est garanti avant l'établissement d'un devis personnalisé.",
-        ],
-      },
-      {
-        h: "4. Propriété intellectuelle",
-        p: [
-          "Les contenus de ce site (textes, logo, illustrations, interface) appartiennent à DONE WEB et ne peuvent être reproduits sans autorisation. Les conditions de transfert ou de licence des droits sur les livrables d'un projet sont précisées dans le devis correspondant.",
-        ],
-      },
-      {
-        h: "5. Intégrations tierces",
-        p: [
-          "Certaines prestations reposent sur des plateformes tierces (par exemple Pi Network, services d'intelligence artificielle ou d'hébergement). Leur disponibilité et leurs conditions techniques officielles dépendent de ces plateformes, sur lesquelles DONE WEB n'a pas de contrôle.",
-        ],
-      },
-      {
-        h: "6. Responsabilité",
-        p: [
-          "DONE WEB s'efforce de fournir des informations exactes et un site disponible, sans pouvoir garantir une absence totale d'interruption ou d'erreur. La responsabilité relative à un projet est définie dans le devis accepté.",
-        ],
-      },
-      {
-        h: "7. Données personnelles",
-        p: ["Le traitement de vos données est décrit dans la politique de confidentialité."],
-      },
-      {
-        h: "8. Droit applicable et litiges",
-        p: [
-          "Le droit applicable et les modalités de règlement des différends sont précisés dans chaque devis. En cas de difficulté, nous privilégions toujours une résolution amiable.",
-        ],
-      },
-      {
-        h: "9. Contact",
-        p: ["Pour toute question concernant ces conditions, utilisez la page Contact."],
-      },
+      { h: "1. Objet", p: [
+        "Les présentes conditions encadrent l'utilisation du site DONE WEB et la présentation des services de développement numérique proposés par DONE WEB : sites web, applications, intelligence artificielle, Web3 et Pi Network, design, maintenance.",
+      ] },
+      { h: "2. Demande de devis et espace client", p: [
+        "Le formulaire de devis permet de décrire votre projet, sans inscription. L'envoi d'une demande ne constitue ni une commande ni un engagement de l'une ou l'autre des parties. Un espace client est créé automatiquement à partir de votre adresse e-mail : vous y suivez vos demandes, consultez le devis et y répondez. Le lien privé qui y donne accès est personnel : ne le partagez pas.",
+      ] },
+      { h: "3. Devis, prix et délais", p: [
+        "Les prestations, prix, délais et conditions de modification sont précisés dans chaque devis. Aucun prix n'est garanti avant l'établissement d'un devis personnalisé. Le projet démarre uniquement après votre acceptation du devis et la confirmation du paiement demandé.",
+      ] },
+      { h: "4. Paiement et acompte", p: [
+        "Le paiement s'effectue hors du site, avec vos propres moyens (Mobile Money, notamment MTN MoMo et Moov Money). Après paiement, vous envoyez une capture d'écran depuis votre espace : un reçu « paiement déclaré » est alors disponible, sans valeur de confirmation. Le paiement est vérifié par DONE WEB sur son propre compte ; une fois confirmé, le reçu de paiement confirmé est mis à votre disposition.",
+        "Les prestations sont payées en deux tranches : la première (acompte) avant le démarrage du projet, la seconde (solde) à la livraison. Les montants de chaque tranche sont précisés dans le devis.",
+        "Tout acompte versé est non remboursable dès l'acceptation du devis et le début du travail. Si DONE WEB ne peut pas réaliser le projet décrit dans le devis, les sommes versées vous sont restituées.",
+      ] },
+      { h: "5. Garanties", p: [
+        "Les garanties de DONE WEB (correction gratuite des anomalies pendant 30 jours, maintenance de base incluse pendant 3 mois, 3 révisions de design) et leurs exclusions sont détaillées sur la page Garanties, qui fait partie des présentes conditions.",
+      ] },
+      { h: "6. Propriété intellectuelle", p: [
+        "Les contenus de ce site (textes, logo, illustrations, interface) appartiennent à DONE WEB et ne peuvent être reproduits sans autorisation. Sauf mention contraire dans le devis, les droits sur les livrables d'un projet sont transférés au client après paiement complet confirmé.",
+      ] },
+      { h: "7. Intégrations tierces", p: [
+        "Certaines prestations reposent sur des plateformes tierces (par exemple Pi Network, services d'intelligence artificielle ou d'hébergement). Leur disponibilité et leurs conditions techniques officielles dépendent de ces plateformes, sur lesquelles DONE WEB n'a pas de contrôle.",
+      ] },
+      { h: "8. Responsabilité", p: [
+        "DONE WEB s'efforce de fournir des informations exactes et un site disponible, sans pouvoir garantir une absence totale d'interruption ou d'erreur. La responsabilité relative à un projet est définie dans le devis accepté.",
+      ] },
+      { h: "9. Données personnelles", p: ["Le traitement de vos données est décrit dans la politique de confidentialité."] },
+      { h: "10. Droit applicable et litiges", p: [
+        "Le droit applicable et les modalités de règlement des différends sont précisés dans chaque devis. En cas de difficulté, nous privilégions toujours une résolution amiable.",
+      ] },
+      { h: "11. Contact", p: ["Pour toute question concernant ces conditions, utilisez la page Contact."] },
+    ],
+  },
+  guaranteesPage: {
+    eyebrow: "Nos engagements",
+    title: "Garanties",
+    updated: "Dernière mise à jour : 27 décembre 2026",
+    sections: [
+      { h: "Notre engagement", p: [
+        "DONE WEB s'engage sur la qualité de ce qu'elle livre. Voici ce qui est garanti, et dans quelles limites, pour que vous sachiez exactement à quoi vous attendre.",
+      ] },
+      { h: "1. Correction gratuite des anomalies : 30 jours", p: [
+        "Pendant 30 jours à compter de la livraison, DONE WEB corrige gratuitement toute anomalie, c'est-à-dire tout fonctionnement non conforme à ce qui est décrit dans le devis accepté.",
+      ] },
+      { h: "2. Maintenance de base incluse : 3 mois", p: [
+        "Pour les sites web, applications, solutions d'intelligence artificielle et projets Web3, l'entretien de base est inclus pendant 3 mois à compter de la livraison : mises à jour de sécurité nécessaires et vérification du bon fonctionnement.",
+        "Au-delà, le service « Maintenance et accompagnement » peut être souscrit sur devis.",
+      ] },
+      { h: "3. Révisions de design : 3 incluses", p: [
+        "Pour les prestations de conception (design), 3 séries de modifications sont incluses avant la validation finale. Les révisions supplémentaires peuvent être ajoutées sur devis.",
+      ] },
+      { h: "4. Propriété et confidentialité", p: [
+        "Sauf mention contraire dans le devis, vous devenez propriétaire des livrables une fois le paiement complet confirmé. Vos informations et votre projet restent confidentiels.",
+      ] },
+      { h: "5. Paiement en deux tranches et acompte", p: [
+        "Les prestations sont payées en deux tranches : la première (acompte) avant le démarrage du projet, la seconde (solde) à la livraison.",
+        "Tout acompte versé est non remboursable dès l'acceptation du devis et le début du travail. Si DONE WEB ne peut pas réaliser le projet décrit dans le devis, les sommes versées vous sont restituées.",
+      ] },
+      { h: "6. Ce qui n'est pas couvert", p: [
+        "Les nouvelles fonctionnalités ou modifications de périmètre, qui font l'objet d'un nouveau devis.",
+        "Les pannes ou changements causés par un tiers : hébergeur, plateforme (par exemple Pi Network), service d'intelligence artificielle ou API.",
+        "Les modifications effectuées par vous-même ou par un autre prestataire sur le livrable.",
+        "Les frais d'hébergement, de nom de domaine et d'abonnements tiers, qui restent à votre charge.",
+      ] },
+      { h: "7. Comment faire jouer la garantie", p: [
+        "Écrivez-nous via la page Contact ou WhatsApp en indiquant votre numéro de référence et une description précise du problème (capture d'écran si possible). Nous vous répondons sous 24 h, du lundi au samedi.",
+      ] },
     ],
   },
   emails: {

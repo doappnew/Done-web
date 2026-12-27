@@ -79,6 +79,15 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
               {t.features.map((f) => (<li key={f} className="card-light flex items-center gap-3 px-5 py-4 font-semibold"><span className="h-2 w-2 shrink-0 rounded-full bg-sky" aria-hidden="true" />{f}</li>))}
             </ul>
           </Reveal>
+          {s.slug !== "maintenance" && (
+            <Reveal className="mt-14">
+              <div className="rounded-2xl border border-electric/30 bg-white p-6">
+                <h2 className="text-xl font-extrabold">{d.guaranteeTitle}</h2>
+                <p className="mt-2 text-slate-soft">{s.slug === "design" ? d.guaranteeDesign : d.guaranteeDev}</p>
+                <Link href={pagePath(lang, "guarantees")} className="mt-3 inline-flex items-center gap-1 font-semibold text-electric">{d.guaranteeLink}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              </div>
+            </Reveal>
+          )}
           <Reveal className="mt-14">
             <h2 className="text-2xl font-extrabold">{d.howTitle}</h2>
             <ol className="mt-5 grid gap-4 md:grid-cols-3">

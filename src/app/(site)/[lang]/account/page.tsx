@@ -98,6 +98,9 @@ export default async function AccountPage({
                           <p className="mt-2 text-sm font-semibold text-slate-soft">{d.quoteAmount}</p>
                           <p className="text-3xl font-extrabold text-electric">{formatAmount(r.quote_amount)} {r.quote_currency}</p>
                           {r.quote_message && (<><p className="mt-4 text-sm font-semibold text-slate-soft">{d.quoteMessage}</p><p className="mt-1 whitespace-pre-line text-sm leading-relaxed">{r.quote_message}</p></>)}
+                          {r.quote_decision === "" && (
+                            <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-slate-soft">{d.twoInstalments} <Link href={pagePath(lang, "guarantees")} className="font-semibold text-electric underline">{d.seeGuarantees}</Link></p>
+                          )}
                           {r.quote_decision === "" && <QuoteResponse reference={r.reference} t={d} />}
                           {r.quote_decision === "declined" && <p className="mt-4 rounded-xl bg-mist p-4 text-sm text-slate-soft">{d.declinedMsg}</p>}
                           {r.quote_decision === "accepted" && (

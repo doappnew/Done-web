@@ -48,6 +48,10 @@ export const en: Dict = {
       title: "Privacy policy | DONE WEB",
       description: "How DONE WEB collects, uses and protects your personal data.",
     },
+    guarantees: {
+      title: "Guarantees | DONE WEB",
+      description: "Free correction for 30 days, 3 months of maintenance included, design revisions: DONE WEB guarantees.",
+    },
     account: {
       title: "My client area | DONE WEB",
       description: "Follow your quote requests with DONE WEB.",
@@ -179,10 +183,12 @@ export const en: Dict = {
     ],
     faqTitle: "Frequently asked questions",
     faqCommon: [
+      { q: "How is payment made?", a: "In two instalments: the first (deposit) before the project starts, the second (balance) on delivery. Amounts are specified in your quote." },
+      { q: "What guarantees do you offer?", a: "Free correction of defects for 30 days, basic maintenance included for 3 months after delivery, and 3 revisions for design. Details and exclusions are on the Guarantees page." },
       { q: "How do I ask for a quote?", a: "Fill in the three-step quote form. Only your name, email and project description are required. No sign-up is needed." },
       { q: "Does a quote commit me to ordering?", a: "No. A quote request is not an order. The project starts only after you agree to the proposal and your payment is confirmed." },
       { q: "How can I follow my request?", a: "A private link is shown after your request. You can also open \"My area\" with your email address, with no password." },
-      { q: "How does payment work?", a: "You pay with your own means (Mobile Money), then send a screenshot from your area. The payment is verified before confirmation and the receipt is issued." },
+      { q: "How do I actually pay?", a: "You pay with your own means (Mobile Money), then send a screenshot from your area. The payment is verified before confirmation and the receipt is issued." },
       { q: "Do you work outside Benin?", a: "Yes, DONE WEB works with international clients, in French and English, remotely." },
     ],
     faqBySlug: {
@@ -193,6 +199,10 @@ export const en: Dict = {
       design: [{ q: "Can I order only the design, without development?", a: "Yes. Mention it in your request: design can be a separate service." }],
       maintenance: [{ q: "Can you take over a site or app that was not built by you?", a: "Yes, depending on the technology used. Give the site address and your needs in the request." }],
     },
+    guaranteeTitle: "Our guarantees",
+    guaranteeDev: "Free correction of defects for 30 days and basic maintenance included for 3 months after delivery.",
+    guaranteeDesign: "3 design revisions included before final approval.",
+    guaranteeLink: "See all guarantees",
     relatedTitle: "Also discover",
     discover: "Discover",
   },
@@ -269,6 +279,10 @@ export const en: Dict = {
     ctaText: "Have a project? Be among the first to work with DONE WEB.",
   },
   quotePage: {
+    payTitle: "Payment in 2 instalments",
+    payText: "1st instalment (deposit) before the project starts. 2nd instalment (balance) on delivery. Exact amounts are in your quote.",
+    payNote: "The deposit is non-refundable once work has started.",
+    payMore: "See the guarantees",
     eyebrow: "Request a quote",
     title: "Let's talk about your project",
     intro:
@@ -385,6 +399,7 @@ export const en: Dict = {
     privacy: "Privacy policy",
     terms: "Terms of service",
     legal: "Legal notice",
+    guarantees: "Guarantees",
     rights: "All rights reserved.",
     contactSoon: "Contact details coming soon",
     admin: "Admin area",
@@ -418,6 +433,8 @@ export const en: Dict = {
     project: "Your project",
     next: "Next step: DONE WEB studies your project and replies by email with a proposal. Nothing is ordered until you give your agreement.",
     contactUs: "A question? Write to us on WhatsApp",
+    twoInstalments: "Payment in 2 instalments: the deposit before work starts, the balance on delivery. The deposit is non-refundable once work has started.",
+    seeGuarantees: "See the guarantees",
     quoteTitle: "Your quote",
     quoteAmount: "Proposed amount",
     quoteMessage: "Message from DONE WEB",
@@ -490,130 +507,121 @@ export const en: Dict = {
     ],
   },
   privacyPage: {
-    eyebrow: "Legal",
+    eyebrow: "Legal information",
     title: "Privacy policy",
-    updated: "Last updated: 15 December 2026",
+    updated: "Last updated: 27 December 2026",
     sections: [
-      {
-        h: "1. Who are we?",
-        p: [
-          "DONE WEB is an independent digital services business (website creation, applications, artificial intelligence, Web3 and design). It is the controller of the data collected on this website.",
-          "For any question about your data, you can write to us through the Contact page.",
-        ],
-      },
-      {
-        h: "2. Data we collect",
-        p: [
-          "Quote form: name, e-mail address, country, company (optional), type of service, project description, budget and timeframe (optional) and attachments (optional).",
-          "Contact form: name, e-mail address and message.",
-          "Technical data: to fight spam, we keep an irreversible (hashed) fingerprint of your IP address; the IP address itself is not stored in clear text.",
-        ],
-      },
-      {
-        h: "3. Purposes and legal bases",
-        p: [
-          "Your data is used to answer your requests, study your project, prepare a quote and manage the commercial relationship. It relies on your consent (checkbox) and on pre-contractual steps taken at your request.",
-          "The IP fingerprint is used solely to protect the forms against abuse (legitimate security interest).",
-        ],
-      },
-      {
-        h: "4. Recipients",
-        p: [
-          "Your data is accessed only by the owner of DONE WEB. The technical providers needed to run the site (hosting, database, e-mail delivery) may process it on our behalf. We never sell your data.",
-        ],
-      },
-      {
-        h: "5. International transfers",
-        p: [
-          "DONE WEB serves an international clientele. Your data may therefore be hosted or processed in a country different from yours, by carefully selected technical providers.",
-        ],
-      },
-      {
-        h: "6. Retention",
-        p: [
-          "Requests are kept for as long as needed to handle your project and the business relationship. You can ask for their deletion at any time.",
-        ],
-      },
-      {
-        h: "7. Your rights",
-        p: [
-          "You have the right to access, rectify, erase, object to, restrict and port your data, and to withdraw your consent. To exercise them, contact us through the Contact page, quoting your reference number if you have one.",
-          "If you believe your rights are not being respected, you may lodge a complaint with the data protection authority of your country.",
-        ],
-      },
-      {
-        h: "8. Cookies",
-        p: [
-          "This website uses no advertising, analytics or tracking cookies. No cookie is placed in visitors' browsers. A technical session cookie is used only in the administration area reserved for the owner. No consent banner is therefore required.",
-        ],
-      },
-      {
-        h: "9. Security",
-        p: [
-          "Exchanges are encrypted (HTTPS). Data is stored in a protected database, access to the administration area is authenticated and attachments are never publicly accessible.",
-        ],
-      },
-      {
-        h: "10. Changes",
-        p: ["This policy may change. The date of the latest update appears at the top of this page."],
-      },
+      { h: "1. Who are we?", p: [
+        "DONE WEB is an independent digital services business (website creation, applications, artificial intelligence, Web3 and design). It is responsible for the data collected on this website.",
+        "For any question about your data, you can write to us via the Contact page.",
+      ] },
+      { h: "2. Data collected", p: [
+        "Quote form: name, email address, country, company (optional), type of service, project description, budget and deadline (optional) and attachments (optional).",
+        "Contact form: name, email address and message.",
+        "Client area: your email address and the history of your requests, quotes received and your replies. No password is requested: access is through a private link.",
+        "Payment: payment is made outside this website, with your own means. If you declare a payment, we keep the screenshot you choose to send, the payer name and the transaction reference you provide. No banking data or secret code is collected.",
+        "Technical data: to fight spam, we keep an irreversible (hashed) fingerprint of your IP address; the IP address itself is not stored in clear.",
+      ] },
+      { h: "3. Purposes and legal bases", p: [
+        "Your data is used to answer your requests, study your project, prepare a quote, manage your client area, verify declared payments, issue receipts and follow the commercial relationship. It relies on your consent (checkbox) and on pre-contractual or contractual measures taken at your request.",
+        "The IP fingerprint is used only to protect the forms against abuse (legitimate security interest).",
+      ] },
+      { h: "4. Recipients", p: [
+        "Your data is accessed only by the owner of DONE WEB. The technical providers needed to run the site (hosting, database, email sending) may process it on our behalf. We never sell your data.",
+      ] },
+      { h: "5. International transfers", p: [
+        "DONE WEB serves an international clientele. Your data may therefore be hosted or processed in a country different from yours, by selected technical providers.",
+      ] },
+      { h: "6. Retention", p: [
+        "Requests, quotes, payment proofs and receipts are kept for as long as needed to handle your project, the commercial relationship and our legal obligations. You can ask for your data to be deleted at any time, within the limits of those obligations.",
+      ] },
+      { h: "7. Your rights", p: [
+        "You have the right to access, rectify, erase, object to, restrict and port your data, and to withdraw your consent. To exercise them, contact us via the Contact page, quoting your reference number if you have one.",
+        "If you believe your rights are not respected, you may lodge a complaint with the data protection authority of your country.",
+      ] },
+      { h: "8. Cookies", p: [
+        "This website uses no advertising, audience-measurement or tracking cookies.",
+        "One strictly necessary technical cookie is set when you send a quote request or open your client area: it recognises you on this device for 30 days so that you find your requests without a password. You can remove it at any time with \"Leave my area\" or from your browser. A technical session cookie is also used in the administration area reserved for the owner.",
+        "As these cookies are essential to the service you requested, no consent banner is needed.",
+      ] },
+      { h: "9. Security", p: [
+        "Exchanges are encrypted (HTTPS). Data is stored in a protected database. Private links and sign-in codes are random, time-limited and stored only in an irreversible hashed form. Each client can only access their own requests, administration access is authenticated, and attachments and payment proofs are never publicly accessible.",
+      ] },
+      { h: "10. Changes", p: ["This policy may change. The date of the last update appears at the top of this page."] },
     ],
   },
   termsPage: {
-    eyebrow: "Legal",
-    title: "Terms of service",
-    updated: "Last updated: 15 December 2026",
+    eyebrow: "Legal information",
+    title: "General terms of service",
+    updated: "Last updated: 27 December 2026",
     sections: [
-      {
-        h: "1. Purpose",
-        p: [
-          "These terms govern the use of the DONE WEB website and the presentation of the digital development services offered by DONE WEB: websites, applications, artificial intelligence, Web3 and Pi Network, design, maintenance.",
-        ],
-      },
-      {
-        h: "2. Quote requests",
-        p: [
-          "The quote form lets you describe your project. Submitting a request is neither an order nor a commitment by either party. A project only starts after your request has been reviewed, a quote has been sent and you have expressly agreed to it.",
-        ],
-      },
-      {
-        h: "3. Quotes, prices and timeframes",
-        p: [
-          "Services, prices, timeframes, payment terms and change conditions are specified in each quote. No price is guaranteed before a tailored quote has been issued.",
-        ],
-      },
-      {
-        h: "4. Intellectual property",
-        p: [
-          "The contents of this website (texts, logo, illustrations, interface) belong to DONE WEB and may not be reproduced without permission. The terms for transferring or licensing rights in project deliverables are specified in the relevant quote.",
-        ],
-      },
-      {
-        h: "5. Third-party integrations",
-        p: [
-          "Some services rely on third-party platforms (for example Pi Network, artificial intelligence or hosting services). Their availability and official technical conditions depend on those platforms, over which DONE WEB has no control.",
-        ],
-      },
-      {
-        h: "6. Liability",
-        p: [
-          "DONE WEB strives to provide accurate information and an available website, but cannot guarantee the complete absence of interruptions or errors. Liability relating to a project is defined in the accepted quote.",
-        ],
-      },
-      {
-        h: "7. Personal data",
-        p: ["The processing of your data is described in the privacy policy."],
-      },
-      {
-        h: "8. Governing law and disputes",
-        p: [
-          "The governing law and dispute resolution arrangements are specified in each quote. In case of difficulty, we always favour an amicable resolution.",
-        ],
-      },
-      {
-        h: "9. Contact",
-        p: ["For any question about these terms, please use the Contact page."],
-      },
+      { h: "1. Purpose", p: [
+        "These terms govern the use of the DONE WEB website and the presentation of the digital development services offered by DONE WEB: websites, applications, artificial intelligence, Web3 and Pi Network, design, maintenance.",
+      ] },
+      { h: "2. Quote request and client area", p: [
+        "The quote form lets you describe your project, without signing up. Sending a request is neither an order nor a commitment by either party. A client area is created automatically from your email address: you follow your requests there, view the quote and reply to it. The private link that gives access to it is personal: do not share it.",
+      ] },
+      { h: "3. Quote, prices and deadlines", p: [
+        "Services, prices, deadlines and change conditions are specified in each quote. No price is guaranteed before a personalised quote is issued. The project starts only after you accept the quote and the requested payment is confirmed.",
+      ] },
+      { h: "4. Payment and deposit", p: [
+        "Payment is made outside the website, with your own means (Mobile Money, notably MTN MoMo and Moov Money). After paying, you send a screenshot from your area: a \"declared payment\" receipt is then available, with no confirmation value. The payment is verified by DONE WEB on its own account; once confirmed, the confirmed payment receipt is made available to you.",
+        "Services are paid in two instalments: the first (deposit) before the project starts, the second (balance) on delivery. The amount of each instalment is specified in the quote.",
+        "Any deposit paid is non-refundable once the quote is accepted and work has started. If DONE WEB cannot carry out the project described in the quote, the amounts paid are returned to you.",
+      ] },
+      { h: "5. Guarantees", p: [
+        "DONE WEB's guarantees (free correction of defects for 30 days, basic maintenance included for 3 months, 3 design revisions) and their exclusions are detailed on the Guarantees page, which forms part of these terms.",
+      ] },
+      { h: "6. Intellectual property", p: [
+        "The contents of this website (texts, logo, illustrations, interface) belong to DONE WEB and may not be reproduced without permission. Unless the quote says otherwise, rights in a project's deliverables are transferred to the client after full payment is confirmed.",
+      ] },
+      { h: "7. Third-party integrations", p: [
+        "Some services rely on third-party platforms (for example Pi Network, artificial intelligence or hosting services). Their availability and official technical conditions depend on those platforms, over which DONE WEB has no control.",
+      ] },
+      { h: "8. Liability", p: [
+        "DONE WEB strives to provide accurate information and an available website, without being able to guarantee the complete absence of interruption or error. Liability relating to a project is defined in the accepted quote.",
+      ] },
+      { h: "9. Personal data", p: ["The processing of your data is described in the privacy policy."] },
+      { h: "10. Governing law and disputes", p: [
+        "The governing law and dispute resolution arrangements are specified in each quote. In case of difficulty, we always favour an amicable resolution.",
+      ] },
+      { h: "11. Contact", p: ["For any question about these terms, use the Contact page."] },
+    ],
+  },
+  guaranteesPage: {
+    eyebrow: "Our commitments",
+    title: "Guarantees",
+    updated: "Last updated: 27 December 2026",
+    sections: [
+      { h: "Our commitment", p: [
+        "DONE WEB stands behind the quality of what it delivers. Here is what is guaranteed, and within what limits, so you know exactly what to expect.",
+      ] },
+      { h: "1. Free correction of defects: 30 days", p: [
+        "For 30 days from delivery, DONE WEB corrects any defect free of charge, meaning anything that does not work as described in the accepted quote.",
+      ] },
+      { h: "2. Basic maintenance included: 3 months", p: [
+        "For websites, applications, artificial intelligence solutions and Web3 projects, basic upkeep is included for 3 months from delivery: necessary security updates and checks that everything works properly.",
+        "Beyond that, the \"Maintenance and support\" service can be subscribed to by quote.",
+      ] },
+      { h: "3. Design revisions: 3 included", p: [
+        "For design services, 3 rounds of changes are included before final approval. Additional revisions can be added by quote.",
+      ] },
+      { h: "4. Ownership and confidentiality", p: [
+        "Unless the quote says otherwise, you become the owner of the deliverables once full payment is confirmed. Your information and your project remain confidential.",
+      ] },
+      { h: "5. Two instalments and deposit", p: [
+        "Services are paid in two instalments: the first (deposit) before the project starts, the second (balance) on delivery.",
+        "Any deposit paid is non-refundable once the quote is accepted and work has started. If DONE WEB cannot carry out the project described in the quote, the amounts paid are returned to you.",
+      ] },
+      { h: "6. What is not covered", p: [
+        "New features or changes of scope, which are quoted separately.",
+        "Failures or changes caused by a third party: host, platform (for example Pi Network), artificial intelligence service or API.",
+        "Changes made by you or by another provider to the deliverable.",
+        "Hosting, domain name and third-party subscription costs, which remain your responsibility.",
+      ] },
+      { h: "7. How to use the guarantee", p: [
+        "Write to us via the Contact page or WhatsApp with your reference number and a precise description of the problem (a screenshot if possible). We reply within 24 hours, Monday to Saturday.",
+      ] },
     ],
   },
   emails: {
