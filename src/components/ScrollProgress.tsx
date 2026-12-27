@@ -21,7 +21,7 @@ export function ScrollProgress() {
   }, []);
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]" aria-hidden="true">
-      <div ref={ref} className="h-full origin-left scale-x-0 bg-gradient-to-r from-electric via-sky to-white shadow-[0_0_12px_#00bfff]" />
+      <div ref={ref} className="h-full origin-left scale-x-0 bg-gradient-to-r from-electric via-sky to-white shadow-[0_0_12px_#00b8d9]" />
     </div>
   );
 }

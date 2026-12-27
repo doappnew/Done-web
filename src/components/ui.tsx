@@ -24,14 +24,14 @@ export function SectionTitle({
   return (
     <div className={center ? "text-center" : "text-left"}>
       <div className={`flex items-center gap-4 ${center ? "justify-center" : ""}`}>
-        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-electric shadow-[0_0_12px_rgba(0,191,255,0.9)] sm:block" aria-hidden="true" />}
+        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-r from-transparent to-electric shadow-[0_0_12px_rgba(0,184,217,0.9)] sm:block" aria-hidden="true" />}
         <h2
           id={id}
-          className={`text-[2rem] font-extrabold leading-tight tracking-tight sm:text-[2.6rem] ${dark ? "text-white [text-shadow:0_0_42px_rgba(0,191,255,0.45)]" : "text-night"}`}
+          className={`text-[2rem] font-extrabold leading-tight tracking-tight sm:text-[2.6rem] ${dark ? "text-white [text-shadow:0_0_42px_rgba(0,184,217,0.45)]" : "text-night"}`}
         >
           {title}
         </h2>
-        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-l from-transparent to-electric shadow-[0_0_12px_rgba(0,191,255,0.9)] sm:block" aria-hidden="true" />}
+        {center && lines && <span className="hidden h-px w-24 bg-gradient-to-l from-transparent to-electric shadow-[0_0_12px_rgba(0,184,217,0.9)] sm:block" aria-hidden="true" />}
       </div>
       {center && lines && (
         <div className="mt-4 flex items-center justify-center gap-2" aria-hidden="true">
@@ -52,7 +52,7 @@ export function SectionTitle({
 export function ArrowCircle({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky/70 text-sky transition duration-300 group-hover:bg-sky group-hover:text-night group-hover:shadow-[0_0_18px_rgba(0,191,255,0.7)] ${className}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-sky/70 text-sky transition duration-300 group-hover:bg-sky group-hover:text-night group-hover:shadow-[0_0_18px_rgba(0,184,217,0.7)] ${className}`}
       aria-hidden="true"
     >
       <ArrowRight className="h-[18px] w-[18px] transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -115,7 +115,7 @@ export function CtaBand({
   return (
     <section className="bg-night py-16 sm:py-20">
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[2rem] border border-sky/30 bg-gradient-to-br from-[#0B3A8F] via-[#0A2A6A] to-[#06152F] px-6 py-12 text-center shadow-[0_30px_80px_-30px_rgba(8,123,255,0.6)] sm:px-12 sm:py-16">
+        <div className="relative overflow-hidden rounded-[2rem] border border-sky/30 bg-gradient-to-br from-[#0B3A8F] via-[#0A2A6A] to-[#06152F] px-6 py-12 text-center shadow-[0_30px_80px_-30px_rgba(37,99,235,0.6)] sm:px-12 sm:py-16">
           <Aurora />
           <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
           <CircuitArt className="absolute -left-16 bottom-0 w-[420px] opacity-40" />

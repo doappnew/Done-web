@@ -90,6 +90,7 @@ export const fr = {
     requestQuote: "Demander un devis",
     startProject: "Démarrer un projet",
     discoverServices: "Découvrir nos services",
+    readAllReviews: "Lire tous les avis",
     visitProject: "Visiter le projet",
     seeAllProjects: "Voir toutes les réalisations",
     seeAllServices: "Voir tous les services",

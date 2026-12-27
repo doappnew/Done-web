@@ -63,10 +63,10 @@ export function ReviewForm({ token, lang, name: initialName, company: initialCom
   const field = "mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-night outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/20";
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-night to-[#0a2a63] px-4 py-10 sm:py-16">
+    <main className="min-h-screen bg-gradient-to-b from-night to-[#173b70] px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-xl">
         <p className="text-center text-2xl font-extrabold text-white">DONE <span className="text-sky">WEB</span></p>
-        <div className="mt-6 rounded-3xl bg-white p-6 text-night shadow-[0_30px_80px_-30px_rgba(0,140,255,0.7)] sm:p-9">
+        <div className="mt-6 rounded-3xl bg-white p-6 text-night shadow-[0_30px_80px_-30px_rgba(37,99,235,0.7)] sm:p-9">
           {state === "ok" ? (
             <div className="py-8 text-center">
               <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-500" aria-hidden="true" />
@@ -116,7 +116,7 @@ export function ReviewForm({ token, lang, name: initialName, company: initialCom
 
               {error && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
 
-              <button type="submit" disabled={state === "sending"} className="mt-6 w-full rounded-full bg-gradient-to-r from-electric to-sky px-6 py-4 text-base font-extrabold text-white shadow-[0_12px_30px_-8px_rgba(8,123,255,0.8)] transition hover:brightness-110 disabled:opacity-60">
+              <button type="submit" disabled={state === "sending"} className="mt-6 w-full rounded-full bg-gradient-to-r from-electric to-sky px-6 py-4 text-base font-extrabold text-white shadow-[0_12px_30px_-8px_rgba(37,99,235,0.8)] transition hover:brightness-110 disabled:opacity-60">
                 {state === "sending" ? t.sending : t.send}
               </button>
             </form>

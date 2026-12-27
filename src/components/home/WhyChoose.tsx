@@ -34,7 +34,7 @@ export function WhyChoose({ lang, dict }: { lang: Lang; dict: Dict }) {
                         <span className="pointer-events-none absolute -right-1 -top-3 text-[3.2rem] font-extrabold leading-none text-electric/[0.06]" aria-hidden="true">
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-sky text-white shadow-[0_10px_26px_-6px_rgba(8,123,255,0.85),0_0_0_1px_rgba(255,255,255,0.35)_inset] transition duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-electric to-sky text-white shadow-[0_10px_26px_-6px_rgba(37,99,235,0.85),0_0_0_1px_rgba(255,255,255,0.35)_inset] transition duration-300 group-hover:scale-110 group-hover:-rotate-3">
                           <Icon className="h-6 w-6" strokeWidth={1.8} aria-hidden="true" />
                         </span>
                         <h3 className="mt-4 text-[1.05rem] font-bold leading-snug">{item.title}</h3>

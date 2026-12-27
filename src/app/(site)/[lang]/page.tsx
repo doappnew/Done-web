@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
 import { Marquee } from "@/components/Marquee";
+import { ReviewsMarquee } from "@/components/ReviewsMarquee";
 import { TrustBar } from "@/components/home/TrustBar";
 import { ServicesGrid } from "@/components/home/ServicesGrid";
 import { WhyChoose } from "@/components/home/WhyChoose";
@@ -30,14 +31,18 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   return (
     <>
       <Hero lang={lang} dict={dict} />
-      <Marquee items={services.map((s) => s[lang].title)} />
+      {testimonials.length > 0 ? (
+        <ReviewsMarquee testimonials={testimonials} lang={lang} label={dict.common.readAllReviews} />
+      ) : (
+        <Marquee items={services.map((s) => s[lang].title)} />
+      )}
       <TrustBar dict={dict} />
       <ServicesGrid lang={lang} dict={dict} services={services} />
       <WhyChoose lang={lang} dict={dict} />
       <ProjectsSection lang={lang} dict={dict} projects={projects} />
       <Process dict={dict} />
       {/* Témoignages : uniquement des avis réels, publiés et vérifiés. Rien n'est affiché sinon. */}
-      <TestimonialsStrip lang={lang} title={dict.reviewsPage.title} testimonials={testimonials} />
+      <TestimonialsStrip lang={lang} title={dict.reviewsPage.title} testimonials={testimonials} buttonLabel={dict.common.readAllReviews} />
       <CtaBand title={dict.finalCta.title} text={dict.finalCta.text} buttonLabel={dict.finalCta.button} href={pagePath(lang, "quote")} />
     </>
   );

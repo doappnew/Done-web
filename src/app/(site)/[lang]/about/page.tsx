@@ -24,7 +24,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       <PageHero eyebrow={a.eyebrow} title={a.title} intro={a.intro}>
         <p className="max-w-3xl text-lg leading-relaxed text-white/80">{a.intro2}</p>
       </PageHero>
-      <div className="relative bg-mist text-night [background-image:radial-gradient(rgba(8,123,255,0.12)_1.2px,transparent_1.4px)] [background-size:26px_26px]">
+      <div className="relative bg-mist text-night [background-image:radial-gradient(rgba(37,99,235,0.12)_1.2px,transparent_1.4px)] [background-size:26px_26px]">
         <div className="container-x space-y-20 py-16 sm:py-24">
           <div className="grid gap-6 md:grid-cols-2">
             {[{ t: a.visionTitle, p: a.vision }, { t: a.missionTitle, p: a.mission }].map((b) => (

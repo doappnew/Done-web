@@ -92,6 +92,7 @@ export const en: Dict = {
     requestQuote: "Request a quote",
     startProject: "Start a project",
     discoverServices: "Discover our services",
+    readAllReviews: "Read all reviews",
     visitProject: "Visit the project",
     seeAllProjects: "See all projects",
     seeAllServices: "See all services",

@@ -183,7 +183,7 @@ export function QuoteForm({ lang, dict, countries, currencies, initialService }:
       <ol className="flex items-center gap-2">
         {f.steps.titles.map((t, i) => (
           <li key={t} className="flex flex-1 items-center gap-2" aria-current={i === step ? "step" : undefined}>
-            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${i < step ? "bg-emerald-500 text-white" : i === step ? "bg-gradient-to-br from-electric to-sky text-white shadow-[0_0_16px_rgba(8,123,255,0.5)]" : "bg-mist text-slate-soft"}`}>
+            <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${i < step ? "bg-emerald-500 text-white" : i === step ? "bg-gradient-to-br from-electric to-sky text-white shadow-[0_0_16px_rgba(37,99,235,0.5)]" : "bg-mist text-slate-soft"}`}>
               {i < step ? <Check className="h-4 w-4" aria-hidden="true" /> : i + 1}
             </span>
             <span className={`hidden text-sm font-semibold sm:block ${i === step ? "text-night" : "text-slate-soft"}`}>{t}</span>

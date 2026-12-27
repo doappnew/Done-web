@@ -16,7 +16,7 @@ export function ProjectCard({ project, lang, dict }: { project: ProjectRow; lang
   return (
     <Link
       href={projectPath(lang, project.slug)}
-      className="card-light group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(8,123,255,0.45)]"
+      className="card-light group flex h-full flex-col overflow-hidden transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(37,99,235,0.45)]"
     >
       <div className={`relative overflow-hidden bg-night ${slideSet ? "" : "aspect-[4/3]"}`}>
         {slideSet ? (

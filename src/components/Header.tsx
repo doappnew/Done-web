@@ -82,7 +82,7 @@ export function Header({ lang, nav }: Props) {
       <div
         className={`mx-auto flex h-[64px] max-w-[1360px] items-center justify-between gap-4 rounded-full border px-4 transition-all duration-300 sm:px-6 lg:h-[76px] ${
           scrolled || open
-            ? "border-sky/30 bg-night/80 shadow-[0_18px_50px_-18px_rgba(0,140,255,0.55)] backdrop-blur-2xl"
+            ? "border-sky/30 bg-night/80 shadow-[0_18px_50px_-18px_rgba(37,99,235,0.55)] backdrop-blur-2xl"
             : "border-white/10 bg-white/[0.04] backdrop-blur-md"
         }`}
       >

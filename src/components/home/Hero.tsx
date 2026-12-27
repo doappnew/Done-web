@@ -24,7 +24,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
       <div className="container-x relative">
         <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-4 lg:min-h-[680px]">
           <div className="relative z-10 order-1 pb-6 pt-8 sm:pt-12 lg:pb-16">
-            <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-sky/40 bg-[#0a2a63]/70 px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_34px_-4px_rgba(0,191,255,0.7)] backdrop-blur sm:text-sm">
+            <span className="inline-flex w-fit items-center gap-2.5 rounded-full border border-sky/40 bg-[#173b70]/70 px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_34px_-4px_rgba(0,184,217,0.7)] backdrop-blur sm:text-sm">
               <span className="relative flex h-2.5 w-2.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sky" />
@@ -55,7 +55,7 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
           <div className="pointer-events-none relative order-2 -mx-5 sm:-mx-8 lg:mx-0">
             <div className="absolute inset-[6%] rounded-full bg-electric/40 blur-[100px]" aria-hidden="true" />
             <OrbitArt className="absolute left-1/2 top-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2" />
-            <div className="relative mx-auto aspect-[5/4] w-[92%] max-w-[640px] overflow-hidden rounded-[2.5rem] border border-sky/40 shadow-[0_40px_90px_-30px_rgba(0,140,255,0.8),0_0_0_1px_rgba(255,255,255,0.08)_inset] lg:w-full">
+            <div className="relative mx-auto aspect-[5/4] w-[92%] max-w-[640px] overflow-hidden rounded-[2.5rem] border border-sky/40 shadow-[0_40px_90px_-30px_rgba(37,99,235,0.8),0_0_0_1px_rgba(255,255,255,0.08)_inset] lg:w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/hero-accueil-v3.webp"
