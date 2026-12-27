@@ -6,6 +6,7 @@ import { getDict } from "@/lib/i18n";
 import { langOnly, pageContext } from "@/lib/page-context";
 import { pagePath } from "@/lib/routes";
 import { Logo } from "@/components/Logo";
+import Link from "next/link";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await langOnly(params);
@@ -86,6 +87,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               ) : (
                 <p className="mt-2 text-slate-soft">{a.founderPlaceholder}</p>
               )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link href={pagePath(lang, "portfolio")} className="btn btn-dark !min-h-11 text-sm">{dict.nav.portfolio}</Link>
+                <Link href={pagePath(lang, "contact")} className="btn border border-[#c9d6ee] !min-h-11 text-sm text-night">{dict.nav.contact}</Link>
+              </div>
             </div>
           </section>
         </div>
