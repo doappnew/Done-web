@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Globe, Menu, Settings, User, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, Globe, Menu, User, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { pagePath, resolveSlug, type Lang, type PageId } from "@/lib/routes";
 
@@ -72,6 +72,16 @@ export function Header({ lang, nav }: Props) {
     reviews: nav.reviews,
     contact: nav.contact,
   };
+  // Accès propriétaire discret : 5 appuis rapides sur le logo ouvrent la connexion à l'administration.
+  const taps = useRef<number[]>([]);
+  function secretTap() {
+    const now = Date.now();
+    taps.current = [...taps.current.filter((t) => now - t < 4000), now];
+    if (taps.current.length >= 5) {
+      taps.current = [];
+      window.location.href = "/admin";
+    }
+  }
   const other: Lang = lang === "fr" ? "en" : "fr";
   const switchHref = pagePath(other, current);
 
@@ -86,7 +96,7 @@ export function Header({ lang, nav }: Props) {
             : "border-white/10 bg-white/[0.04] backdrop-blur-md"
         }`}
       >
-        <Link href={pagePath(lang, "home")} aria-label="DONE WEB" className="shrink-0">
+        <Link href={pagePath(lang, "home")} aria-label="DONE WEB" className="shrink-0" onClick={secretTap}>
           <Logo className="h-9 w-auto sm:h-10 lg:h-[3.2rem]" priority />
         </Link>
 
@@ -218,11 +228,6 @@ export function Header({ lang, nav }: Props) {
             <Globe className="h-4 w-4 text-sky" aria-hidden="true" />
             {other === "fr" ? "Passer en français" : "Switch to English"}
           </Link>
-          {/* Accès propriétaire : mène à la page de connexion (identifiant + mot de passe), utilisable depuis n'importe quel téléphone. */}
-          <a href="/admin" className="mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white/55 hover:text-white">
-            <Settings className="h-3.5 w-3.5" aria-hidden="true" />
-            Administration
-          </a>
         </nav>
       </div>
     </header>
