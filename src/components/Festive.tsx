@@ -11,6 +11,7 @@ function useFestive(): { on: boolean; year: number } {
     const day = d.getDate();
     const inWindow = (m === 11 && day >= 15) || (m === 0 && day <= 10);
     const forced = new URLSearchParams(window.location.search).get("fete") === "1";
+    if (inWindow || forced) document.documentElement.dataset.fete = "1";
     setS({ on: inWindow || forced, year: m >= 10 ? d.getFullYear() + 1 : d.getFullYear() });
   }, []);
   return s;
@@ -64,7 +65,7 @@ export function FestiveGreeting({ lang }: { lang: "fr" | "en" }) {
     ? `DONE WEB vous souhaite une bonne année ${year} : santé, succès et prospérité. Nos réalisations : DoneStudio, Bati Market, ORQIVANA et Learning Local.`
     : `DONE WEB wishes you a happy ${year}: health, success and prosperity. Our work: DoneStudio, Bati Market, ORQIVANA and Learning Local.`;
   return (
-    <div className="relative z-10 mx-auto mb-6 mt-6 w-full max-w-[860px] overflow-hidden rounded-3xl border-2 border-amber-300/70 shadow-[0_0_56px_-8px_rgba(251,191,36,0.55)]">
+    <div className="relative z-10 mb-6 w-full overflow-hidden rounded-3xl border-2 border-amber-300/70 shadow-[0_0_56px_-8px_rgba(251,191,36,0.55)]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/images/voeux-fetes.webp" width={1536} height={1024} alt={alt} className="block h-auto w-full" />
     </div>
