@@ -5,10 +5,10 @@ import { AdminNav } from "@/components/admin/AdminNav";
 import { RegisterSW } from "@/components/admin/RegisterSW";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Administration — DONE WEB", robots: { index: false, follow: false },
+export const metadata: Metadata = { title: "Administration — DONEVA WEB", robots: { index: false, follow: false },
   manifest: "/admin/manifest.webmanifest",
   icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
-  appleWebApp: { capable: true, title: "DONE WEB Admin", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "DONEVA WEB Admin", statusBarStyle: "black-translucent" },
 };
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

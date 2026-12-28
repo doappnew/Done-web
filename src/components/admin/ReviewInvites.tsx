@@ -13,10 +13,10 @@ const STATUS: Record<string, { label: string; cls: string }> = {
 
 function message(lang: string, name: string, founder: string, link: string) {
   const first = name.split(" ")[0];
-  const boss = founder && founder !== "DONE WEB" ? founder : "Donatien G. AGOSSOU";
+  const boss = founder && founder !== "DONEVA WEB" ? founder : "Donatien G. AGOSSOU";
   return lang === "en"
-    ? `Hello ${first},\nThis is the developer, Mr. ${boss}, director of DONE WEB.\n\nThank you again for your trust. Could you share a short review of our work together? It will only take a minute.\n\nThank you in advance for your feedback! :\n${link}`
-    : `Bonjour ${first},\nC'est le développeur, M. ${boss}, directeur de DONE WEB.\n\nMerci encore pour votre confiance. Pourriez-vous partager un court avis sur notre collaboration ? Cela ne vous prendra qu'une minute.\n\nMerci d'avance pour votre retour ! :\n${link}`;
+    ? `Hello ${first},\nThis is the developer, Mr. ${boss}, director of DONEVA WEB.\n\nThank you again for your trust. Could you share a short review of our work together? It will only take a minute.\n\nThank you in advance for your feedback! :\n${link}`
+    : `Bonjour ${first},\nC'est le développeur, M. ${boss}, directeur de DONEVA WEB.\n\nMerci encore pour votre confiance. Pourriez-vous partager un court avis sur notre collaboration ? Cela ne vous prendra qu'une minute.\n\nMerci d'avance pour votre retour ! :\n${link}`;
 }
 
 export function ReviewInvites({ csrf, invites, base, founder }: { csrf: string; invites: Invite[]; base: string; founder: string }) {

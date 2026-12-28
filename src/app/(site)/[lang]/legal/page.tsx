@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function LegalPage({ params }: { params: Promise<{ lang: string }> }) {
   const { dict, settings, contact } = await pageContext(params);
   const d = dict.legalPage;
-  const name = (settings.founder_name || "DONE WEB").trim();
+  const name = (settings.founder_name || "DONEVA WEB").trim();
   const fill = (t: string) => t.replaceAll("{name}", name).replaceAll("{email}", contact.email || "—");
   return (
     <>

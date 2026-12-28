@@ -34,25 +34,25 @@ const T = {
   fr: {
     titleDeclared: "Reçu de paiement déclaré", titleConfirmed: "Reçu de paiement confirmé", titleFinal: "Reçu final : paiement intégral confirmé",
     deposit: "Acompte (1re tranche)", balance: "Solde (2e tranche)", total: "Montant total", tranche: "Tranche",
-    noteFinal: "DONE WEB confirme avoir reçu l'intégralité du montant indiqué ci-dessus pour la demande mentionnée (acompte et solde).",
+    noteFinal: "DONEVA WEB confirme avoir reçu l'intégralité du montant indiqué ci-dessus pour la demande mentionnée (acompte et solde).",
     declared: "Paiement déclaré, en attente de vérification", confirmed: "Paiement confirmé",
     ref: "Référence de la demande", client: "Client", email: "E-mail", service: "Service", amount: "Montant",
     method: "Moyen de paiement", payer: "Nom du payeur", txid: "Référence de transaction", declaredAt: "Paiement déclaré le",
     confirmedAt: "Paiement confirmé le", issuer: "Émis par",
-    noteDeclared: "Ce document atteste uniquement que le client a déclaré avoir effectué un paiement. Il ne vaut pas confirmation : le paiement doit être vérifié par DONE WEB. Un reçu de paiement confirmé sera disponible après vérification.",
-    noteConfirmed: "DONE WEB confirme avoir reçu le paiement indiqué ci-dessus pour la demande mentionnée.",
+    noteDeclared: "Ce document atteste uniquement que le client a déclaré avoir effectué un paiement. Il ne vaut pas confirmation : le paiement doit être vérifié par DONEVA WEB. Un reçu de paiement confirmé sera disponible après vérification.",
+    noteConfirmed: "DONEVA WEB confirme avoir reçu le paiement indiqué ci-dessus pour la demande mentionnée.",
     none: "-",
   },
   en: {
     titleDeclared: "Declared payment receipt", titleConfirmed: "Confirmed payment receipt", titleFinal: "Final receipt: full payment confirmed",
     deposit: "Deposit (1st instalment)", balance: "Balance (2nd instalment)", total: "Total amount", tranche: "Instalment",
-    noteFinal: "DONE WEB confirms it has received the full amount shown above for the request mentioned (deposit and balance).",
+    noteFinal: "DONEVA WEB confirms it has received the full amount shown above for the request mentioned (deposit and balance).",
     declared: "Payment declared, awaiting verification", confirmed: "Payment confirmed",
     ref: "Request reference", client: "Client", email: "Email", service: "Service", amount: "Amount",
     method: "Payment method", payer: "Payer name", txid: "Transaction reference", declaredAt: "Payment declared on",
     confirmedAt: "Payment confirmed on", issuer: "Issued by",
-    noteDeclared: "This document only certifies that the client declared having made a payment. It is not a confirmation: the payment must be verified by DONE WEB. A confirmed payment receipt will be available after verification.",
-    noteConfirmed: "DONE WEB confirms it has received the payment shown above for the request mentioned.",
+    noteDeclared: "This document only certifies that the client declared having made a payment. It is not a confirmation: the payment must be verified by DONEVA WEB. A confirmed payment receipt will be available after verification.",
+    noteConfirmed: "DONEVA WEB confirms it has received the payment shown above for the request mentioned.",
     none: "-",
   },
 };
@@ -75,7 +75,7 @@ export async function buildReceiptPdf(d: ReceiptData): Promise<Uint8Array> {
   const isFinal = d.kind === "final";
   const title = isFinal ? t.titleFinal : d.confirmed ? t.titleConfirmed : t.titleDeclared;
   doc.setTitle(`${title} ${d.reference}`);
-  doc.setAuthor("DONE WEB");
+  doc.setAuthor("DONEVA WEB");
   const page = doc.addPage([595, 842]);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);

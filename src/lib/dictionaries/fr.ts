@@ -2,65 +2,65 @@ export const fr = {
   lang: "fr",
   locale: "fr_FR",
   brand: {
-    name: "DONE WEB",
+    name: "DONEVA WEB",
     signature: "Your Vision. Our Digital Expertise.",
     signatureLocal: "Votre vision. Notre expertise numérique.",
   },
   meta: {
-    siteName: "DONE WEB",
+    siteName: "DONEVA WEB",
     home: {
-      title: "DONE WEB — Agence de développement numérique internationale",
+      title: "DONEVA WEB — Agence de développement numérique internationale",
       description:
-        "DONE WEB conçoit sites web, applications, solutions d'intelligence artificielle et projets Web3 / Pi Network pour entrepreneurs et entreprises du monde entier. Demandez votre devis.",
+        "DONEVA WEB conçoit sites web, applications, solutions d'intelligence artificielle et projets Web3 / Pi Network pour entrepreneurs et entreprises du monde entier. Demandez votre devis.",
     },
     services: {
-      title: "Nos services — Sites web, applications, IA, Web3 et design | DONE WEB",
+      title: "Nos services — Sites web, applications, IA, Web3 et design | DONEVA WEB",
       description:
-        "Création de sites web, développement d'applications, intelligence artificielle, Web3 et Pi Network, design UI/UX, maintenance : découvrez toutes les prestations de DONE WEB.",
+        "Création de sites web, développement d'applications, intelligence artificielle, Web3 et Pi Network, design UI/UX, maintenance : découvrez toutes les prestations de DONEVA WEB.",
     },
     portfolio: {
-      title: "Nos réalisations — Projets et portfolio | DONE WEB",
+      title: "Nos réalisations — Projets et portfolio | DONEVA WEB",
       description:
-        "Découvrez les projets de DONE WEB : plateformes d'apprentissage avec IA, marketplaces, outils de création vidéo et plus encore.",
+        "Découvrez les projets de DONEVA WEB : plateformes d'apprentissage avec IA, marketplaces, outils de création vidéo et plus encore.",
     },
     about: {
-      title: "À propos — Une vision numérique indépendante | DONE WEB",
+      title: "À propos — Une vision numérique indépendante | DONEVA WEB",
       description:
-        "DONE WEB est une structure indépendante qui accompagne entrepreneurs et organisations dans la création de solutions numériques modernes. Vision, mission, valeurs et méthode.",
+        "DONEVA WEB est une structure indépendante qui accompagne entrepreneurs et organisations dans la création de solutions numériques modernes. Vision, mission, valeurs et méthode.",
     },
     reviews: {
-      title: "Avis clients | DONE WEB",
-      description: "Les avis vérifiés des clients de DONE WEB.",
+      title: "Avis clients | DONEVA WEB",
+      description: "Les avis vérifiés des clients de DONEVA WEB.",
     },
     quote: {
-      title: "Demander un devis gratuit | DONE WEB",
+      title: "Demander un devis gratuit | DONEVA WEB",
       description:
-        "Décrivez votre projet numérique et recevez une proposition personnalisée de DONE WEB : site web, application, IA, Web3, design ou maintenance.",
+        "Décrivez votre projet numérique et recevez une proposition personnalisée de DONEVA WEB : site web, application, IA, Web3, design ou maintenance.",
     },
     contact: {
-      title: "Contact — Parlons de votre projet | DONE WEB",
+      title: "Contact — Parlons de votre projet | DONEVA WEB",
       description:
-        "Contactez DONE WEB par e-mail, WhatsApp ou via le formulaire pour étudier votre projet numérique.",
+        "Contactez DONEVA WEB par e-mail, WhatsApp ou via le formulaire pour étudier votre projet numérique.",
     },
     privacy: {
-      title: "Politique de confidentialité | DONE WEB",
-      description: "Comment DONE WEB collecte, utilise et protège vos données personnelles.",
+      title: "Politique de confidentialité | DONEVA WEB",
+      description: "Comment DONEVA WEB collecte, utilise et protège vos données personnelles.",
     },
     terms: {
-      title: "Conditions générales de service | DONE WEB",
-      description: "Conditions générales applicables aux services proposés par DONE WEB.",
+      title: "Conditions générales de service | DONEVA WEB",
+      description: "Conditions générales applicables aux services proposés par DONEVA WEB.",
     },
     guarantees: {
-      title: "Garanties | DONE WEB",
-      description: "Correction gratuite 30 jours, maintenance incluse 3 mois, révisions de design : les garanties DONE WEB.",
+      title: "Garanties | DONEVA WEB",
+      description: "Correction gratuite 30 jours, maintenance incluse 3 mois, révisions de design : les garanties DONEVA WEB.",
     },
     account: {
-      title: "Mon espace client | DONE WEB",
-      description: "Suivez vos demandes de devis auprès de DONE WEB.",
+      title: "Mon espace client | DONEVA WEB",
+      description: "Suivez vos demandes de devis auprès de DONEVA WEB.",
     },
     legal: {
-      title: "Mentions légales | DONE WEB",
-      description: "Éditeur, hébergement et propriété intellectuelle du site DONE WEB.",
+      title: "Mentions légales | DONEVA WEB",
+      description: "Éditeur, hébergement et propriété intellectuelle du site DONEVA WEB.",
     },
   },
   nav: {
@@ -106,7 +106,7 @@ export const fr = {
     title1: "Nous transformons vos idées",
     title2: "en solutions numériques d'exception.",
     description:
-      "DONE WEB accompagne les entrepreneurs et les entreprises dans la création de sites web, d'applications intelligentes et de plateformes numériques sur mesure.",
+      "DONEVA WEB accompagne les entrepreneurs et les entreprises dans la création de sites web, d'applications intelligentes et de plateformes numériques sur mesure.",
     imageAlt:
       "Illustration d'un développeur travaillant sur un ordinateur portable devant un globe numérique et des interfaces web",
     panel: ["Développement web", "Solutions IA", "Web3 & Pi Network", "Design numérique"],
@@ -141,7 +141,7 @@ export const fr = {
   },
   portfolioSection: {
     title: "Nos réalisations",
-    subtitle: "Des projets conçus et développés par DONE WEB",
+    subtitle: "Des projets conçus et développés par DONEVA WEB",
   },
   process: {
     title: "Notre processus de collaboration",
@@ -164,7 +164,7 @@ export const fr = {
     eyebrow: "Nos services",
     title: "Un catalogue complet de solutions numériques",
     intro:
-      "Du site vitrine à la plateforme intégrant l'intelligence artificielle ou la blockchain, DONE WEB couvre l'ensemble de vos besoins numériques.",
+      "Du site vitrine à la plateforme intégrant l'intelligence artificielle ou la blockchain, DONEVA WEB couvre l'ensemble de vos besoins numériques.",
     benefits: "Les bénéfices",
     features: "Prestations détaillées",
     quoteFor: "Demander un devis",
@@ -188,7 +188,7 @@ export const fr = {
       { q: "Mon devis m'engage-t-il à commander ?", a: "Non. Une demande de devis ne constitue pas une commande. Le projet démarre uniquement après votre accord sur la proposition et la confirmation de votre paiement." },
       { q: "Comment suivre ma demande ?", a: "Un lien privé est affiché après votre demande. Vous pouvez aussi ouvrir « Mon espace » avec votre adresse e-mail, sans mot de passe." },
       { q: "Comment payer concrètement ?", a: "Vous payez avec vos propres moyens (Mobile Money), puis vous envoyez une capture d'écran depuis votre espace. Le paiement est vérifié avant la confirmation et l'envoi du reçu." },
-      { q: "Intervenez-vous hors du Bénin ?", a: "Oui, DONE WEB travaille avec une clientèle internationale, en français et en anglais, à distance." },
+      { q: "Intervenez-vous hors du Bénin ?", a: "Oui, DONEVA WEB travaille avec une clientèle internationale, en français et en anglais, à distance." },
     ],
     faqBySlug: {
       web: [{ q: "Mon site sera-t-il lisible sur téléphone ?", a: "Oui. Les sites sont conçus pour s'adapter aux écrans de téléphone, de tablette et d'ordinateur." }],
@@ -209,7 +209,7 @@ export const fr = {
     eyebrow: "Nos réalisations",
     title: "Des projets qui démontrent notre savoir-faire",
     intro:
-      "Voici les premiers projets conçus par DONE WEB. L'état réel de chaque projet est indiqué en toute transparence.",
+      "Voici les premiers projets conçus par DONEVA WEB. L'état réel de chaque projet est indiqué en toute transparence.",
     problem: "Le besoin auquel il répond",
     features: "Fonctionnalités principales",
     technologies: "Technologies",
@@ -224,18 +224,18 @@ export const fr = {
       "Les visuels de projets sont des illustrations de marque ; de vraies captures d'écran seront publiées dès qu'elles seront disponibles.",
     empty: "Les premières réalisations seront bientôt publiées.",
     ctaTitle: "Un projet similaire en tête ?",
-    ctaText: "Parlons-en : DONE WEB peut concevoir la solution adaptée à votre activité.",
+    ctaText: "Parlons-en : DONEVA WEB peut concevoir la solution adaptée à votre activité.",
   },
   aboutPage: {
     eyebrow: "À propos",
     title: "Derrière chaque grande idée, une vision numérique.",
     intro:
-      "DONE WEB est une structure indépendante spécialisée dans la création de solutions numériques. Notre mission est d'accompagner les porteurs de projets, les entrepreneurs et les entreprises dans leur transformation numérique.",
+      "DONEVA WEB est une structure indépendante spécialisée dans la création de solutions numériques. Notre mission est d'accompagner les porteurs de projets, les entrepreneurs et les entreprises dans leur transformation numérique.",
     intro2:
       "Nous croyons que chaque idée mérite une solution adaptée, une conception réfléchie et une réalisation professionnelle. Notre approche repose sur l'innovation, la créativité, la qualité technique et la satisfaction du client.",
     visionTitle: "La vision",
     vision:
-      "Faire de DONE WEB, étape après étape, une marque internationale de services numériques reconnue pour son sérieux et sa créativité.",
+      "Faire de DONEVA WEB, étape après étape, une marque internationale de services numériques reconnue pour son sérieux et sa créativité.",
     missionTitle: "La mission",
     mission:
       "Rendre les solutions numériques accessibles aux entrepreneurs et aux organisations en transformant leurs idées en produits numériques modernes et fonctionnels.",
@@ -263,7 +263,7 @@ export const fr = {
       "Compréhension du besoin, étude du projet, proposition et devis, conception et développement, tests et validation, livraison et accompagnement : un processus simple, avec un interlocuteur unique.",
     independentTitle: "Le fonctionnement indépendant",
     independent:
-      "DONE WEB est dirigée par un fondateur unique. Vous échangez directement avec la personne qui conçoit et développe votre projet, sans intermédiaires.",
+      "DONEVA WEB est dirigée par un fondateur unique. Vous échangez directement avec la personne qui conçoit et développe votre projet, sans intermédiaires.",
     founderTitle: "Le fondateur",
     founderPlaceholder: "La présentation du fondateur sera publiée prochainement.",
     ctaTitle: "Donnons vie à votre idée",
@@ -274,8 +274,8 @@ export const fr = {
     intro: "Seuls les avis réels et vérifiés sont publiés sur cette page.",
     emptyTitle: "Les premiers avis seront publiés ici.",
     emptyText:
-      "DONE WEB publie uniquement des témoignages authentiques de clients. Dès que les premiers projets clients seront livrés et validés, leurs avis apparaîtront sur cette page.",
-    ctaText: "Vous avez un projet ? Soyez parmi les premiers à travailler avec DONE WEB.",
+      "DONEVA WEB publie uniquement des témoignages authentiques de clients. Dès que les premiers projets clients seront livrés et validés, leurs avis apparaîtront sur cette page.",
+    ctaText: "Vous avez un projet ? Soyez parmi les premiers à travailler avec DONEVA WEB.",
   },
   quotePage: {
     payTitle: "Paiement en 2 tranches",
@@ -285,11 +285,11 @@ export const fr = {
     eyebrow: "Demander un devis",
     title: "Parlons de votre projet",
     intro:
-      "Décrivez votre besoin : le propriétaire de DONE WEB étudie chaque demande et vous recontacte avec une proposition personnalisée. Votre demande ne constitue pas une commande ; le projet ne démarre qu'après votre accord sur le devis.",
+      "Décrivez votre besoin : le propriétaire de DONEVA WEB étudie chaque demande et vous recontacte avec une proposition personnalisée. Votre demande ne constitue pas une commande ; le projet ne démarre qu'après votre accord sur le devis.",
     asideTitle: "Ce qui se passe ensuite",
     asideSteps: [
       "Vous recevez un accusé de réception avec votre numéro de référence.",
-      "DONE WEB étudie votre projet.",
+      "DONEVA WEB étudie votre projet.",
       "Vous êtes contacté par e-mail avec une proposition et un devis.",
       "Le projet démarre après votre accord.",
     ],
@@ -354,7 +354,7 @@ export const fr = {
     },
     success: {
       title: "Votre demande a bien été envoyée",
-      text: "Merci ! DONE WEB étudie votre projet et vous recontacte par e-mail avec une proposition personnalisée.",
+      text: "Merci ! DONEVA WEB étudie votre projet et vous recontacte par e-mail avec une proposition personnalisée.",
       reference: "Numéro de référence",
       referenceHelp: "Conservez ce numéro : il vous sera utile pour tout échange concernant votre demande.",
       emailNote: "Un accusé de réception est envoyé à l'adresse indiquée.",
@@ -367,7 +367,7 @@ export const fr = {
     eyebrow: "Contact",
     title: "Vous avez une idée, un projet ou un besoin numérique ?",
     message:
-      "Vous avez une idée, un projet ou un besoin numérique ? Parlons-en. DONE WEB est disponible pour étudier votre projet et vous proposer une solution adaptée.",
+      "Vous avez une idée, un projet ou un besoin numérique ? Parlons-en. DONEVA WEB est disponible pour étudier votre projet et vous proposer une solution adaptée.",
     channels: "Nous joindre",
     email: "E-mail professionnel",
     whatsapp: "WhatsApp",
@@ -430,7 +430,7 @@ export const fr = {
     sentOn: "Envoyée le",
     service: "Service",
     project: "Votre projet",
-    next: "Prochaine étape : DONE WEB étudie votre projet et vous répond par e-mail avec une proposition. Rien n'est commandé tant que vous n'avez pas donné votre accord.",
+    next: "Prochaine étape : DONEVA WEB étudie votre projet et vous répond par e-mail avec une proposition. Rien n'est commandé tant que vous n'avez pas donné votre accord.",
     contactUs: "Une question ? Écrivez-nous sur WhatsApp",
     twoInstalments: "Paiement en 2 tranches : l'acompte avant le démarrage, le solde à la livraison. L'acompte est non remboursable une fois le travail commencé.",
     seeGuarantees: "Voir les garanties",
@@ -440,7 +440,7 @@ export const fr = {
     receiptFinal: "Télécharger le reçu final (paiement intégral)",
     quoteTitle: "Votre devis",
     quoteAmount: "Montant proposé",
-    quoteMessage: "Message de DONE WEB",
+    quoteMessage: "Message de DONEVA WEB",
     accept: "Accepter le devis",
     decline: "Refuser",
     confirmDecline: "Refuser ce devis ?",
@@ -487,7 +487,7 @@ export const fr = {
       {
         h: "Éditeur du site",
         p: [
-          "Le site DONE WEB est édité par {name}, web-entrepreneur de nationalité béninoise, qui exerce de façon indépendante sous la marque DONE WEB. {name} est également le directeur de la publication.",
+          "Le site DONEVA WEB est édité par {name}, web-entrepreneur de nationalité béninoise, qui exerce de façon indépendante sous la marque DONEVA WEB. {name} est également le directeur de la publication.",
           "Contact : {email}",
         ],
       },
@@ -500,7 +500,7 @@ export const fr = {
       {
         h: "Propriété intellectuelle",
         p: [
-          "Les textes, visuels, logos et éléments graphiques du site sont la propriété de DONE WEB, sauf mention contraire. Les noms et visuels des applications présentées dans les réalisations appartiennent à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite.",
+          "Les textes, visuels, logos et éléments graphiques du site sont la propriété de DONEVA WEB, sauf mention contraire. Les noms et visuels des applications présentées dans les réalisations appartiennent à leurs auteurs respectifs. Toute reproduction sans autorisation écrite est interdite.",
         ],
       },
       {
@@ -515,7 +515,7 @@ export const fr = {
     updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
       { h: "1. Qui sommes-nous ?", p: [
-        "DONE WEB est une entreprise indépendante de services numériques (création de sites web, applications, intelligence artificielle, Web3 et design). Elle est responsable du traitement des données collectées sur ce site.",
+        "DONEVA WEB est une entreprise indépendante de services numériques (création de sites web, applications, intelligence artificielle, Web3 et design). Elle est responsable du traitement des données collectées sur ce site.",
         "Pour toute question relative à vos données, vous pouvez nous écrire via la page Contact.",
       ] },
       { h: "2. Données collectées", p: [
@@ -530,10 +530,10 @@ export const fr = {
         "L'empreinte d'adresse IP sert uniquement à protéger les formulaires contre les abus (intérêt légitime de sécurité).",
       ] },
       { h: "4. Destinataires", p: [
-        "Vos données sont consultées uniquement par le propriétaire de DONE WEB. Les prestataires techniques nécessaires au fonctionnement du site (hébergement, base de données, envoi d'e-mails) peuvent les traiter pour notre compte. Nous ne vendons jamais vos données.",
+        "Vos données sont consultées uniquement par le propriétaire de DONEVA WEB. Les prestataires techniques nécessaires au fonctionnement du site (hébergement, base de données, envoi d'e-mails) peuvent les traiter pour notre compte. Nous ne vendons jamais vos données.",
       ] },
       { h: "5. Transferts internationaux", p: [
-        "DONE WEB s'adresse à une clientèle internationale. Vos données peuvent donc être hébergées ou traitées dans un pays différent du vôtre, par des prestataires techniques sélectionnés.",
+        "DONEVA WEB s'adresse à une clientèle internationale. Vos données peuvent donc être hébergées ou traitées dans un pays différent du vôtre, par des prestataires techniques sélectionnés.",
       ] },
       { h: "6. Durée de conservation", p: [
         "Les demandes, devis, preuves de paiement et reçus sont conservés le temps nécessaire au traitement de votre projet, à la relation commerciale et à nos obligations légales. Vous pouvez demander la suppression de vos données à tout moment, dans la limite de ces obligations.",
@@ -559,7 +559,7 @@ export const fr = {
     updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
       { h: "1. Objet", p: [
-        "Les présentes conditions encadrent l'utilisation du site DONE WEB et la présentation des services de développement numérique proposés par DONE WEB : sites web, applications, intelligence artificielle, Web3 et Pi Network, design, maintenance.",
+        "Les présentes conditions encadrent l'utilisation du site DONEVA WEB et la présentation des services de développement numérique proposés par DONEVA WEB : sites web, applications, intelligence artificielle, Web3 et Pi Network, design, maintenance.",
       ] },
       { h: "2. Demande de devis et espace client", p: [
         "Le formulaire de devis permet de décrire votre projet, sans inscription. L'envoi d'une demande ne constitue ni une commande ni un engagement de l'une ou l'autre des parties. Un espace client est créé automatiquement à partir de votre adresse e-mail : vous y suivez vos demandes, consultez le devis et y répondez. Le lien privé qui y donne accès est personnel : ne le partagez pas.",
@@ -568,21 +568,21 @@ export const fr = {
         "Les prestations, prix, délais et conditions de modification sont précisés dans chaque devis. Aucun prix n'est garanti avant l'établissement d'un devis personnalisé. Le projet démarre uniquement après votre acceptation du devis et la confirmation du paiement demandé.",
       ] },
       { h: "4. Paiement et acompte", p: [
-        "Le paiement s'effectue hors du site, avec vos propres moyens (Mobile Money, notamment MTN MoMo et Moov Money). Après paiement, vous envoyez une capture d'écran depuis votre espace : un reçu « paiement déclaré » est alors disponible, sans valeur de confirmation. Le paiement est vérifié par DONE WEB sur son propre compte ; une fois confirmé, le reçu de paiement confirmé est mis à votre disposition.",
+        "Le paiement s'effectue hors du site, avec vos propres moyens (Mobile Money, notamment MTN MoMo et Moov Money). Après paiement, vous envoyez une capture d'écran depuis votre espace : un reçu « paiement déclaré » est alors disponible, sans valeur de confirmation. Le paiement est vérifié par DONEVA WEB sur son propre compte ; une fois confirmé, le reçu de paiement confirmé est mis à votre disposition.",
         "Les prestations sont payées en deux tranches : la première (acompte) avant le démarrage du projet, la seconde (solde) à la livraison. Les montants de chaque tranche sont précisés dans le devis.",
-        "Tout acompte versé est non remboursable dès l'acceptation du devis et le début du travail. Si DONE WEB ne peut pas réaliser le projet décrit dans le devis, les sommes versées vous sont restituées.",
+        "Tout acompte versé est non remboursable dès l'acceptation du devis et le début du travail. Si DONEVA WEB ne peut pas réaliser le projet décrit dans le devis, les sommes versées vous sont restituées.",
       ] },
       { h: "5. Garanties", p: [
-        "Les garanties de DONE WEB (correction gratuite des anomalies pendant 30 jours, maintenance de base incluse pendant 3 mois, 3 révisions de design) et leurs exclusions sont détaillées sur la page Garanties, qui fait partie des présentes conditions.",
+        "Les garanties de DONEVA WEB (correction gratuite des anomalies pendant 30 jours, maintenance de base incluse pendant 3 mois, 3 révisions de design) et leurs exclusions sont détaillées sur la page Garanties, qui fait partie des présentes conditions.",
       ] },
       { h: "6. Propriété intellectuelle", p: [
-        "Les contenus de ce site (textes, logo, illustrations, interface) appartiennent à DONE WEB et ne peuvent être reproduits sans autorisation. Sauf mention contraire dans le devis, les droits sur les livrables d'un projet sont transférés au client après paiement complet confirmé.",
+        "Les contenus de ce site (textes, logo, illustrations, interface) appartiennent à DONEVA WEB et ne peuvent être reproduits sans autorisation. Sauf mention contraire dans le devis, les droits sur les livrables d'un projet sont transférés au client après paiement complet confirmé.",
       ] },
       { h: "7. Intégrations tierces", p: [
-        "Certaines prestations reposent sur des plateformes tierces (par exemple Pi Network, services d'intelligence artificielle ou d'hébergement). Leur disponibilité et leurs conditions techniques officielles dépendent de ces plateformes, sur lesquelles DONE WEB n'a pas de contrôle.",
+        "Certaines prestations reposent sur des plateformes tierces (par exemple Pi Network, services d'intelligence artificielle ou d'hébergement). Leur disponibilité et leurs conditions techniques officielles dépendent de ces plateformes, sur lesquelles DONEVA WEB n'a pas de contrôle.",
       ] },
       { h: "8. Responsabilité", p: [
-        "DONE WEB s'efforce de fournir des informations exactes et un site disponible, sans pouvoir garantir une absence totale d'interruption ou d'erreur. La responsabilité relative à un projet est définie dans le devis accepté.",
+        "DONEVA WEB s'efforce de fournir des informations exactes et un site disponible, sans pouvoir garantir une absence totale d'interruption ou d'erreur. La responsabilité relative à un projet est définie dans le devis accepté.",
       ] },
       { h: "9. Données personnelles", p: ["Le traitement de vos données est décrit dans la politique de confidentialité."] },
       { h: "10. Droit applicable et litiges", p: [
@@ -597,10 +597,10 @@ export const fr = {
     updated: "Dernière mise à jour : 27 décembre 2026",
     sections: [
       { h: "Notre engagement", p: [
-        "DONE WEB s'engage sur la qualité de ce qu'elle livre. Voici ce qui est garanti, et dans quelles limites, pour que vous sachiez exactement à quoi vous attendre.",
+        "DONEVA WEB s'engage sur la qualité de ce qu'elle livre. Voici ce qui est garanti, et dans quelles limites, pour que vous sachiez exactement à quoi vous attendre.",
       ] },
       { h: "1. Correction gratuite des anomalies : 30 jours", p: [
-        "Pendant 30 jours à compter de la livraison, DONE WEB corrige gratuitement toute anomalie, c'est-à-dire tout fonctionnement non conforme à ce qui est décrit dans le devis accepté.",
+        "Pendant 30 jours à compter de la livraison, DONEVA WEB corrige gratuitement toute anomalie, c'est-à-dire tout fonctionnement non conforme à ce qui est décrit dans le devis accepté.",
       ] },
       { h: "2. Maintenance de base incluse : 3 mois", p: [
         "Pour les sites web, applications, solutions d'intelligence artificielle et projets Web3, l'entretien de base est inclus pendant 3 mois à compter de la livraison : mises à jour de sécurité nécessaires et vérification du bon fonctionnement.",
@@ -614,7 +614,7 @@ export const fr = {
       ] },
       { h: "5. Paiement en deux tranches et acompte", p: [
         "Les prestations sont payées en deux tranches : la première (acompte) avant le démarrage du projet, la seconde (solde) à la livraison.",
-        "Tout acompte versé est non remboursable dès l'acceptation du devis et le début du travail. Si DONE WEB ne peut pas réaliser le projet décrit dans le devis, les sommes versées vous sont restituées.",
+        "Tout acompte versé est non remboursable dès l'acceptation du devis et le début du travail. Si DONEVA WEB ne peut pas réaliser le projet décrit dans le devis, les sommes versées vous sont restituées.",
       ] },
       { h: "6. Ce qui n'est pas couvert", p: [
         "Les nouvelles fonctionnalités ou modifications de périmètre, qui font l'objet d'un nouveau devis.",
@@ -628,21 +628,21 @@ export const fr = {
     ],
   },
   emails: {
-    ackSubject: "Votre demande de devis DONE WEB — référence {ref}",
+    ackSubject: "Votre demande de devis DONEVA WEB — référence {ref}",
     ackGreeting: "Bonjour {name},",
     ackBody:
-      "Merci pour votre demande. DONE WEB l'a bien reçue et va étudier votre projet. Vous serez recontacté par e-mail avec une proposition personnalisée.",
+      "Merci pour votre demande. DONEVA WEB l'a bien reçue et va étudier votre projet. Vous serez recontacté par e-mail avec une proposition personnalisée.",
     ackRef: "Votre numéro de référence",
     ackNote: "Cet accusé de réception ne constitue pas une commande : le projet démarre après votre accord sur le devis.",
-    ackSign: "DONE WEB",
+    ackSign: "DONEVA WEB",
     ackSpace: "Suivre ma demande",
     ackSpaceNote: "Ce lien privé ouvre votre espace client, sans mot de passe. Gardez-le pour suivre votre demande à tout moment.",
-    loginSubject: "DONE WEB — Votre lien de connexion",
-    loginBody: "Voici votre lien pour ouvrir votre espace client DONE WEB. Il est valable 15 minutes et ne fonctionne qu'une fois.",
+    loginSubject: "DONEVA WEB — Votre lien de connexion",
+    loginBody: "Voici votre lien pour ouvrir votre espace client DONEVA WEB. Il est valable 15 minutes et ne fonctionne qu'une fois.",
     loginButton: "Ouvrir mon espace",
     loginNote: "Si vous n'avez pas demandé ce lien, ignorez simplement cet e-mail.",
-    contactAckSubject: "DONE WEB — Nous avons bien reçu votre message",
-    contactAckBody: "Merci pour votre message. DONE WEB vous répondra dès que possible.",
+    contactAckSubject: "DONEVA WEB — Nous avons bien reçu votre message",
+    contactAckBody: "Merci pour votre message. DONEVA WEB vous répondra dès que possible.",
   },
 };
 

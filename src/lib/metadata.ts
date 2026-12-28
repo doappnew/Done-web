@@ -12,7 +12,7 @@ export function buildMetadata(lang: Lang, page: MetaKey, dict: Dict, opts: { noi
   const languages: Record<string, string> = {};
   for (const l of LANGS) languages[l] = absoluteUrl(pagePath(l, page as PageId));
   languages["x-default"] = absoluteUrl(pagePath("en", page as PageId));
-  const ogImage = absoluteUrl(lang === "fr" ? "/og-fr-v3.jpg" : "/og-en-v3.jpg");
+  const ogImage = absoluteUrl(lang === "fr" ? "/og-fr-v4.jpg" : "/og-en-v4.jpg");
 
   return {
     title: m.title,
@@ -21,13 +21,13 @@ export function buildMetadata(lang: Lang, page: MetaKey, dict: Dict, opts: { noi
     robots: opts.noindex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       type: "website",
-      siteName: "DONE WEB",
+      siteName: "DONEVA WEB",
       title: m.title,
       description: m.description,
       url: absoluteUrl(path),
       locale: dict.locale,
       alternateLocale: lang === "fr" ? ["en_US"] : ["fr_FR"],
-      images: [{ url: ogImage, width: 1200, height: 630, alt: `DONE WEB — ${dict.brand.signature}` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `DONEVA WEB — ${dict.brand.signature}` }],
     },
     twitter: {
       card: "summary_large_image",

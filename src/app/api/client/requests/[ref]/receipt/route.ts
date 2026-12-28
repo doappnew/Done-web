@@ -25,7 +25,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ ref: string }> 
     const common = {
       lang: (r.lang === "en" ? "en" : "fr") as "fr" | "en",
       reference: String(r.reference), name: String(r.name), email: String(r.email), service: String(r.service),
-      issuer: (s.founder_name || "DONE WEB").trim() + (s.founder_name ? " - DONE WEB" : ""),
+      issuer: (s.founder_name || "DONEVA WEB").trim() + (s.founder_name ? " - DONEVA WEB" : ""),
       contactEmail: (s.contact_email || "").trim(),
     };
     let pdf: Uint8Array;

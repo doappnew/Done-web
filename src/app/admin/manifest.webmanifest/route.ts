@@ -3,9 +3,9 @@ export const dynamic = "force-static";
 
 export function GET() {
   const manifest = {
-    name: "DONE WEB — Administration",
-    short_name: "DONE WEB Admin",
-    description: "Espace administrateur DONE WEB",
+    name: "DONEVA WEB — Administration",
+    short_name: "DONEVA WEB Admin",
+    description: "Espace administrateur DONEVA WEB",
     id: "/admin",
     start_url: "/admin",
     scope: "/admin",

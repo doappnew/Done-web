@@ -242,7 +242,7 @@ export function FestiveGreeting({ lang }: { lang: "fr" | "en" }) {
         <Ornament kind={festival.ornament} main={festival.main} light={festival.light} />
       </svg>
       <p className="text-[0.72rem] font-bold uppercase tracking-[0.28em] sm:text-xs" style={{ color: "var(--fl)" }}>
-        {fr ? "DONE WEB vous souhaite" : "DONE WEB wishes you"}
+        {fr ? "DONEVA WEB vous souhaite" : "DONEVA WEB wishes you"}
       </p>
       <p className={`festive-title font-display mt-2 font-extrabold leading-[1.04] tracking-[-0.03em] ${long ? "text-[1.7rem] sm:text-[2.3rem]" : "text-[2.3rem] sm:text-[3.1rem]"}`}>{t.title}</p>
       <p className="font-display mt-1 text-[1.05rem] font-bold leading-tight text-white sm:text-[1.4rem]">{t.sub.replace("{year}", String(year))}</p>

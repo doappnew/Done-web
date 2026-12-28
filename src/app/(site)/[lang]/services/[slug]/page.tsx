@@ -16,17 +16,17 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const lang = await langOnly(params);
   const { slug } = await params;
   const s = (await getServices({ activeOnly: true })).find((x) => x.slug === slug);
-  if (!s) return { title: "DONE WEB", robots: { index: false } };
+  if (!s) return { title: "DONEVA WEB", robots: { index: false } };
   const t = s[lang];
   const path = servicePath(lang, slug);
   return {
-    title: `${t.title} | DONE WEB`,
+    title: `${t.title} | DONEVA WEB`,
     description: t.summary || t.description.slice(0, 160),
     alternates: {
       canonical: absoluteUrl(path),
       languages: { ...Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(servicePath(l, slug))])), "x-default": absoluteUrl(servicePath("en", slug)) },
     },
-    openGraph: { title: `${t.title} | DONE WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONE WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v3.jpg" : "/og-en-v3.jpg")] },
+    openGraph: { title: `${t.title} | DONEVA WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONEVA WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v4.jpg" : "/og-en-v4.jpg")] },
     robots: { index: true, follow: true },
   };
 }
@@ -46,7 +46,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ lang
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: t.title, description: t.description, provider: { "@type": "Organization", name: "DONE WEB", url: absoluteUrl(`/${lang}`) }, url: absoluteUrl(servicePath(lang, slug)) },
+      { "@type": "Service", name: t.title, description: t.description, provider: { "@type": "Organization", name: "DONEVA WEB", url: absoluteUrl(`/${lang}`) }, url: absoluteUrl(servicePath(lang, slug)) },
       { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
     ],
   };

@@ -18,9 +18,9 @@ export function Logo({ variant = "horizontal", theme = "dark", className = "h-12
   return (
     <img
       src={SRC[key]}
-      alt="DONE WEB — Your Vision. Our Digital Expertise."
+      alt="DONEVA WEB — Your Vision. Our Digital Expertise."
       className={className}
-      width={variant === "horizontal" ? 396 : 330}
+      width={variant === "horizontal" ? 542 : 542}
       height={100}
       decoding="async"
       fetchPriority={priority ? "high" : "auto"}

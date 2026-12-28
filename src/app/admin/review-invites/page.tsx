@@ -13,5 +13,5 @@ export default async function Page() {
        FROM review_invites i LEFT JOIN testimonials t ON t.id = i.testimonial_id
       ORDER BY i.id DESC`
   );
-  return <ReviewInvites csrf={session.csrf} invites={rows} base={siteUrl()} founder={settings.founder_name || "DONE WEB"} />;
+  return <ReviewInvites csrf={session.csrf} invites={rows} base={siteUrl()} founder={settings.founder_name || "DONEVA WEB"} />;
 }

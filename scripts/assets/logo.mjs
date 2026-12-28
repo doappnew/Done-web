@@ -1,4 +1,4 @@
-// Logo DONE WEB : symbole vectoriel original + textes convertis en tracés (aucune police requise).
+// Logo DONEVA WEB : symbole vectoriel original + textes convertis en tracés (aucune police requise).
 import opentype from "opentype.js";
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -49,23 +49,23 @@ function markBody(id, light = false) {
 }
 
 export function markSvg({ light = false, size = 100 } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="DONE WEB"><defs>${markDefs("m")}</defs>${markBody("m", light)}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="DONEVA WEB"><defs>${markDefs("m")}</defs>${markBody("m", light)}</svg>`;
 }
 
 export function faviconSvg() {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DONE WEB">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DONEVA WEB">
 <defs><linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0B2A5E"/><stop offset="1" stop-color="#06152F"/></linearGradient>${markDefs("f")}</defs>
 <rect width="64" height="64" rx="15" fill="url(#bg)"/>
 <g transform="translate(8 8) scale(.48)">${markBody("f")}</g></svg>`;
 }
 
 /**
- * Logo horizontal : symbole + « DONE WEB » (+ signature).
+ * Logo horizontal : symbole + « DONEVA WEB » (+ signature).
  * dark = pour fonds sombres (DONE en blanc) ; sinon DONE en bleu nuit.
  */
 export function horizontalSvg({ dark = true, signature = true, id = "h" } = {}) {
   const size = 60;
-  const done = textPath(f800, "DONE", 0, 0, size, 1);
+  const done = textPath(f800, "DONEVA", 0, 0, size, 1);
   const web = textPath(f800, "WEB", done.width + 14, 0, size, 1);
   const tx = 112; // début du texte après le symbole
   const sigSize = 15.5;
@@ -76,14 +76,14 @@ export function horizontalSvg({ dark = true, signature = true, id = "h" } = {}) 
   const baseY = signature ? 56 : 66;
   const c1 = dark ? "#FFFFFF" : "#06152F";
   const c2 = dark ? "#9FB7DE" : "#3B4F75";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(width)} ${height}" width="${Math.ceil(width)}" height="${height}" role="img" aria-label="DONE WEB — Your Vision. Our Digital Expertise."><defs>${markDefs(id)}<linearGradient id="${id}-w" x1="0" x2="1"><stop offset="0" stop-color="#087BFF"/><stop offset="1" stop-color="#00BFFF"/></linearGradient></defs>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${Math.ceil(width)} ${height}" width="${Math.ceil(width)}" height="${height}" role="img" aria-label="DONEVA WEB — Your Vision. Our Digital Expertise."><defs>${markDefs(id)}<linearGradient id="${id}-w" x1="0" x2="1"><stop offset="0" stop-color="#087BFF"/><stop offset="1" stop-color="#00BFFF"/></linearGradient></defs>
 <g transform="translate(0 0)">${markBody(id, !dark)}</g>
 <g transform="translate(${tx} ${baseY})"><path fill="${c1}" d="${done.d}"/><g><path fill="url(#${id}-w)" d="${web.d}"/></g></g>
 ${signature ? `<g transform="translate(${tx + 1} ${baseY + 25})"><path fill="${c2}" d="${sig.d}"/></g>` : ""}
 </svg>`;
 }
 
-/** Version compacte : symbole + DONE WEB sans signature. */
+/** Version compacte : symbole + DONEVA WEB sans signature. */
 export function compactSvg({ dark = true } = {}) {
   return horizontalSvg({ dark, signature: false, id: dark ? "cd" : "cl" });
 }
@@ -93,7 +93,7 @@ export function signatureSvg({ dark = true } = {}) {
   const sig = textPath(f700, "Your Vision. Our Digital Expertise.", 0, 0, 22, 0.3);
   const c = dark ? "#9FB7DE" : "#3B4F75";
   const w = Math.ceil(sig.width) + 20;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 140" width="${w}" height="140" role="img" aria-label="DONE WEB — Your Vision. Our Digital Expertise."><defs>${markDefs("s")}</defs>
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} 140" width="${w}" height="140" role="img" aria-label="DONEVA WEB — Your Vision. Our Digital Expertise."><defs>${markDefs("s")}</defs>
 <g transform="translate(${w / 2 - 38} 0) scale(.76)">${markBody("s", !dark)}</g>
 <g transform="translate(10 124)"><path fill="${c}" d="${sig.d}"/></g></svg>`;
 }

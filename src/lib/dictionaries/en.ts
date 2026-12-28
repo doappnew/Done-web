@@ -4,65 +4,65 @@ export const en: Dict = {
   lang: "en",
   locale: "en_US",
   brand: {
-    name: "DONE WEB",
+    name: "DONEVA WEB",
     signature: "Your Vision. Our Digital Expertise.",
     signatureLocal: "Your Vision. Our Digital Expertise.",
   },
   meta: {
-    siteName: "DONE WEB",
+    siteName: "DONEVA WEB",
     home: {
-      title: "DONE WEB — International Digital Development Agency",
+      title: "DONEVA WEB — International Digital Development Agency",
       description:
-        "DONE WEB designs websites, applications, AI solutions and Web3 / Pi Network projects for entrepreneurs and businesses worldwide. Request your quote.",
+        "DONEVA WEB designs websites, applications, AI solutions and Web3 / Pi Network projects for entrepreneurs and businesses worldwide. Request your quote.",
     },
     services: {
-      title: "Our services — Websites, apps, AI, Web3 and design | DONE WEB",
+      title: "Our services — Websites, apps, AI, Web3 and design | DONEVA WEB",
       description:
-        "Website creation, application development, artificial intelligence, Web3 and Pi Network, UI/UX design, maintenance: explore all DONE WEB services.",
+        "Website creation, application development, artificial intelligence, Web3 and Pi Network, UI/UX design, maintenance: explore all DONEVA WEB services.",
     },
     portfolio: {
-      title: "Our work — Projects and portfolio | DONE WEB",
+      title: "Our work — Projects and portfolio | DONEVA WEB",
       description:
-        "Discover DONE WEB projects: AI-powered learning platforms, marketplaces, video creation tools and more.",
+        "Discover DONEVA WEB projects: AI-powered learning platforms, marketplaces, video creation tools and more.",
     },
     about: {
-      title: "About — An independent digital vision | DONE WEB",
+      title: "About — An independent digital vision | DONEVA WEB",
       description:
-        "DONE WEB is an independent studio helping entrepreneurs and organisations build modern digital solutions. Vision, mission, values and method.",
+        "DONEVA WEB is an independent studio helping entrepreneurs and organisations build modern digital solutions. Vision, mission, values and method.",
     },
     reviews: {
-      title: "Client reviews | DONE WEB",
-      description: "Verified reviews from DONE WEB clients.",
+      title: "Client reviews | DONEVA WEB",
+      description: "Verified reviews from DONEVA WEB clients.",
     },
     quote: {
-      title: "Request a free quote | DONE WEB",
+      title: "Request a free quote | DONEVA WEB",
       description:
-        "Describe your digital project and receive a tailored proposal from DONE WEB: website, application, AI, Web3, design or maintenance.",
+        "Describe your digital project and receive a tailored proposal from DONEVA WEB: website, application, AI, Web3, design or maintenance.",
     },
     contact: {
-      title: "Contact — Let's talk about your project | DONE WEB",
+      title: "Contact — Let's talk about your project | DONEVA WEB",
       description:
-        "Contact DONE WEB by e-mail, WhatsApp or through the form to discuss your digital project.",
+        "Contact DONEVA WEB by e-mail, WhatsApp or through the form to discuss your digital project.",
     },
     privacy: {
-      title: "Privacy policy | DONE WEB",
-      description: "How DONE WEB collects, uses and protects your personal data.",
+      title: "Privacy policy | DONEVA WEB",
+      description: "How DONEVA WEB collects, uses and protects your personal data.",
     },
     guarantees: {
-      title: "Guarantees | DONE WEB",
-      description: "Free correction for 30 days, 3 months of maintenance included, design revisions: DONE WEB guarantees.",
+      title: "Guarantees | DONEVA WEB",
+      description: "Free correction for 30 days, 3 months of maintenance included, design revisions: DONEVA WEB guarantees.",
     },
     account: {
-      title: "My client area | DONE WEB",
-      description: "Follow your quote requests with DONE WEB.",
+      title: "My client area | DONEVA WEB",
+      description: "Follow your quote requests with DONEVA WEB.",
     },
     legal: {
-      title: "Legal notice | DONE WEB",
-      description: "Publisher, hosting and intellectual property of the DONE WEB website.",
+      title: "Legal notice | DONEVA WEB",
+      description: "Publisher, hosting and intellectual property of the DONEVA WEB website.",
     },
     terms: {
-      title: "Terms of service | DONE WEB",
-      description: "General terms applicable to the services offered by DONE WEB.",
+      title: "Terms of service | DONEVA WEB",
+      description: "General terms applicable to the services offered by DONEVA WEB.",
     },
   },
   nav: {
@@ -108,7 +108,7 @@ export const en: Dict = {
     title1: "We turn your ideas",
     title2: "into exceptional digital solutions.",
     description:
-      "DONE WEB supports entrepreneurs and businesses in creating websites, intelligent applications and tailor-made digital platforms.",
+      "DONEVA WEB supports entrepreneurs and businesses in creating websites, intelligent applications and tailor-made digital platforms.",
     imageAlt:
       "Illustration of a developer working on a laptop in front of a digital globe and web interfaces",
     panel: ["Web development", "AI solutions", "Web3 & Pi Network", "Digital design"],
@@ -143,7 +143,7 @@ export const en: Dict = {
   },
   portfolioSection: {
     title: "Our work",
-    subtitle: "Projects designed and built by DONE WEB",
+    subtitle: "Projects designed and built by DONEVA WEB",
   },
   process: {
     title: "How we work together",
@@ -166,7 +166,7 @@ export const en: Dict = {
     eyebrow: "Our services",
     title: "A complete catalogue of digital solutions",
     intro:
-      "From a showcase website to a platform integrating artificial intelligence or blockchain, DONE WEB covers all your digital needs.",
+      "From a showcase website to a platform integrating artificial intelligence or blockchain, DONEVA WEB covers all your digital needs.",
     benefits: "Key benefits",
     features: "Detailed services",
     quoteFor: "Request a quote",
@@ -190,7 +190,7 @@ export const en: Dict = {
       { q: "Does a quote commit me to ordering?", a: "No. A quote request is not an order. The project starts only after you agree to the proposal and your payment is confirmed." },
       { q: "How can I follow my request?", a: "A private link is shown after your request. You can also open \"My area\" with your email address, with no password." },
       { q: "How do I actually pay?", a: "You pay with your own means (Mobile Money), then send a screenshot from your area. The payment is verified before confirmation and the receipt is issued." },
-      { q: "Do you work outside Benin?", a: "Yes, DONE WEB works with international clients, in French and English, remotely." },
+      { q: "Do you work outside Benin?", a: "Yes, DONEVA WEB works with international clients, in French and English, remotely." },
     ],
     faqBySlug: {
       web: [{ q: "Will my website read well on a phone?", a: "Yes. Websites are designed to adapt to phone, tablet and desktop screens." }],
@@ -211,7 +211,7 @@ export const en: Dict = {
     eyebrow: "Our work",
     title: "Projects that showcase our craft",
     intro:
-      "These are the first projects designed by DONE WEB. The real status of each project is shown transparently.",
+      "These are the first projects designed by DONEVA WEB. The real status of each project is shown transparently.",
     problem: "The need it addresses",
     features: "Main features",
     technologies: "Technologies",
@@ -226,18 +226,18 @@ export const en: Dict = {
       "Project visuals are brand illustrations; real screenshots will be published as soon as they are available.",
     empty: "The first projects will be published soon.",
     ctaTitle: "A similar project in mind?",
-    ctaText: "Let's talk: DONE WEB can design the right solution for your business.",
+    ctaText: "Let's talk: DONEVA WEB can design the right solution for your business.",
   },
   aboutPage: {
     eyebrow: "About",
     title: "Behind every great idea, a digital vision.",
     intro:
-      "DONE WEB is an independent studio specialised in building digital solutions. Our mission is to support project owners, entrepreneurs and businesses in their digital transformation.",
+      "DONEVA WEB is an independent studio specialised in building digital solutions. Our mission is to support project owners, entrepreneurs and businesses in their digital transformation.",
     intro2:
       "We believe every idea deserves a suitable solution, thoughtful design and professional delivery. Our approach rests on innovation, creativity, technical quality and client satisfaction.",
     visionTitle: "Our vision",
     vision:
-      "To grow DONE WEB, step by step, into an international digital services brand recognised for its seriousness and creativity.",
+      "To grow DONEVA WEB, step by step, into an international digital services brand recognised for its seriousness and creativity.",
     missionTitle: "Our mission",
     mission:
       "To make digital solutions accessible to entrepreneurs and organisations by turning their ideas into modern, working digital products.",
@@ -265,7 +265,7 @@ export const en: Dict = {
       "Understanding your needs, project study, proposal and quote, design and development, testing and validation, delivery and support: a simple process with a single point of contact.",
     independentTitle: "An independent structure",
     independent:
-      "DONE WEB is run by a single founder. You talk directly to the person who designs and builds your project, with no intermediaries.",
+      "DONEVA WEB is run by a single founder. You talk directly to the person who designs and builds your project, with no intermediaries.",
     founderTitle: "The founder",
     founderPlaceholder: "The founder's profile will be published soon.",
     ctaTitle: "Let's bring your idea to life",
@@ -276,8 +276,8 @@ export const en: Dict = {
     intro: "Only real, verified reviews are published on this page.",
     emptyTitle: "The first reviews will be published here.",
     emptyText:
-      "DONE WEB only publishes genuine client testimonials. As soon as the first client projects are delivered and approved, their reviews will appear on this page.",
-    ctaText: "Have a project? Be among the first to work with DONE WEB.",
+      "DONEVA WEB only publishes genuine client testimonials. As soon as the first client projects are delivered and approved, their reviews will appear on this page.",
+    ctaText: "Have a project? Be among the first to work with DONEVA WEB.",
   },
   quotePage: {
     payTitle: "Payment in 2 instalments",
@@ -287,11 +287,11 @@ export const en: Dict = {
     eyebrow: "Request a quote",
     title: "Let's talk about your project",
     intro:
-      "Describe your needs: the owner of DONE WEB reviews every request and gets back to you with a tailored proposal. Submitting a request is not an order; the project only starts once you agree to the quote.",
+      "Describe your needs: the owner of DONEVA WEB reviews every request and gets back to you with a tailored proposal. Submitting a request is not an order; the project only starts once you agree to the quote.",
     asideTitle: "What happens next",
     asideSteps: [
       "You receive an acknowledgement with your reference number.",
-      "DONE WEB studies your project.",
+      "DONEVA WEB studies your project.",
       "You are contacted by e-mail with a proposal and a quote.",
       "The project starts once you agree.",
     ],
@@ -356,7 +356,7 @@ export const en: Dict = {
     },
     success: {
       title: "Your request has been sent",
-      text: "Thank you! DONE WEB is reviewing your project and will get back to you by e-mail with a tailored proposal.",
+      text: "Thank you! DONEVA WEB is reviewing your project and will get back to you by e-mail with a tailored proposal.",
       reference: "Reference number",
       referenceHelp: "Keep this number: you will need it for any exchange about your request.",
       emailNote: "An acknowledgement is sent to the address you provided.",
@@ -369,7 +369,7 @@ export const en: Dict = {
     eyebrow: "Contact",
     title: "Have an idea, a project or a digital need?",
     message:
-      "Have an idea, a project or a digital need? Let's talk. DONE WEB is available to study your project and propose a suitable solution.",
+      "Have an idea, a project or a digital need? Let's talk. DONEVA WEB is available to study your project and propose a suitable solution.",
     channels: "Get in touch",
     email: "Business e-mail",
     whatsapp: "WhatsApp",
@@ -432,7 +432,7 @@ export const en: Dict = {
     sentOn: "Sent on",
     service: "Service",
     project: "Your project",
-    next: "Next step: DONE WEB studies your project and replies by email with a proposal. Nothing is ordered until you give your agreement.",
+    next: "Next step: DONEVA WEB studies your project and replies by email with a proposal. Nothing is ordered until you give your agreement.",
     contactUs: "A question? Write to us on WhatsApp",
     twoInstalments: "Payment in 2 instalments: the deposit before work starts, the balance on delivery. The deposit is non-refundable once work has started.",
     seeGuarantees: "See the guarantees",
@@ -442,7 +442,7 @@ export const en: Dict = {
     receiptFinal: "Download the final receipt (full payment)",
     quoteTitle: "Your quote",
     quoteAmount: "Proposed amount",
-    quoteMessage: "Message from DONE WEB",
+    quoteMessage: "Message from DONEVA WEB",
     accept: "Accept the quote",
     decline: "Decline",
     confirmDecline: "Decline this quote?",
@@ -489,7 +489,7 @@ export const en: Dict = {
       {
         h: "Site publisher",
         p: [
-          "The DONE WEB website is published by {name}, a Beninese web entrepreneur who operates independently under the DONE WEB brand. {name} is also the publication director.",
+          "The DONEVA WEB website is published by {name}, a Beninese web entrepreneur who operates independently under the DONEVA WEB brand. {name} is also the publication director.",
           "Contact: {email}",
         ],
       },
@@ -502,7 +502,7 @@ export const en: Dict = {
       {
         h: "Intellectual property",
         p: [
-          "The texts, visuals, logos and graphics of this site are the property of DONE WEB unless stated otherwise. The names and visuals of the applications shown in the portfolio belong to their respective authors. Any reproduction without written permission is prohibited.",
+          "The texts, visuals, logos and graphics of this site are the property of DONEVA WEB unless stated otherwise. The names and visuals of the applications shown in the portfolio belong to their respective authors. Any reproduction without written permission is prohibited.",
         ],
       },
       {
@@ -517,7 +517,7 @@ export const en: Dict = {
     updated: "Last updated: 27 December 2026",
     sections: [
       { h: "1. Who are we?", p: [
-        "DONE WEB is an independent digital services business (website creation, applications, artificial intelligence, Web3 and design). It is responsible for the data collected on this website.",
+        "DONEVA WEB is an independent digital services business (website creation, applications, artificial intelligence, Web3 and design). It is responsible for the data collected on this website.",
         "For any question about your data, you can write to us via the Contact page.",
       ] },
       { h: "2. Data collected", p: [
@@ -532,10 +532,10 @@ export const en: Dict = {
         "The IP fingerprint is used only to protect the forms against abuse (legitimate security interest).",
       ] },
       { h: "4. Recipients", p: [
-        "Your data is accessed only by the owner of DONE WEB. The technical providers needed to run the site (hosting, database, email sending) may process it on our behalf. We never sell your data.",
+        "Your data is accessed only by the owner of DONEVA WEB. The technical providers needed to run the site (hosting, database, email sending) may process it on our behalf. We never sell your data.",
       ] },
       { h: "5. International transfers", p: [
-        "DONE WEB serves an international clientele. Your data may therefore be hosted or processed in a country different from yours, by selected technical providers.",
+        "DONEVA WEB serves an international clientele. Your data may therefore be hosted or processed in a country different from yours, by selected technical providers.",
       ] },
       { h: "6. Retention", p: [
         "Requests, quotes, payment proofs and receipts are kept for as long as needed to handle your project, the commercial relationship and our legal obligations. You can ask for your data to be deleted at any time, within the limits of those obligations.",
@@ -561,7 +561,7 @@ export const en: Dict = {
     updated: "Last updated: 27 December 2026",
     sections: [
       { h: "1. Purpose", p: [
-        "These terms govern the use of the DONE WEB website and the presentation of the digital development services offered by DONE WEB: websites, applications, artificial intelligence, Web3 and Pi Network, design, maintenance.",
+        "These terms govern the use of the DONEVA WEB website and the presentation of the digital development services offered by DONEVA WEB: websites, applications, artificial intelligence, Web3 and Pi Network, design, maintenance.",
       ] },
       { h: "2. Quote request and client area", p: [
         "The quote form lets you describe your project, without signing up. Sending a request is neither an order nor a commitment by either party. A client area is created automatically from your email address: you follow your requests there, view the quote and reply to it. The private link that gives access to it is personal: do not share it.",
@@ -570,21 +570,21 @@ export const en: Dict = {
         "Services, prices, deadlines and change conditions are specified in each quote. No price is guaranteed before a personalised quote is issued. The project starts only after you accept the quote and the requested payment is confirmed.",
       ] },
       { h: "4. Payment and deposit", p: [
-        "Payment is made outside the website, with your own means (Mobile Money, notably MTN MoMo and Moov Money). After paying, you send a screenshot from your area: a \"declared payment\" receipt is then available, with no confirmation value. The payment is verified by DONE WEB on its own account; once confirmed, the confirmed payment receipt is made available to you.",
+        "Payment is made outside the website, with your own means (Mobile Money, notably MTN MoMo and Moov Money). After paying, you send a screenshot from your area: a \"declared payment\" receipt is then available, with no confirmation value. The payment is verified by DONEVA WEB on its own account; once confirmed, the confirmed payment receipt is made available to you.",
         "Services are paid in two instalments: the first (deposit) before the project starts, the second (balance) on delivery. The amount of each instalment is specified in the quote.",
-        "Any deposit paid is non-refundable once the quote is accepted and work has started. If DONE WEB cannot carry out the project described in the quote, the amounts paid are returned to you.",
+        "Any deposit paid is non-refundable once the quote is accepted and work has started. If DONEVA WEB cannot carry out the project described in the quote, the amounts paid are returned to you.",
       ] },
       { h: "5. Guarantees", p: [
-        "DONE WEB's guarantees (free correction of defects for 30 days, basic maintenance included for 3 months, 3 design revisions) and their exclusions are detailed on the Guarantees page, which forms part of these terms.",
+        "DONEVA WEB's guarantees (free correction of defects for 30 days, basic maintenance included for 3 months, 3 design revisions) and their exclusions are detailed on the Guarantees page, which forms part of these terms.",
       ] },
       { h: "6. Intellectual property", p: [
-        "The contents of this website (texts, logo, illustrations, interface) belong to DONE WEB and may not be reproduced without permission. Unless the quote says otherwise, rights in a project's deliverables are transferred to the client after full payment is confirmed.",
+        "The contents of this website (texts, logo, illustrations, interface) belong to DONEVA WEB and may not be reproduced without permission. Unless the quote says otherwise, rights in a project's deliverables are transferred to the client after full payment is confirmed.",
       ] },
       { h: "7. Third-party integrations", p: [
-        "Some services rely on third-party platforms (for example Pi Network, artificial intelligence or hosting services). Their availability and official technical conditions depend on those platforms, over which DONE WEB has no control.",
+        "Some services rely on third-party platforms (for example Pi Network, artificial intelligence or hosting services). Their availability and official technical conditions depend on those platforms, over which DONEVA WEB has no control.",
       ] },
       { h: "8. Liability", p: [
-        "DONE WEB strives to provide accurate information and an available website, without being able to guarantee the complete absence of interruption or error. Liability relating to a project is defined in the accepted quote.",
+        "DONEVA WEB strives to provide accurate information and an available website, without being able to guarantee the complete absence of interruption or error. Liability relating to a project is defined in the accepted quote.",
       ] },
       { h: "9. Personal data", p: ["The processing of your data is described in the privacy policy."] },
       { h: "10. Governing law and disputes", p: [
@@ -599,10 +599,10 @@ export const en: Dict = {
     updated: "Last updated: 27 December 2026",
     sections: [
       { h: "Our commitment", p: [
-        "DONE WEB stands behind the quality of what it delivers. Here is what is guaranteed, and within what limits, so you know exactly what to expect.",
+        "DONEVA WEB stands behind the quality of what it delivers. Here is what is guaranteed, and within what limits, so you know exactly what to expect.",
       ] },
       { h: "1. Free correction of defects: 30 days", p: [
-        "For 30 days from delivery, DONE WEB corrects any defect free of charge, meaning anything that does not work as described in the accepted quote.",
+        "For 30 days from delivery, DONEVA WEB corrects any defect free of charge, meaning anything that does not work as described in the accepted quote.",
       ] },
       { h: "2. Basic maintenance included: 3 months", p: [
         "For websites, applications, artificial intelligence solutions and Web3 projects, basic upkeep is included for 3 months from delivery: necessary security updates and checks that everything works properly.",
@@ -616,7 +616,7 @@ export const en: Dict = {
       ] },
       { h: "5. Two instalments and deposit", p: [
         "Services are paid in two instalments: the first (deposit) before the project starts, the second (balance) on delivery.",
-        "Any deposit paid is non-refundable once the quote is accepted and work has started. If DONE WEB cannot carry out the project described in the quote, the amounts paid are returned to you.",
+        "Any deposit paid is non-refundable once the quote is accepted and work has started. If DONEVA WEB cannot carry out the project described in the quote, the amounts paid are returned to you.",
       ] },
       { h: "6. What is not covered", p: [
         "New features or changes of scope, which are quoted separately.",
@@ -630,21 +630,21 @@ export const en: Dict = {
     ],
   },
   emails: {
-    ackSubject: "Your DONE WEB quote request — reference {ref}",
+    ackSubject: "Your DONEVA WEB quote request — reference {ref}",
     ackGreeting: "Hello {name},",
     ackBody:
-      "Thank you for your request. DONE WEB has received it and will study your project. You will be contacted by e-mail with a tailored proposal.",
+      "Thank you for your request. DONEVA WEB has received it and will study your project. You will be contacted by e-mail with a tailored proposal.",
     ackRef: "Your reference number",
     ackNote:
       "This acknowledgement is not an order: the project starts once you agree to the quote.",
-    ackSign: "DONE WEB",
+    ackSign: "DONEVA WEB",
     ackSpace: "Follow my request",
     ackSpaceNote: "This private link opens your client area, with no password. Keep it to follow your request at any time.",
-    loginSubject: "DONE WEB — Your sign-in link",
-    loginBody: "Here is your link to open your DONE WEB client area. It is valid for 15 minutes and works only once.",
+    loginSubject: "DONEVA WEB — Your sign-in link",
+    loginBody: "Here is your link to open your DONEVA WEB client area. It is valid for 15 minutes and works only once.",
     loginButton: "Open my area",
     loginNote: "If you did not request this link, simply ignore this email.",
-    contactAckSubject: "DONE WEB — We received your message",
-    contactAckBody: "Thank you for your message. DONE WEB will reply as soon as possible.",
+    contactAckSubject: "DONEVA WEB — We received your message",
+    contactAckBody: "Thank you for your message. DONEVA WEB will reply as soon as possible.",
   },
 };

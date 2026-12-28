@@ -26,7 +26,7 @@ export async function notifyQuote(q: {
       row("Entreprise", q.company || "—"), row("Service", q.service), row("Budget", q.budget || "—"),
       row("Délai", q.deadline || "—"), row("Langue", q.lang), row("Pièces jointes", String(q.files)), row("Description", q.description),
     ].join("")}</table><p style="margin-top:18px"><a href="${absoluteUrl("/admin/requests")}" style="background:#087BFF;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Ouvrir l'administration</a></p>`);
-    await sendMail({ to: owner, subject: `[DONE WEB] Nouveau devis ${q.reference} — ${q.name}`, html, text: `Nouvelle demande ${q.reference}\n${q.name} <${q.email}>\n${q.service}\n\n${q.description}`, replyTo: q.email });
+    await sendMail({ to: owner, subject: `[DONEVA WEB] Nouveau devis ${q.reference} — ${q.name}`, html, text: `Nouvelle demande ${q.reference}\n${q.name} <${q.email}>\n${q.service}\n\n${q.description}`, replyTo: q.email });
   }
   const d = (q.lang === "fr" ? fr : en).emails;
   const body = `<p>${escapeHtml(d.ackGreeting.replace("{name}", q.name))}</p><p>${escapeHtml(d.ackBody)}</p>
@@ -40,7 +40,7 @@ export async function notifyContact(m: { name: string; email: string; message: s
   const owner = await ownerEmail();
   if (owner) {
     await sendMail({
-      to: owner, subject: `[DONE WEB] Message de ${m.name}`, replyTo: m.email,
+      to: owner, subject: `[DONEVA WEB] Message de ${m.name}`, replyTo: m.email,
       html: emailLayout("Nouveau message de contact", `<table style="font-size:14px">${row("Nom", m.name)}${row("E-mail", m.email)}${row("Message", m.message)}</table>`),
       text: `${m.name} <${m.email}>\n\n${m.message}`,
     });
@@ -52,36 +52,36 @@ export async function notifyContact(m: { name: string; email: string; message: s
 // ───────── Espace client : devis, décision, paiement ─────────
 const SP = {
   fr: {
-    quoteSubject: "DONE WEB — Votre devis est disponible ({ref})",
+    quoteSubject: "DONEVA WEB — Votre devis est disponible ({ref})",
     quoteBody: "Bonjour {name}, votre devis pour la demande {ref} est disponible. Montant proposé : {amount}. Ouvrez votre espace pour le consulter, puis l'accepter ou le refuser.",
     quoteBtn: "Consulter mon devis",
-    paidSubject: "DONE WEB — Paiement reçu en vérification ({ref})",
+    paidSubject: "DONEVA WEB — Paiement reçu en vérification ({ref})",
     paidBody: "Bonjour {name}, nous avons bien reçu votre déclaration de paiement et votre capture d'écran pour la demande {ref}. Le paiement doit être vérifié : vous serez prévenu dès sa confirmation. Un reçu « paiement déclaré » est déjà disponible dans votre espace.",
     paidBtn: "Ouvrir mon espace",
-    okSubject: "DONE WEB — Paiement confirmé, votre reçu est prêt ({ref})",
+    okSubject: "DONEVA WEB — Paiement confirmé, votre reçu est prêt ({ref})",
     okBody: "Bonjour {name}, votre paiement pour la demande {ref} est confirmé. Votre reçu de paiement confirmé est disponible en téléchargement dans votre espace.",
     okBtn: "Télécharger mon reçu",
-    koSubject: "DONE WEB — Paiement non retrouvé ({ref})",
+    koSubject: "DONEVA WEB — Paiement non retrouvé ({ref})",
     koBody: "Bonjour {name}, nous n'avons pas pu retrouver votre paiement pour la demande {ref}. Vous pouvez renvoyer une capture d'écran depuis votre espace, ou nous contacter.",
     koBtn: "Ouvrir mon espace",
-    balSubject: "DONE WEB — Votre projet est livré : solde à régler ({ref})",
+    balSubject: "DONEVA WEB — Votre projet est livré : solde à régler ({ref})",
     balBody: "Bonjour {name}, votre projet {ref} est livré. Il reste à régler le solde, soit {amount} (2e tranche). Ouvrez votre espace pour voir les moyens de paiement et envoyer votre preuve.",
     balBtn: "Régler le solde",
   },
   en: {
-    quoteSubject: "DONE WEB — Your quote is available ({ref})",
+    quoteSubject: "DONEVA WEB — Your quote is available ({ref})",
     quoteBody: "Hello {name}, your quote for request {ref} is available. Proposed amount: {amount}. Open your area to review it, then accept or decline it.",
     quoteBtn: "View my quote",
-    paidSubject: "DONE WEB — Payment received, pending verification ({ref})",
+    paidSubject: "DONEVA WEB — Payment received, pending verification ({ref})",
     paidBody: "Hello {name}, we received your payment declaration and screenshot for request {ref}. The payment must be verified: you will be notified once it is confirmed. A \"declared payment\" receipt is already available in your area.",
     paidBtn: "Open my area",
-    okSubject: "DONE WEB — Payment confirmed, your receipt is ready ({ref})",
+    okSubject: "DONEVA WEB — Payment confirmed, your receipt is ready ({ref})",
     okBody: "Hello {name}, your payment for request {ref} is confirmed. Your confirmed payment receipt is available to download in your area.",
     okBtn: "Download my receipt",
-    koSubject: "DONE WEB — Payment not found ({ref})",
+    koSubject: "DONEVA WEB — Payment not found ({ref})",
     koBody: "Hello {name}, we could not find your payment for request {ref}. You can send a new screenshot from your area, or contact us.",
     koBtn: "Open my area",
-    balSubject: "DONE WEB — Your project is delivered: balance due ({ref})",
+    balSubject: "DONEVA WEB — Your project is delivered: balance due ({ref})",
     balBody: "Hello {name}, your project {ref} is delivered. The balance remains to be paid: {amount} (2nd instalment). Open your area to see the payment methods and send your proof.",
     balBtn: "Pay the balance",
   },
@@ -100,7 +100,7 @@ async function clientMail(kind: "quote" | "paid" | "ok" | "ko" | "bal", m: Space
   const owner = await ownerEmail();
   await sendMail({
     to: m.email, subject, replyTo: owner || undefined,
-    html: emailLayout(subject, `<p>${escapeHtml(body)}</p><p style="margin:22px 0"><a href="${link}" style="background:#087BFF;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(btn)}</a></p><p>DONE WEB</p>`),
+    html: emailLayout(subject, `<p>${escapeHtml(body)}</p><p style="margin:22px 0"><a href="${link}" style="background:#087BFF;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">${escapeHtml(btn)}</a></p><p>DONEVA WEB</p>`),
     text: `${body}\n\n${link}`,
   });
 }
@@ -115,7 +115,7 @@ export async function notifyPaymentDeclared(m: SpaceMail & { payer: string; txid
   const owner = await ownerEmail();
   if (owner) {
     await sendMail({
-      to: owner, subject: `[DONE WEB] Paiement déclaré ${m.reference} — ${m.name}`, replyTo: m.email,
+      to: owner, subject: `[DONEVA WEB] Paiement déclaré ${m.reference} — ${m.name}`, replyTo: m.email,
       html: emailLayout(`Paiement déclaré ${m.reference}`, `<table style="font-size:14px">${row("Client", `${m.name} <${m.email}>`)}${row("Montant", m.amount ?? "")}${row("Payeur", m.payer || "—")}${row("Transaction", m.txid || "—")}</table><p>Vérifiez la réception sur votre compte MoMo/Moov, puis cliquez sur « Paiement confirmé » dans l'administration.</p><p><a href="${absoluteUrl("/admin/requests")}" style="background:#087BFF;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold">Ouvrir l'administration</a></p>`),
       text: `Paiement déclaré ${m.reference}\n${m.name} <${m.email}>\nMontant: ${m.amount}\nVérifiez puis confirmez dans l'administration.`,
     }).catch(() => {});
@@ -127,7 +127,7 @@ export async function notifyDecision(m: { reference: string; name: string; email
   if (!owner) return;
   const label = m.decision === "accepted" ? "ACCEPTÉ" : "REFUSÉ";
   await sendMail({
-    to: owner, subject: `[DONE WEB] Devis ${label} — ${m.reference} (${m.name})`, replyTo: m.email,
+    to: owner, subject: `[DONEVA WEB] Devis ${label} — ${m.reference} (${m.name})`, replyTo: m.email,
     html: emailLayout(`Devis ${label.toLowerCase()} ${m.reference}`, `<p>${escapeHtml(m.name)} (${escapeHtml(m.email)}) a <strong>${m.decision === "accepted" ? "accepté" : "refusé"}</strong> votre devis.</p>`),
     text: `${m.name} <${m.email}> a ${m.decision === "accepted" ? "accepté" : "refusé"} le devis ${m.reference}.`,
   }).catch(() => {});

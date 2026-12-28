@@ -15,17 +15,17 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const lang = await langOnly(params);
   const { slug } = await params;
   const p = (await getProjects({ publishedOnly: true })).find((x) => x.slug === slug);
-  if (!p) return { title: "DONE WEB", robots: { index: false } };
+  if (!p) return { title: "DONEVA WEB", robots: { index: false } };
   const t = p[lang];
   const path = projectPath(lang, slug);
   return {
-    title: `${p.name} | DONE WEB`,
+    title: `${p.name} | DONEVA WEB`,
     description: t.summary,
     alternates: {
       canonical: absoluteUrl(path),
       languages: { ...Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(projectPath(l, slug))])), "x-default": absoluteUrl(projectPath("en", slug)) },
     },
-    openGraph: { title: `${p.name} | DONE WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONE WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v3.jpg" : "/og-en-v3.jpg")] },
+    openGraph: { title: `${p.name} | DONEVA WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONEVA WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v4.jpg" : "/og-en-v4.jpg")] },
     robots: { index: true, follow: true },
   };
 }

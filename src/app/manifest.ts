@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "DONE WEB",
-    short_name: "DONE WEB",
+    name: "DONEVA WEB",
+    short_name: "DONEVA WEB",
     description: "Your Vision. Our Digital Expertise.",
     start_url: "/",
     display: "standalone",

@@ -91,8 +91,8 @@ export const FESTIVALS: Record<string, Festival> = {
   femmes: {
     id: "femmes", ornament: "flowers", ...VIOLET, garland: false,
     stars: ["#e9d5ff", "#ffffff", "#c084fc", "#fbcfe8", "#ffffff"],
-    fr: { title: "Bonne Journée des femmes", sub: "Toute notre admiration", text: "Aux femmes entrepreneures, clientes et partenaires de DONE WEB : merci pour votre énergie et votre confiance." },
-    en: { title: "Happy Women's Day", sub: "With all our admiration", text: "To the women entrepreneurs, clients and partners of DONE WEB: thank you for your energy and your trust." },
+    fr: { title: "Bonne Journée des femmes", sub: "Toute notre admiration", text: "Aux femmes entrepreneures, clientes et partenaires de DONEVA WEB : merci pour votre énergie et votre confiance." },
+    en: { title: "Happy Women's Day", sub: "With all our admiration", text: "To the women entrepreneurs, clients and partners of DONEVA WEB: thank you for your energy and your trust." },
   },
   meres: {
     id: "meres", ornament: "flowers", ...PINK, garland: false,

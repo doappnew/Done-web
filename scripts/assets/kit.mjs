@@ -1,4 +1,4 @@
-// Petite boîte à outils SVG partagée par toutes les illustrations DONE WEB.
+// Petite boîte à outils SVG partagée par toutes les illustrations DONEVA WEB.
 export const C = {
   navy: "#06152F",
   navy2: "#0A1F45",

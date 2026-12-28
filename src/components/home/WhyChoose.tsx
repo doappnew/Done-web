@@ -20,7 +20,7 @@ export function WhyChoose({ lang, dict }: { lang: Lang; dict: Dict }) {
             <Reveal>
               <div className="flex items-center gap-2" aria-hidden="true"><GemOrn /><span className="h-px w-14 bg-gradient-to-r from-sky to-transparent" /></div>
               <h2 id="why-title" className="mt-3 text-[2rem] font-extrabold leading-tight tracking-tight sm:text-[2.6rem]">
-                {w.title} <span className="gradient-text">DONE WEB</span> ?
+                {w.title} <span className="gradient-text">DONEVA WEB</span> ?
               </h2>
               <p className="mt-3 max-w-2xl text-base text-slate-soft sm:text-lg">{w.subtitle}</p>
             </Reveal>

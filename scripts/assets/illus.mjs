@@ -403,5 +403,5 @@ ${glowDot(620, 232, 7, p, "#fff")}${glowDot(190, 340, 6, p)}${glowDot(430, 160, 
 <g transform="translate(340 240) scale(.6)"><path fill="#fff" d="M42 10 H61 C83 10 97 27 97 47 C97 67 83 84 61 84 H24 L33 67 H60 C72 67 79 59 79 47 C79 35 72 27 60 27 H49 Z"/><path fill="url(#${p}-blue)" d="M0 98 C4 64 30 36 80 25 C50 40 31 62 21 98 Z"/></g>
 ${sparkle(110, 110, 18)}${sparkle(700, 500, 16)}${sparkle(690, 100, 9, C.cyan)}
 `;
-  return svgWrap(W, H, p, inner, { label: "Vision DONE WEB — globe numérique et orbites" });
+  return svgWrap(W, H, p, inner, { label: "Vision DONEVA WEB — globe numérique et orbites" });
 }

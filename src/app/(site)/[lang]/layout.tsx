@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  applicationName: "DONE WEB",
+  applicationName: "DONEVA WEB",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -52,10 +52,10 @@ export default async function SiteLayout({
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: "DONE WEB",
+    name: "DONEVA WEB",
     url: absoluteUrl(pagePath(lang, "home")),
     logo: absoluteUrl("/icon-512.png"),
-    image: absoluteUrl("/og-fr-v3.jpg"),
+    image: absoluteUrl("/og-fr-v4.jpg"),
     description: dict.meta.home.description,
     slogan: dict.brand.signature,
     areaServed: "Worldwide",

@@ -40,7 +40,7 @@ export function heroSvg() {
     .join("");
 
   // ── Logo sur ordinateur / sweat ──
-  const dw = textPath(f800, "DONE", 0, 0, 20, 0.5);
+  const dw = textPath(f800, "DONEVA", 0, 0, 20, 0.5);
   const ww = textPath(f800, "WEB", dw.width + 5, 0, 20, 0.5);
 
   const skin = "#9A5F3E";

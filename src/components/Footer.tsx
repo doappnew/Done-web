@@ -36,10 +36,10 @@ export function Footer({
     <footer className="relative overflow-hidden border-t border-sky/30 bg-[#041029] text-white/80">
       <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky to-transparent" aria-hidden="true" />
       <span className="pointer-events-none absolute left-1/2 top-0 h-56 w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric/25 blur-[90px]" aria-hidden="true" />
-      <p className="font-display outline-text pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-extrabold leading-none opacity-40 lg:text-[15rem]" aria-hidden="true">DONE WEB</p>
+      <p className="font-display outline-text pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-extrabold leading-none opacity-40 lg:text-[15rem]" aria-hidden="true">DONEVA WEB</p>
       <div className="container-x relative grid gap-12 py-20 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.1fr_1.1fr]">
         <div>
-          <Link href={pagePath(lang, "home")} aria-label="DONE WEB">
+          <Link href={pagePath(lang, "home")} aria-label="DONEVA WEB">
             <Logo className="h-12 w-auto" />
           </Link>
           <p className="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-white/70">{dict.footer.tagline}</p>
@@ -143,10 +143,10 @@ export function Footer({
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-sm text-white/60 md:flex-row">
           <p>
-            © {year} DONE WEB. {dict.footer.rights}
+            © {year} DONEVA WEB. {dict.footer.rights}
           </p>
           <p className="font-semibold text-white/80">
-            DONE WEB — <span className="gradient-text">{dict.brand.signature}</span>
+            DONEVA WEB — <span className="gradient-text">{dict.brand.signature}</span>
           </p>
         </div>
       </div>

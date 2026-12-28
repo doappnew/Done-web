@@ -96,7 +96,7 @@ export function Header({ lang, nav }: Props) {
             : "border-white/10 bg-white/[0.04] backdrop-blur-md"
         }`}
       >
-        <Link href={pagePath(lang, "home")} aria-label="DONE WEB" className="shrink-0" onClick={secretTap}>
+        <Link href={pagePath(lang, "home")} aria-label="DONEVA WEB" className="shrink-0" onClick={secretTap}>
           <Logo className="h-9 w-auto sm:h-10 lg:h-[3.2rem]" priority />
         </Link>
 

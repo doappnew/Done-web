@@ -5,10 +5,10 @@ import { CheckCircle2, Star } from "lucide-react";
 const T = {
   fr: {
     title: "Votre avis nous aide à progresser",
-    intro: "Merci d'avoir travaillé avec DONE WEB. Quelques lignes suffisent : cela prend une minute.",
+    intro: "Merci d'avoir travaillé avec DONEVA WEB. Quelques lignes suffisent : cela prend une minute.",
     rating: "Votre note", name: "Votre nom", role: "Votre fonction (facultatif)", company: "Votre entreprise (facultatif)",
     text: "Votre avis", textHelp: "Racontez simplement ce que nous avons fait ensemble et ce que vous en pensez.",
-    consent: "J'autorise DONE WEB à publier mon avis, avec mon nom, sur son site.",
+    consent: "J'autorise DONEVA WEB à publier mon avis, avec mon nom, sur son site.",
     send: "Envoyer mon avis", sending: "Envoi…",
     errRating: "Choisissez une note.", errText: "Écrivez au moins 20 caractères.", errName: "Indiquez votre nom.", errConsent: "Cochez l'autorisation pour envoyer votre avis.", errGeneric: "L'envoi a échoué. Réessayez dans un instant.",
     thanksTitle: "Merci pour votre avis !", thanks: "Votre message a bien été reçu. Il sera lu avant toute publication.",
@@ -16,10 +16,10 @@ const T = {
   },
   en: {
     title: "Your feedback helps us improve",
-    intro: "Thank you for working with DONE WEB. A few lines are enough: it takes one minute.",
+    intro: "Thank you for working with DONEVA WEB. A few lines are enough: it takes one minute.",
     rating: "Your rating", name: "Your name", role: "Your role (optional)", company: "Your company (optional)",
     text: "Your review", textHelp: "Simply tell us what we did together and what you think of it.",
-    consent: "I allow DONE WEB to publish my review, with my name, on its website.",
+    consent: "I allow DONEVA WEB to publish my review, with my name, on its website.",
     send: "Send my review", sending: "Sending…",
     errRating: "Please choose a rating.", errText: "Please write at least 20 characters.", errName: "Please enter your name.", errConsent: "Please tick the permission to send your review.", errGeneric: "Sending failed. Please try again in a moment.",
     thanksTitle: "Thank you for your review!", thanks: "Your message was received. It will be read before any publication.",
