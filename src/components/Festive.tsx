@@ -60,8 +60,8 @@ export function FestiveStars() {
           viewBox="0 0 24 24"
           width={st.size}
           height={st.size}
-          className="festive-star"
-          style={{ left: `${st.left}%`, top: `${st.top}%`, animationDuration: `${st.dur}s`, animationDelay: `${st.delay}s`, filter: `drop-shadow(0 0 ${st.size / 2}px ${st.color})` }}
+          className={`festive-star ${i >= 36 ? "hidden sm:block" : ""}`}
+          style={{ left: `${st.left}%`, top: `${st.top}%`, animationDuration: `${st.dur}s`, animationDelay: `${st.delay}s` }}
         >
           <path d="M12 0 C12.8 7.5 16.5 11.2 24 12 C16.5 12.8 12.8 16.5 12 24 C11.2 16.5 7.5 12.8 0 12 C7.5 11.2 11.2 7.5 12 0Z" fill={st.color} />
         </svg>

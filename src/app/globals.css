@@ -344,7 +344,7 @@
 .festive-sway { display: block; animation: petal-sway ease-in-out infinite alternate; }
 @keyframes petal-fall { from { transform: translateY(-40px) rotate(0deg); } to { transform: translateY(115vh) rotate(420deg); } }
 @keyframes petal-sway { from { transform: translateX(-18px) rotateY(0deg); } to { transform: translateX(18px) rotateY(70deg); } }
-.festive-bulb { animation: bulb 2.4s ease-in-out infinite; filter: drop-shadow(0 0 6px currentColor); }
+.festive-bulb { animation: bulb 2.4s ease-in-out infinite; }
 @keyframes bulb { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .festive-petal, .festive-sway, .festive-bulb { animation: none !important; } }
 
@@ -367,6 +367,6 @@
 @keyframes festive-shine { from { background-position: 0% 0; } to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .festive-title { animation: none; } }
 
-.festive-star { position: absolute; opacity: 0; animation: star-twinkle ease-in-out infinite; }
+.festive-star { position: absolute; opacity: 0; animation: star-twinkle ease-in-out infinite; will-change: opacity, transform; }
 @keyframes star-twinkle { 0%,100% { opacity: 0; transform: scale(.4) rotate(0deg); } 50% { opacity: .85; transform: scale(1) rotate(45deg); } }
 @media (prefers-reduced-motion: reduce) { .festive-star { animation: none; opacity: .5; } }
