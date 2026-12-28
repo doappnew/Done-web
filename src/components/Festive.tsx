@@ -40,27 +40,31 @@ export function FestiveLayer() {
   );
 }
 
-/** Pétales de Noël qui tombent sur tout le site pendant les fêtes (décor, ne bloque aucun clic). */
-export function FestivePetals() {
+/** Étoiles scintillantes sur tout le site pendant les fêtes (décor fixe, petit et discret : ne gêne ni la lecture ni les clics). */
+export function FestiveStars() {
   const { on } = useFestive();
   if (!on) return null;
-  const petals = Array.from({ length: 46 }, (_, i) => ({
-    left: (i * 37 + 11) % 100,
-    size: 14 + ((i * 5) % 22),
-    dur: 13 + ((i * 7) % 11),
-    delay: -((i * 53) % 24),
-    sway: 14 + ((i * 11) % 30),
-    color: COLORS[i % COLORS.length],
-    op: 0.55 + ((i * 3) % 4) / 10,
+  const stars = Array.from({ length: 80 }, (_, i) => ({
+    left: (i * 37 + (i * i * 7)) % 100,
+    top: (i * 61 + (i * 13) % 17) % 100,
+    size: 6 + ((i * 5) % 11),
+    dur: 2.4 + ((i * 7) % 28) / 10,
+    delay: -((i * 29) % 40) / 10,
+    color: ["#fde68a", "#ffffff", "#fbbf24", "#bae6fd", "#ffffff"][i % 5],
   }));
   return (
     <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden" aria-hidden="true">
-      {petals.map((p, i) => (
-        <span key={i} className="festive-petal" style={{ left: `${p.left}%`, animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s` }}>
-          <svg viewBox="0 0 24 32" width={p.size} height={p.size * 1.33} className="festive-sway" style={{ animationDuration: `${p.sway / 6}s`, opacity: p.op }}>
-            <path d="M12 1 C21 9 21 22 12 31 C3 22 3 9 12 1Z" fill={p.color} />
-          </svg>
-        </span>
+      {stars.map((st, i) => (
+        <svg
+          key={i}
+          viewBox="0 0 24 24"
+          width={st.size}
+          height={st.size}
+          className="festive-star"
+          style={{ left: `${st.left}%`, top: `${st.top}%`, animationDuration: `${st.dur}s`, animationDelay: `${st.delay}s`, filter: `drop-shadow(0 0 ${st.size / 2}px ${st.color})` }}
+        >
+          <path d="M12 0 C12.8 7.5 16.5 11.2 24 12 C16.5 12.8 12.8 16.5 12 24 C11.2 16.5 7.5 12.8 0 12 C7.5 11.2 11.2 7.5 12 0Z" fill={st.color} />
+        </svg>
       ))}
     </div>
   );

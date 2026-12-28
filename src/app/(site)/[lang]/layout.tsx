@@ -4,7 +4,7 @@ import "../../globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
-import { FestivePetals } from "@/components/Festive";
+import { FestiveStars } from "@/components/Festive";
 import { getDict, getSettings } from "@/lib/i18n";
 import { getServices } from "@/lib/data";
 import { DEFAULT_LANG, isLang, pagePath, type Lang } from "@/lib/routes";
@@ -74,7 +74,7 @@ export default async function SiteLayout({
           {dict.nav.skip}
         </a>
         <ScrollProgress />
-        <FestivePetals />
+        <FestiveStars />
         <Header lang={lang} nav={dict.nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} dict={dict} services={services} contact={contact} />
