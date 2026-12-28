@@ -6,11 +6,12 @@ import { smtpConfigured } from "@/lib/mailer";
 
 export default async function Dashboard() {
   await requireAdminPage();
-  const [counts, activity, msgs, outbox] = await Promise.all([
+  const [counts, activity, msgs, outbox, visits] = await Promise.all([
     q<{ status: string; n: string }>("SELECT status, count(*)::text n FROM quote_requests GROUP BY status"),
     q<{ text: string; created_at: Date }>("SELECT text, created_at FROM activity ORDER BY id DESC LIMIT 12"),
     q<{ n: string }>("SELECT count(*)::text n FROM contact_messages WHERE read=false"),
     q<{ n: string }>("SELECT count(*)::text n FROM outbox WHERE status IN ('failed','not_configured')"),
+    q<{ n: string }>("SELECT count(DISTINCT visitor)::text n FROM page_views WHERE day = (now() at time zone 'Africa/Porto-Novo')::date"),
   ]);
   const by = Object.fromEntries(counts.map((c) => [c.status, Number(c.n)]));
   const total = Object.values(by).reduce((a, b) => a + b, 0);
@@ -26,6 +27,7 @@ export default async function Dashboard() {
         {cards.map(([label, n, st]) => (
           <Link key={label} href={st ? `/admin/requests?status=${st}` : "/admin/requests"} className="card-light p-5 transition hover:-translate-y-0.5"><p className="text-sm font-semibold text-slate-soft">{label}</p><p className="mt-1 text-4xl font-extrabold text-electric">{n}</p></Link>
         ))}
+        <Link href="/admin/stats" className="card-light p-5"><p className="text-sm font-semibold text-slate-soft">Visiteurs aujourd'hui</p><p className="mt-1 text-4xl font-extrabold text-electric">{visits[0]?.n ?? 0}</p></Link>
         <Link href="/admin/messages" className="card-light p-5"><p className="text-sm font-semibold text-slate-soft">Messages non lus</p><p className="mt-1 text-4xl font-extrabold text-electric">{msgs[0]?.n ?? 0}</p></Link>
       </div>
       <h2 className="mt-10 text-lg font-extrabold">Dernières activités</h2>

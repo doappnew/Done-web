@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { FestiveStars } from "@/components/Festive";
+import { Tracker } from "@/components/Tracker";
 import { getDict, getSettings } from "@/lib/i18n";
 import { getServices } from "@/lib/data";
 import { DEFAULT_LANG, isLang, pagePath, type Lang } from "@/lib/routes";
@@ -75,6 +76,7 @@ export default async function SiteLayout({
         </a>
         <ScrollProgress />
         <FestiveStars />
+        <Tracker />
         <Header lang={lang} nav={dict.nav} />
         <main id="main">{children}</main>
         <Footer lang={lang} dict={dict} services={services} contact={contact} />

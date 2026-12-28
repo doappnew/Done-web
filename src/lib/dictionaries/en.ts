@@ -545,7 +545,7 @@ export const en: Dict = {
         "If you believe your rights are not respected, you may lodge a complaint with the data protection authority of your country.",
       ] },
       { h: "8. Cookies", p: [
-        "This website uses no advertising, audience-measurement or tracking cookies.",
+        "This website uses no advertising, audience-measurement or tracking cookies. To know how many people visit, we use a simple internal counter with no cookie: it only records the page viewed, the language, the device type and the referring site, using an irreversible daily fingerprint that cannot identify you or follow you from one day to the next. No data is shared with any third party.",
         "One strictly necessary technical cookie is set when you send a quote request or open your client area: it recognises you on this device for 30 days so that you find your requests without a password. You can remove it at any time with \"Leave my area\" or from your browser. A technical session cookie is also used in the administration area reserved for the owner.",
         "As these cookies are essential to the service you requested, no consent banner is needed.",
       ] },

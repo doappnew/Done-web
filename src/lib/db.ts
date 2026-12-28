@@ -98,6 +98,17 @@ CREATE TABLE IF NOT EXISTS review_invites (
 );
 ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS rating integer;
 ALTER TABLE testimonials ADD COLUMN IF NOT EXISTS invite_id integer;
+CREATE TABLE IF NOT EXISTS page_views (
+  id bigserial PRIMARY KEY,
+  day date NOT NULL,
+  visitor text NOT NULL,
+  path text NOT NULL,
+  lang text NOT NULL DEFAULT '',
+  source text NOT NULL DEFAULT 'direct',
+  device text NOT NULL DEFAULT 'desktop',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS page_views_day_idx ON page_views(day);
 CREATE TABLE IF NOT EXISTS quote_requests (
   id serial PRIMARY KEY,
   reference text UNIQUE NOT NULL,

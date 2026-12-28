@@ -543,7 +543,7 @@ export const fr = {
         "Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'autorité de protection des données de votre pays.",
       ] },
       { h: "8. Cookies", p: [
-        "Ce site n'utilise aucun cookie publicitaire, de mesure d'audience ou de suivi.",
+        "Ce site n'utilise aucun cookie publicitaire, de mesure d'audience ou de suivi. Pour connaître le nombre de visites, nous utilisons un simple compteur interne, sans cookie : il enregistre uniquement la page consultée, la langue, le type d'appareil et le site d'origine, avec une empreinte irréversible et quotidienne qui ne permet pas de vous identifier ni de vous suivre d'un jour à l'autre. Aucune donnée n'est transmise à un tiers.",
         "Un cookie technique strictement nécessaire est déposé lorsque vous envoyez une demande de devis ou ouvrez votre espace client : il permet de vous reconnaître sur cet appareil pendant 30 jours, pour que vous retrouviez vos demandes sans mot de passe. Vous pouvez le supprimer à tout moment avec « Quitter mon espace » ou depuis votre navigateur. Un cookie technique de session est aussi utilisé dans l'espace d'administration réservé au propriétaire.",
         "Ces cookies étant indispensables au service demandé, aucun bandeau de consentement n'est nécessaire.",
       ] },
