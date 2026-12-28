@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronDown, Globe, Menu, User, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Globe, Menu, Settings, User, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { pagePath, resolveSlug, type Lang, type PageId } from "@/lib/routes";
 
@@ -218,6 +218,11 @@ export function Header({ lang, nav }: Props) {
             <Globe className="h-4 w-4 text-sky" aria-hidden="true" />
             {other === "fr" ? "Passer en français" : "Switch to English"}
           </Link>
+          {/* Accès propriétaire : mène à la page de connexion (identifiant + mot de passe), utilisable depuis n'importe quel téléphone. */}
+          <a href="/admin" className="mt-3 flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold text-white/55 hover:text-white">
+            <Settings className="h-3.5 w-3.5" aria-hidden="true" />
+            Administration
+          </a>
         </nav>
       </div>
     </header>

@@ -14,7 +14,7 @@ export function AdminNav({ csrf, email }: { csrf: string; email: string }) {
   const path = usePathname();
   const router = useRouter();
   // Les visites de l'administrateur ne sont pas comptées sur cet appareil.
-  useEffect(() => { try { localStorage.setItem("dw-notrack", "1"); localStorage.setItem("dw-admin", "1"); } catch {} }, []);
+  useEffect(() => { try { localStorage.setItem("dw-notrack", "1"); } catch {} }, []);
   return (
     <aside className="flex shrink-0 flex-col bg-night p-4 text-white lg:min-h-screen lg:w-64">
       <div className="mb-4 px-2 pt-2"><p className="text-lg font-extrabold">DONE <span className="text-sky">WEB</span></p><p className="text-xs text-white/60">Administration</p></div>
