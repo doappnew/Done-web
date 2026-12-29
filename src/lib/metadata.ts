@@ -12,7 +12,7 @@ export function buildMetadata(lang: Lang, page: MetaKey, dict: Dict, opts: { noi
   const languages: Record<string, string> = {};
   for (const l of LANGS) languages[l] = absoluteUrl(pagePath(l, page as PageId));
   languages["x-default"] = absoluteUrl(pagePath("en", page as PageId));
-  const ogImage = absoluteUrl(lang === "fr" ? "/og-fr-v5.jpg" : "/og-en-v5.jpg");
+  const ogImage = absoluteUrl(lang === "fr" ? "/og-fr-v6.jpg" : "/og-en-v6.jpg");
 
   return {
     title: m.title,

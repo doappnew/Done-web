@@ -55,7 +55,7 @@ export default async function SiteLayout({
     name: "DONEVA WEB",
     url: absoluteUrl(pagePath(lang, "home")),
     logo: absoluteUrl("/icon-512.png"),
-    image: absoluteUrl("/og-fr-v5.jpg"),
+    image: absoluteUrl("/og-fr-v6.jpg"),
     description: dict.meta.home.description,
     slogan: dict.brand.signature,
     areaServed: "Worldwide",

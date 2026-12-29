@@ -8,9 +8,9 @@ import { FestiveGreeting, FestiveLayer } from "../Festive";
 
 const CHIP_ICONS = [Gem, Puzzle, MessagesSquare, Headset, Globe];
 const CHIP_POS = [
-  "-left-4 top-[10%] animate-float",
-  "-right-3 top-[5%] [animation-delay:1.4s] animate-float",
-  "-left-6 bottom-[9%] [animation-delay:2.6s] animate-float",
+  "left-[3%] -top-5 animate-float",
+  "-right-3 top-[14%] [animation-delay:1.4s] animate-float",
+  "right-[8%] -bottom-5 [animation-delay:2.6s] animate-float",
 ];
 
 export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
@@ -58,16 +58,16 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
           <div className="pointer-events-none relative order-2 -mx-5 sm:-mx-8 lg:mx-0">
             <div className="absolute inset-[6%] rounded-full bg-electric/40 blur-[100px]" aria-hidden="true" />
             <OrbitArt className="absolute left-1/2 top-1/2 w-[120%] max-w-none -translate-x-1/2 -translate-y-1/2" />
-            <div className="relative mx-auto aspect-[5/4] w-[92%] max-w-[640px] overflow-hidden rounded-[2.5rem] border border-sky/40 shadow-[0_40px_90px_-30px_rgba(37,99,235,0.8),0_0_0_1px_rgba(255,255,255,0.08)_inset] lg:w-full">
+            <div className="relative mx-auto aspect-[16/10] w-[92%] max-w-[640px] overflow-hidden rounded-[2.5rem] border border-sky/40 shadow-[0_40px_90px_-30px_rgba(37,99,235,0.8),0_0_0_1px_rgba(255,255,255,0.08)_inset] lg:w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero-accueil-v5.webp"
+                src="/images/hero-accueil-v6.webp"
                 alt={h.imageAlt}
-                width={1200}
-                height={800}
+                width={1400}
+                height={788}
                 fetchPriority="high"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
+                className="absolute inset-0 h-full w-full object-cover object-[50%_50%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-electric/10" aria-hidden="true" />
             </div>
