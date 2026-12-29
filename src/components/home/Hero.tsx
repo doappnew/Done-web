@@ -61,13 +61,13 @@ export function Hero({ lang, dict }: { lang: Lang; dict: Dict }) {
             <div className="relative mx-auto aspect-[5/4] w-[92%] max-w-[640px] overflow-hidden rounded-[2.5rem] border border-sky/40 shadow-[0_40px_90px_-30px_rgba(37,99,235,0.8),0_0_0_1px_rgba(255,255,255,0.08)_inset] lg:w-full">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/hero-accueil-v4.webp"
+                src="/images/hero-accueil-v5.webp"
                 alt={h.imageAlt}
                 width={1200}
-                height={900}
+                height={800}
                 fetchPriority="high"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover object-[68%_50%]"
+                className="absolute inset-0 h-full w-full object-cover object-[62%_50%]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-electric/10" aria-hidden="true" />
             </div>
