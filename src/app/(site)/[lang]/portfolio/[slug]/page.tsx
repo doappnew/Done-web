@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       canonical: absoluteUrl(path),
       languages: { ...Object.fromEntries(LANGS.map((l) => [l, absoluteUrl(projectPath(l, slug))])), "x-default": absoluteUrl(projectPath("en", slug)) },
     },
-    openGraph: { title: `${p.name} | DONEVA WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONEVA WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v6.jpg" : "/og-en-v6.jpg")] },
+    openGraph: { title: `${p.name} | DONEVA WEB`, description: t.summary, url: absoluteUrl(path), siteName: "DONEVA WEB", type: "website", images: [absoluteUrl(lang === "fr" ? "/og-fr-v4.jpg" : "/og-en-v4.jpg")] },
     robots: { index: true, follow: true },
   };
 }
