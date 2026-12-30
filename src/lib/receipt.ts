@@ -83,8 +83,8 @@ export async function buildReceiptPdf(d: ReceiptData): Promise<Uint8Array> {
   const M = 48;
 
   page.drawRectangle({ x: 0, y: 842 - 110, width: 595, height: 110, color: night });
-  page.drawText("DONE", { x: M, y: 842 - 58, size: 28, font: bold, color: rgb(1, 1, 1) });
-  page.drawText("WEB", { x: M + bold.widthOfTextAtSize("DONE ", 28), y: 842 - 58, size: 28, font: bold, color: sky });
+  page.drawText("DONEVA", { x: M, y: 842 - 58, size: 28, font: bold, color: rgb(1, 1, 1) });
+  page.drawText("WEB", { x: M + bold.widthOfTextAtSize("DONEVA ", 28), y: 842 - 58, size: 28, font: bold, color: sky });
   page.drawText("Your Vision. Our Digital Expertise.", { x: M, y: 842 - 82, size: 9.5, font, color: rgb(0.62, 0.72, 0.87) });
 
   page.drawText(clean(title), { x: M, y: 842 - 160, size: isFinal ? 18 : 21, font: bold, color: night });

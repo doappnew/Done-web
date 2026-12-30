@@ -17,7 +17,7 @@ export function AdminNav({ csrf, email }: { csrf: string; email: string }) {
   useEffect(() => { try { localStorage.setItem("dw-notrack", "1"); } catch {} }, []);
   return (
     <aside className="flex shrink-0 flex-col bg-night p-4 text-white lg:min-h-screen lg:w-64">
-      <div className="mb-4 px-2 pt-2"><p className="text-lg font-extrabold">DONE <span className="text-sky">WEB</span></p><p className="text-xs text-white/60">Administration</p></div>
+      <div className="mb-4 px-2 pt-2"><p className="text-lg font-extrabold">DONEVA <span className="text-sky">WEB</span></p><p className="text-xs text-white/60">Administration</p></div>
       <nav aria-label="Administration" className="flex gap-1 overflow-x-auto lg:flex-col">
         {LINKS.map(([href, label]) => {
           const active = href === "/admin" ? path === href : path.startsWith(href);

@@ -77,7 +77,7 @@ export function emailLayout(title: string, innerHtml: string): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F3F6FC;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #dbe5f6">
 <tr><td style="background:#06152F;padding:22px 28px">
-<span style="font-size:22px;font-weight:800;letter-spacing:.5px;color:#ffffff">DONE <span style="color:#00BFFF">WEB</span></span>
+<span style="font-size:22px;font-weight:800;letter-spacing:.5px;color:#ffffff">DONEVA <span style="color:#00BFFF">WEB</span></span>
 <div style="font-size:12px;color:#9fb7de;margin-top:2px">Your Vision. Our Digital Expertise.</div></td></tr>
 <tr><td style="padding:28px"><h1 style="margin:0 0 16px;font-size:20px;color:#06152F">${escapeHtml(title)}</h1>${innerHtml}</td></tr>
 <tr><td style="padding:16px 28px;background:#F3F6FC;font-size:12px;color:#5b6b88">DONEVA WEB — Your Vision. Our Digital Expertise.</td></tr>

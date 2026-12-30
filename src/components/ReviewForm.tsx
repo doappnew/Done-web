@@ -65,7 +65,7 @@ export function ReviewForm({ token, lang, name: initialName, company: initialCom
   return (
     <main className="min-h-screen bg-gradient-to-b from-night to-[#173b70] px-4 py-10 sm:py-16">
       <div className="mx-auto max-w-xl">
-        <p className="text-center text-2xl font-extrabold text-white">DONE <span className="text-sky">WEB</span></p>
+        <p className="text-center text-2xl font-extrabold text-white">DONEVA <span className="text-sky">WEB</span></p>
         <div className="mt-6 rounded-3xl bg-white p-6 text-night shadow-[0_30px_80px_-30px_rgba(37,99,235,0.7)] sm:p-9">
           {state === "ok" ? (
             <div className="py-8 text-center">
