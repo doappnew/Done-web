@@ -1,4 +1,6 @@
 import "server-only";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
 import { formatAmount } from "./receipt-format";
 
@@ -141,13 +143,21 @@ export async function buildManualReceiptPdf(d: ManualReceipt): Promise<Uint8Arra
 
   // Mention + signature
   const noteLines = wrap(settled ? `${t.legal} ${t.paidDoc}` : t.legal, font, 9.5, R - M);
-  let ny = Math.min(y - 14, 232);
+  let ny = Math.min(y - 14, 252);
   for (const l of noteLines) { page.drawText(l, { x: M, y: ny, size: 9.5, font, color: slate }); ny -= 13; }
-  const sy = 150;
+  const sy = 108;
   page.drawText(clean(t.issuedBy).toUpperCase(), { x: M, y: sy + 38, size: 8, font: bold, color: slate });
   page.drawText(clean(d.issuer), { x: M, y: sy + 22, size: 11.5, font: bold, color: night });
-  page.drawText(clean(t.sign).toUpperCase(), { x: R - 190, y: sy + 38, size: 8, font: bold, color: slate });
-  page.drawLine({ start: { x: R - 190, y: sy }, end: { x: R, y: sy }, thickness: 0.8, color: slate });
+  page.drawText(clean(t.sign).toUpperCase(), { x: R - 210, y: sy + 96, size: 8, font: bold, color: slate });
+  page.drawLine({ start: { x: R - 210, y: sy }, end: { x: R, y: sy }, thickness: 0.8, color: slate });
+  try {
+    const dir = path.join(process.cwd(), "receipt-assets");
+    const stamp = await doc.embedPng(await readFile(path.join(dir, "stamp.png")));
+    const sig = await doc.embedPng(await readFile(path.join(dir, "signature.png")));
+    page.drawImage(stamp, { x: R - 205, y: sy - 6, width: 88, height: 88, opacity: 0.92 });
+    const sw = 118, sh = sw * (sig.height / sig.width);
+    page.drawImage(sig, { x: R - 128, y: sy + 8, width: sw, height: sh });
+  } catch { /* sans images : la zone reste vierge pour une signature manuscrite */ }
 
   // Pied de page
   page.drawRectangle({ x: 0, y: 0, width: W, height: 74, color: night });
