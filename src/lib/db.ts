@@ -109,6 +109,26 @@ CREATE TABLE IF NOT EXISTS page_views (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS page_views_day_idx ON page_views(day);
+CREATE TABLE IF NOT EXISTS manual_receipts (
+  id serial PRIMARY KEY,
+  number text UNIQUE NOT NULL,
+  project_ref text NOT NULL DEFAULT '',
+  client_name text NOT NULL,
+  client_phone text NOT NULL DEFAULT '',
+  client_email text NOT NULL DEFAULT '',
+  description text NOT NULL DEFAULT '',
+  currency text NOT NULL DEFAULT 'XOF',
+  total numeric(14,2) NOT NULL DEFAULT 0,
+  prior_paid numeric(14,2) NOT NULL DEFAULT 0,
+  paid numeric(14,2) NOT NULL DEFAULT 0,
+  method text NOT NULL DEFAULT '',
+  tx_ref text NOT NULL DEFAULT '',
+  paid_on date NOT NULL DEFAULT CURRENT_DATE,
+  notes text NOT NULL DEFAULT '',
+  lang text NOT NULL DEFAULT 'fr',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS quote_requests (
   id serial PRIMARY KEY,
   reference text UNIQUE NOT NULL,
